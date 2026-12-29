@@ -1,0 +1,96 @@
+// Heights of the ground. The GPU (shade.js) and the physics evaluate the very same spline.
+export const INNER = { n: 1536, cell: 10 }, OUTER = { n: 768, cell: 80 };
+export const INNER_SIZE = INNER.n * INNER.cell, WORLD_SIZE = OUTER.n * OUTER.cell;
+export const EDGE0 = 7100, EDGE1 = 7500;
+export const land = { inner: null, outer: null, map: null, mask: null, maskN: 1536, maskCanvas: null, dirCanvas: null };
+
+export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+export function hash(x, y = 0) { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+export function rng(seed) { let i = 0; return () => hash(seed, ++i); }
+function noise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+  return lerp(lerp(hash(i, j), hash(i + 1, j), u), lerp(hash(i, j + 1), hash(i + 1, j + 1), u), v) * 2 - 1;
+}
+
+const w = new Float64Array(8);
+function spline(a, n, cell, x, z) {
+  const gx = x / cell + n * 0.5 - 0.5, gz = z / cell + n * 0.5 - 0.5, i = Math.floor(gx), j = Math.floor(gz);
+  for (let k = 0; k < 2; k++) {
+    const t = k ? gz - j : gx - i, s = 1 - t, o = k * 4;
+    w[o] = (s * s * s) / 6; w[o + 1] = (3 * t * t * t - 6 * t * t + 4) / 6; w[o + 2] = (3 * s * s * s - 6 * s * s + 4) / 6; w[o + 3] = (t * t * t) / 6;
+  }
+  let h = 0;
+  for (let q = 0; q < 4; q++) {
+    const r = clamp(j + q - 1, 0, n - 1) * n; let s = 0;
+    for (let p = 0; p < 4; p++) s += w[p] * a[r + clamp(i + p - 1, 0, n - 1)];
+    h += w[4 + q] * s;
+  }
+  return h;
+}
+export function heightAt(x, z) {
+  const t = smooth(EDGE0, EDGE1, Math.max(Math.abs(x), Math.abs(z)));
+  if (t <= 0) return spline(land.inner, INNER.n, INNER.cell, x, z);
+  const o = spline(land.outer, OUTER.n, OUTER.cell, x, z);
+  return t >= 1 ? o : lerp(spline(land.inner, INNER.n, INNER.cell, x, z), o, t);
+}
+/** [d height / dx, d height / dz] */
+export function slopeAt(x, z, e = 1.5) { return [(heightAt(x + e, z) - heightAt(x - e, z)) / (2 * e), (heightAt(x, z + e) - heightAt(x, z - e)) / (2 * e)]; }
+/** channel 0 piste, 1 road or house, 2 wood; 0..1 */
+export function maskAt(x, z, c) {
+  const n = land.maskN, i = Math.floor((x / INNER_SIZE + 0.5) * n), j = Math.floor((z / INNER_SIZE + 0.5) * n);
+  return i < 0 || j < 0 || i >= n || j >= n ? 0 : land.mask[(j * n + i) * 4 + c] / 255;
+}
+
+const ROAD = { trunk: 10, secondary: 8, residential: 5, unclassified: 5, service: 4, pedestrian: 5, construction: 8 };
+function paint(size) {
+  const make = () => { const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d', { willReadFrequently: false }); g.fillStyle = '#000'; g.fillRect(0, 0, size, size); g.scale(size / INNER_SIZE, size / INNER_SIZE); g.translate(INNER_SIZE / 2, INNER_SIZE / 2); g.lineCap = g.lineJoin = 'round'; return [c, g]; };
+  const [mask, g] = make(), [dir, d] = make(), m = land.map;
+  const trace = (c, p) => { c.beginPath(); p.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); };
+  g.globalCompositeOperation = 'lighter';
+  g.fillStyle = '#0000ff'; for (const p of m.woods) { trace(g, p); g.fill(); }
+  g.fillStyle = '#000060'; for (const p of m.scrub) { trace(g, p); g.fill(); }
+  g.strokeStyle = '#00ff00';
+  for (const r of m.roads) if (ROAD[r.k] && !r.tunnel) { g.lineWidth = ROAD[r.k]; trace(g, r.p); g.stroke(); }
+  g.strokeStyle = g.fillStyle = '#ff0000'; d.lineCap = 'butt';
+  for (const p of m.pistes) {
+    if (p.area) { trace(g, p.p); g.fill(); continue; }
+    g.lineWidth = 30; trace(g, p.p); g.stroke(); d.lineWidth = 44;
+    for (let i = 1; i < p.p.length; i++) {
+      const [ax, az] = p.p[i - 1], [bx, bz] = p.p[i], l = Math.hypot(bx - ax, bz - az) || 1, ux = (bx - ax) / l, uz = (bz - az) / l;
+      d.strokeStyle = `rgb(${Math.round(ux * 127 + 128)},${Math.round(uz * 127 + 128)},255)`;
+      d.beginPath(); d.moveTo(ax - ux * 4, az - uz * 4); d.lineTo(bx + ux * 4, bz + uz * 4); d.stroke();
+    }
+  }
+  return [mask, dir];
+}
+
+export async function loadLand(phone, progress) {
+  const bin = async (f) => new Uint16Array(await (await fetch(`./data/${f}`)).arrayBuffer());
+  const [a, b, map] = await Promise.all([bin('inner.bin'), bin('outer.bin'), fetch('./data/map.json').then((r) => r.json())]);
+  land.map = map; progress(0.3);
+  land.outer = Float32Array.from(b, (v) => v / 10);
+  const raw = Float32Array.from(a, (v) => v / 10);
+  [land.maskCanvas, land.dirCanvas] = paint(phone ? 2048 : 4096);
+  // the same map, small, for the program itself
+  const small = document.createElement('canvas'); small.width = small.height = land.maskN;
+  const s = small.getContext('2d', { willReadFrequently: true }); s.drawImage(land.maskCanvas, 0, 0, land.maskN, land.maskN);
+  land.mask = s.getImageData(0, 0, land.maskN, land.maskN).data;
+  // where the ground should be smooth: pistes, roads and houses, with a soft edge
+  const soft = document.createElement('canvas'); soft.width = soft.height = 512;
+  const q = soft.getContext('2d', { willReadFrequently: true }); q.imageSmoothingQuality = 'high'; q.drawImage(small, 0, 0, 512, 512);
+  q.setTransform(512 / INNER_SIZE, 0, 0, 512 / INNER_SIZE, 256, 256); q.fillStyle = '#0f0';
+  for (const h of map.buildings) q.fillRect(h.p[0][0] - 25, h.p[0][1] - 25, 50, 50);
+  const calm = q.getImageData(0, 0, 512, 512).data;
+  progress(0.45); await new Promise((r) => setTimeout(r));
+  // twice as fine as the survey, with rolls and hollows that a 30 m survey cannot see
+  const n = INNER.n, out = new Float32Array(n * n), m = 768;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = (i + 0.5 - n / 2) * 10, z = (j + 0.5 - n / 2) * 10, u = clamp(i / 3 - 0.33, 0, 510.99), v = clamp(j / 3 - 0.33, 0, 510.99), ui = u | 0, vi = v | 0, fu = u - ui, fv = v - vi;
+    const c = (p) => Math.max(calm[p], calm[p + 1]) / 255, o = (vi * 512 + ui) * 4;
+    const still = Math.min(1, 1.6 * lerp(lerp(c(o), c(o + 4), fu), lerp(c(o + 2048), c(o + 2052), fu), fv));
+    out[j * n + i] = spline(raw, m, 20, x, z) + (noise(x / 85, z / 85) * 2.6 + noise(x / 34 + 9, z / 34) * 1.5) * (1 - 0.88 * still);
+  }
+  land.inner = out; progress(0.7);
+}

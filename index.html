@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Gudauri – ski the real mountain</title>
+<meta name="description" content="Ski, jump and paraglide over the real Gudauri in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8482c'/%3E%3Cpath d='M4 25 13 9l5 8 3-4 7 12z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body class="loading">
+<canvas id="view"></canvas>
+<section id="start">
+  <h1><span lang="ka">გუდაური</span></h1>
+  <p class="lead">Ski the real Gudauri: its lifts, its pistes, its peaks. Jump off it. Fly over it. Eat every khinkali on the way down.</p>
+  <div class="bar"><i></i></div>
+  <div class="go"><button id="ski" class="main" disabled>Loading the mountain</button><button id="pick" hidden>Choose a piste</button></div>
+  <p class="credit">Map © OpenStreetMap contributors (ODbL). Heights: Copernicus GLO-30 © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+</section>
+<div id="hud" hidden>
+  <div id="where"><b></b><span></span></div>
+  <div id="points"><b id="score">0</b><span id="combo"></span><div id="food"><svg viewBox="0 0 32 32"><path d="M16 4c1.6 0 2 2 1.7 4C24 9 29 15 29 20.5c0 5-6 7.5-13 7.5S3 25.5 3 20.5C3 15 8 9 14.3 8 14 6 14.4 4 16 4z"/><path d="M15 9C10 13 8 18 8 23M16 9v16M17 9c5 4 7 9 7 14" fill="none"/></svg><span></span></div></div>
+  <div id="speed"><b>0</b><span>km/h</span></div>
+  <div id="race" hidden><b></b><span></span></div>
+  <div id="pop"></div><div id="hint"></div><div id="danger"><b>Avalanche!</b><span></span></div>
+  <nav id="tools"><button data-k="KeyM" title="Piste map (M)">Map</button><button data-k="KeyT" title="Later in the day (T)">Time</button><button data-k="KeyN" title="Snowfall on or off (N)">Snow</button><button data-k="KeyV" title="Camera (V)">View</button><button data-k="KeyX" title="Skis or snowboard (X)">Board</button><button data-k="KeyL" title="Sound (L)" id="snd">Sound</button><button data-k="KeyH" title="Controls (H)">Help</button></nav>
+  <div id="stick"><i></i></div><div id="pads"><button data-hold="grab">Grab</button><button data-tap="KeyG">Glide</button><button data-hold="brake">Brake</button><button data-tap="KeyE" id="padE">Lift</button><button data-hold="tuck">Tuck</button><button data-hold="jump" class="big">Jump</button></div>
+</div>
+<dialog id="chart"><div class="sheet"><div class="mapbox"><canvas></canvas><p>Click anywhere on the mountain to be dropped there.</p></div><div class="side"><header><h2>Pistes</h2><button class="x" aria-label="Close">Close</button></header><ol id="runs"></ol></div></div></dialog>
+<dialog id="help"><header><h2>Controls</h2><button class="x">Close</button></header><dl>
+<dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Turn. In the air: spin</dd><dt><kbd>W</kbd></dt><dd>Tuck, or push off when slow. In the air: front flip</dd><dt><kbd>S</kbd></dt><dd>Brake. In the air: backflip</dd><dt><kbd>Space</kbd></dt><dd>Hold and let go to jump</dd><dt><kbd>Shift</kbd></dt><dd>Grab, while in the air</dd><dt><kbd>G</kbd></dt><dd>Open or drop the paraglider</dd><dt><kbd>E</kbd></dt><dd>Get on or off a lift</dd><dt><kbd>R</kbd></dt><dd>Back to the top, or restart the race</dd><dt><kbd>F</kbd></dt><dd>Drone: fly around freely</dd><dt><kbd>M</kbd> <kbd>T</kbd> <kbd>N</kbd></dt><dd>Map, time of day, snowfall</dd><dt><kbd>V</kbd> <kbd>X</kbd> <kbd>L</kbd></dt><dd>Camera, skis or snowboard, sound</dd><dt>Mouse</dt><dd>Drag to look around</dd></dl><p>Arrow keys and game controllers work too. Steep, untouched slopes can set off an avalanche: point it downhill and outrun it.</p></dialog>
+<script type="module" src="/src/main.js"></script>
+</body></html>
