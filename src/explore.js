@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { land, heightAt, clamp, lerp } from './land.js';
 import { along } from './objects.js';
 import { LEVEL } from './chart.js';
+import { Word } from './hero.js';
 import { STORIES, TOUR } from './stories.js';
 import { t, name, lang, onLang } from './i18n.js';
 
@@ -16,11 +17,14 @@ const EN = { წყარო: 'Spring', ვიტამინი: 'Vitamin', '�
 const LATIN = { ა: 'a', ბ: 'b', გ: 'g', დ: 'd', ე: 'e', ვ: 'v', ზ: 'z', თ: 't', ი: 'i', კ: 'k', ლ: 'l', მ: 'm', ნ: 'n', ო: 'o', პ: 'p', ჟ: 'zh', რ: 'r', ს: 's', ტ: 't', უ: 'u', ფ: 'p', ქ: 'k', ღ: 'gh', ყ: 'q', შ: 'sh', ჩ: 'ch', ც: 'ts', ძ: 'dz', წ: 'ts', ჭ: 'ch', ხ: 'kh', ჯ: 'j', ჰ: 'h' };
 const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’'".]/g, '');
 
+/** The camera of the first screen: from the slope over the village to the range across the Aragvi. */
+const [FX, FZ] = xz([42.4688, 44.4862]), FRONT = { x: FX, z: FZ, d: 760, yaw: 2.62, pitch: 0.17 };
+
 export class Explorer {
   /** `go` holds what the game can do: lift, piste, stand, glide, ski. */
   constructor({ scene, cam, sky, lifts, runs, monument, go, setFov }) {
-    Object.assign(this, { scene, cam, sky, go, setFov }); this.on = false; this.pinned = true; this.pick = null; this.filter = null; this.tour = null; this.fly = null; this.touched = false; this.shift = [0, 0]; this.pointers = new Map(); this.slow = [0, 0];
-    const b = lifts.all.find((l) => l.name === 'Goodaura').base; this.home = { x: b.x - 40, z: b.z + 20, d: 640, yaw: 0.35, pitch: 0.3 }; Object.assign(this, this.home); this.y = heightAt(this.x, this.z);
+    Object.assign(this, { scene, cam, sky, go, setFov }); this.on = false; this.pinned = true; this.goal = 10; this.pick = null; this.filter = null; this.tour = null; this.fly = null; this.touched = false; this.shift = [0, 0]; this.pointers = new Map(); this.slow = [0, 0];
+    const b = lifts.all.find((l) => l.name === 'Goodaura').base; this.home = { x: b.x - 40, z: b.z + 20, d: 640, yaw: 0.35, pitch: 0.3 }; this.front = { ...this.home, ...FRONT }; Object.assign(this, this.front); this.hero = true; this.word = new Word(scene); this.y = heightAt(this.x, this.z);
     this.items = this.collect(lifts, runs, monument); this.byId = new Map(this.items.map((i) => [i.id, i])); this.ribbon = null; this.build(); this.input(); onLang(() => this.relabel());
   }
   collect(lifts, runs, monument) {
@@ -82,8 +86,9 @@ export class Explorer {
     const K = this.keys, k = (a, b) => (K[a] ? 1 : 0) - (K[b] ? 1 : 0), kx = k('ArrowLeft', 'ArrowRight'), ky = k('ArrowUp', 'ArrowDown'), kz = k('Minus', 'Equal') + k('NumpadSubtract', 'NumpadAdd'), kr = k('KeyQ', 'KeyE'); if (kx || ky || kz || kr) { this.hands(); this.pan(kx * 900 * dt, ky * 900 * dt); this.zoom(Math.exp(kz * dt * 1.4)); this.yaw += kr * dt * 1.2; }
     if (!this.pointers.size && this.slow[0] ** 2 + this.slow[1] ** 2 > 0.2) { this.pan(...this.slow); const e = Math.exp(-dt * 6); this.slow = [this.slow[0] * e, this.slow[1] * e]; }
     const F = this.fly; if (F) { F.t += dt / F.T; const q = Math.min(1, F.t), s = q * q * q * (q * (6 * q - 15) + 10), { a, b } = F; for (const n of ['x', 'y', 'z', 'yaw', 'pitch']) this[n] = lerp(a[n], b[n], s); this.d = Math.exp(lerp(Math.log(a.d), Math.log(b.d), s)) + F.up * Math.sin(Math.PI * s) ** 2; if (q === 1) this.fly = null; } else { const g = heightAt(this.x, this.z); this.y += (g - this.y) * Math.min(1, dt * 5); if (!calm && (!this.touched || (this.pick && !this.pointers.size && !this.keysHeld()))) this.yaw += dt * (this.pick ? 0.025 : 0.035); }
+    if (this.hero) { this.yaw = this.front.yaw + (calm ? 0 : Math.sin(T * 0.07) * 0.035); this.fly = null; }
     if (this.tour) this.tourStep(dt);
-    const c = this.cam, cp = Math.cos(this.pitch), px = this.x + Math.sin(this.yaw) * cp * this.d, pz = this.z + Math.cos(this.yaw) * cp * this.d, lift = Math.min(8, this.d * 0.05); let py = this.y + lift + Math.sin(this.pitch) * this.d; let g = heightAt(px, pz); for (const [i, j] of [[25, 0], [-25, 0], [0, 25], [0, -25]]) g = Math.max(g, heightAt(px + i, pz + j)); const low = g + clamp(this.d * 0.05, 6, 60); this.lift = (this.lift || 0) + (Math.max(0, low - py) - (this.lift || 0)) * (this.fly ? 1 : Math.min(1, dt * 6)); py = Math.max(py + this.lift, g + 4); c.position.set(px, py, pz); c.lookAt(this.x, this.y + lift, this.z); this.setFov(50); this.offset(dt);
+    const c = this.cam, cp = Math.cos(this.pitch), px = this.x + Math.sin(this.yaw) * cp * this.d, pz = this.z + Math.cos(this.yaw) * cp * this.d, lift = Math.min(8, this.d * 0.05); let py = this.y + lift + Math.sin(this.pitch) * this.d; let g = heightAt(px, pz); for (const [i, j] of [[25, 0], [-25, 0], [0, 25], [0, -25]]) g = Math.max(g, heightAt(px + i, pz + j)); const low = g + clamp(this.d * 0.05, 6, 60); this.lift = (this.lift || 0) + (Math.max(0, low - py) - (this.lift || 0)) * (this.fly ? 1 : Math.min(1, dt * 6)); py = Math.max(py + this.lift, g + 4); c.position.set(px, py, pz); c.lookAt(this.x, this.y + lift, this.z); this.setFov(50); this.offset(dt); if (this.hero) this.word.place(c.position, this.front.yaw, c, this.front.pitch); this.word.update(dt, this.hero);
   }
   keysHeld() { return Object.values(this.keys).some(Boolean); }
   /** Moves the picture away from an open card. */
@@ -103,7 +108,7 @@ export class Explorer {
   static real() { const d = new Date(Date.now() + 4 * 3600e3); return d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600; }
   nextHour() { this.slot = ((this.slot || 0) + 1) % 4; this.pinned = !this.slot; if (this.slot) this.goal = [0, 10, 16.9, 20.5][this.slot]; this.hourName(); }
   hourName() { const b = $('#hour'), n = ['Now', 'Morning', 'Sunset', 'Night'][this.slot || 0]; b.textContent = t(n); b.title = t('Time of day'); }
-  clock(dt) { const h = this.tour ? this.tour.hour : this.pinned ? Explorer.real() : this.goal; const gap = ((h - this.sky.hour + 36) % 24) - 12; this.sky.hour = (this.sky.hour + (this.snap || calm ? gap : gap * Math.min(1, dt * 2)) + 24) % 24; this.snap = false; }
+  clock(dt) { const h = this.hero ? 9.4 : this.tour ? this.tour.hour : this.pinned ? Explorer.real() : this.goal; const gap = ((h - this.sky.hour + 36) % 24) - 12; this.sky.hour = (this.sky.hour + (this.snap || calm ? gap : gap * Math.min(1, dt * 2)) + 24) % 24; this.snap = false; }
   // ---------- the flight
   startTour() { this.close(); this.filter = null; this.chips.forEach((c) => c.setAttribute('aria-pressed', 'false')); this.tour = { i: -1, left: 0, hour: 10.6, paused: false }; this.touched = true; $('#explore').classList.add('touring'); $('#how').hidden = true; $('#tour').hidden = false; this.stop(0); this.relabel(); }
   stop(i) { const s = TOUR[i]; if (!s) return this.endTour(); const mon = this.byId.get('monument'), [x, z] = s.at ? [mon.x, mon.z] : xz(s.ll), T = this.tour; T.i = i; T.left = 11.5; T.paused = false; T.hour = s.hour || 10.6 + i * 0.35; this.to({ x, z, d: s.view[0], yaw: s.view[1], pitch: s.view[2] }, clamp(1.6 + Math.hypot(x - this.x, z - this.z) / 1700, 2.6, 6.5)); this.pick = this.byId.get(s.n) || this.byId.get('lift:' + s.n) || this.byId.get('peak:' + s.n) || null; this.caption(); $('#tpause').textContent = t('Pause'); this.due = 0; }
@@ -111,6 +116,6 @@ export class Explorer {
   tourStep(dt) { const T = this.tour, s = TOUR[T.i]; if (T.paused || document.hidden) return; if (!this.fly) { if (!calm) this.yaw += (s.to / 11.5) * dt; T.left -= dt; if (T.left <= 0) this.stop(T.i + 1); } }
   endTour(quiet) { if (!this.tour) return; this.tour = null; this.pick = null; $('#tour').hidden = true; $('#explore').classList.remove('touring'); if (!quiet) this.fly = null; this.due = 0; }
   // ---------- in and out
-  enter(from) { this.on = true; this.shift = [0, 0]; document.body.classList.add('explore'); $('#explore').hidden = false; $('#how').hidden = false; if (from) { this.touched = true; Object.assign(this, { x: from.x, z: from.z, y: from.y, d: 300, yaw: from.yaw, pitch: 0.4 }); } this.due = 0; this.snap = true; this.slot = 0; this.pinned = true; this.hourName(); setTimeout(() => ($('#how').hidden = true), 9000); }
-  leave() { if (this.tour) this.endTour(); this.close(); this.on = false; this.pointers.clear(); this.keys = {}; document.body.classList.remove('explore'); $('#explore').hidden = true; this.cam.clearViewOffset(); }
+  enter(from) { const first = this.hero; this.hero = false; this.on = true; this.shift = [0, 0]; document.body.classList.add('explore'); $('#explore').hidden = false; $('#how').hidden = false; if (from) { this.touched = true; Object.assign(this, { x: from.x, z: from.z, y: from.y, d: 300, yaw: from.yaw, pitch: 0.4 }); } else if (first) this.to(this.home, 4); this.due = 0; this.snap = !first; this.slot = 0; this.pinned = true; this.hourName(); setTimeout(() => ($('#how').hidden = true), 9000); }
+  leave() { this.hero = false; this.word.mesh.visible = false; if (this.tour) this.endTour(); this.close(); this.on = false; this.pointers.clear(); this.keys = {}; document.body.classList.remove('explore'); $('#explore').hidden = true; this.cam.clearViewOffset(); }
 }

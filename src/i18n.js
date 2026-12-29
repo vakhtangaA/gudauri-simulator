@@ -1,8 +1,10 @@
 // Three languages. English is the key; what has no translation stays English.
 const KA = {
+  'The real mountain in 3D. Every lift, piste and peak stands where it really is.': 'ნამდვილი მთა 3D-ში. ყველა საბაგირო, ტრასა და მწვერვალი თავის ადგილზე დგას.',
+  'Now in Gudauri': 'ახლა გუდაურში',
+  'Unofficial fan project': 'არაოფიციალური სამოყვარულო პროექტი',
   'Unofficial fan project, not affiliated with or endorsed by the Gudauri resort. Not for real-world navigation.': 'არაოფიციალური სამოყვარულო პროექტი, გუდაურის კურორტთან კავშირი არ აქვს. ნამდვილ მთაზე ორიენტირებისთვის არ გამოიყენო.',
   'Gudauri – explore and ski the real mountain': 'გუდაური – დაათვალიერე და ისრიალე ნამდვილ მთაზე',
-  'The whole mountain, as it is right now. Tap a lift, a peak or a café and read about it, take the guided flight, or go skiing.': 'მთელი მთა ისეთი, როგორიც ახლაა. შეეხე საბაგიროს, მწვერვალს ან კაფეს და წაიკითხე მის შესახებ, გაჰყევი გიდიან ფრენას ან ისრიალე.',
   'Loading the mountain': 'მთა იტვირთება', Explore: 'დათვალიერება', Ski: 'სრიალი', Today: 'დღეს', Language: 'ენა', Close: 'დახურვა',
   'Search lifts, peaks, cafés': 'მოძებნე საბაგირო, მწვერვალი, კაფე', 'Nothing found': 'ვერაფერი მოიძებნა', 'Guided flight': 'გიდიანი ფრენა', Now: 'ახლა', Morning: 'დილა', Sunset: 'მზის ჩასვლა', Night: 'ღამე', 'Time of day': 'დღის დრო',
   'Drag to move. Two fingers turn and zoom. Tap a name.': 'გადაადგილებისთვის გაუსვი თითი. ორი თითით მოატრიალე და მოაახლოვე. შეეხე სახელს.', 'Drag to move, right-drag to turn, scroll to zoom. Click a name.': 'გადაადგილება: მაუსის გადათრევა. მოტრიალება: მარჯვენა ღილაკი. მოახლოება: გორგოლაჭი. დააჭირე სახელს.',
@@ -23,9 +25,11 @@ const KA = {
   '{0} lift': 'საბაგირო {0}', Drone: 'დრონი', Paragliding: 'პარაპლანი', 'Off-piste': 'ტრასის გარეთ', Piste: 'ტრასა', climbing: 'ადის', sinking: 'ეშვება', '<kbd>E</kbd> Ride the {0} lift up': '<kbd>E</kbd> ასვლა: {0}', '<kbd>G</kbd> Open the paraglider': '<kbd>G</kbd> გაშალე პარაპლანი', 'Steer with the stick. Hold Jump and let go to leap': 'მართე ჯოისტიკით. ხტომას დააჭირე და აუშვი', '<kbd>A</kbd> <kbd>D</kbd> turn, <kbd>W</kbd> tuck, <kbd>S</kbd> brake, <kbd>Space</kbd> jump, <kbd>H</kbd> all controls': '<kbd>A</kbd> <kbd>D</kbd> მოხვევა, <kbd>W</kbd> ჩაჯდომა, <kbd>S</kbd> მუხრუჭი, <kbd>Space</kbd> ხტომა, <kbd>H</kbd> მართვა',
 };
 const RU = {
+  'The real mountain in 3D. Every lift, piste and peak stands where it really is.': 'Настоящая гора в 3D. Все подъёмники, трассы и вершины стоят на своих местах.',
+  'Now in Gudauri': 'Сейчас в Гудаури',
+  'Unofficial fan project': 'Неофициальный любительский проект',
   'Unofficial fan project, not affiliated with or endorsed by the Gudauri resort. Not for real-world navigation.': 'Неофициальный любительский проект, не связан с курортом Гудаури. Не используйте для навигации на настоящей горе.',
   'Gudauri – explore and ski the real mountain': 'Гудаури – гуляйте и катайтесь по настоящей горе',
-  'The whole mountain, as it is right now. Tap a lift, a peak or a café and read about it, take the guided flight, or go skiing.': 'Вся гора такая, какая она сейчас. Нажмите на подъёмник, вершину или кафе и прочитайте о них, отправьтесь в полёт с гидом или покатайтесь.',
   'Loading the mountain': 'Гора загружается', Explore: 'Осмотреться', Ski: 'Кататься', Today: 'Сегодня', Language: 'Язык', Close: 'Закрыть',
   'Search lifts, peaks, cafés': 'Подъёмники, вершины, кафе', 'Nothing found': 'Ничего не найдено', 'Guided flight': 'Полёт с гидом', Now: 'Сейчас', Morning: 'Утро', Sunset: 'Закат', Night: 'Ночь', 'Time of day': 'Время суток',
   'Drag to move. Two fingers turn and zoom. Tap a name.': 'Ведите пальцем, чтобы двигаться. Двумя пальцами – поворот и масштаб. Нажмите на название.', 'Drag to move, right-drag to turn, scroll to zoom. Click a name.': 'Тяните мышью, чтобы двигаться, правой кнопкой – поворот, колесом – масштаб. Нажмите на название.',

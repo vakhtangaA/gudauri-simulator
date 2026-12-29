@@ -57,7 +57,7 @@ export const houseMaterial = () => weather(new THREE.MeshLambertMaterial({ verte
       vec2 a=mix(vec2(.27,.2),vec2(.05,.1),shop), b=mix(vec2(.73,.8),vec2(.95,.84),shop); float frame=pane(f,a-vec2(.045),b+vec2(.045),w), glass=pane(f,a,b,w), bar=(1.-smoothstep(.012,.012+w.x*1.5,abs(f.x-.5)))*fine;
       vec3 sky=mix(vec3(.05,.08,.12),uZenith*.55+uHaze*.35,clamp(f.y*.75+.1*r,0.,1.)*.6); vec3 inside=mix(sky,vec3(.62,.55,.45),step(.68,r)*.45*step(f.y,.55+r*.2)*(1.-shop));
       diffuseColor.rgb*=.95+.05*step(.5,fract(vWin.y*8.))*fine; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.78,.74),frame); diffuseColor.rgb=mix(diffuseColor.rgb,inside,glass*(1.-bar)); lamp=glass*(1.-bar)*max(step(.45,r)*(.45+r*.8),shop); }`)
-    .replace('#include <opaque_fragment>', 'outgoingLight+=lamp*(uNight+.12*step(999.,vWin.z))*vec3(1.6,.86,.36);\n#include <opaque_fragment>');
+    .replace('#include <opaque_fragment>', 'outgoingLight+=lamp*(uNight+.12*step(999.,vWin.z))*vec3(1.25,.62,.24);\n#include <opaque_fragment>');
 });
 /** Foot, eaves and number of floors of a building from the map. */
 export function houseSize(B, A) { const hs = B.p.map((q) => heightAt(q[0], q[1])), lo = Math.min(...hs) - 1, hi = Math.max(...hs), hotel = /hotel|apart/.test(B.k + B.t), floors = B.l || (hotel ? (A > 500 ? 5 : 4) : A > 700 ? 5 : A > 300 ? 3 : A > 60 ? 2 : 1); return { lo, hi, floors, top: Math.max(hi + 2.4, (lo + 1 + hi) / 2 + floors * 3.1) }; }
