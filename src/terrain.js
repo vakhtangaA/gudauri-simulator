@@ -42,7 +42,7 @@ export class Terrain {
         vec3 mask=e<1.?texture2D(uMask,uvI).rgb*(1.-e):vec3(0.); float steep=length(sl), piste=smoothstep(.25,.75,mask.r+(n3.r-.5)*.25), road=smoothstep(.3,.7,mask.g)*smoothstep(430.,500.,distance(P,uBase)), wood=mask.b;
         n2=(n2-.5)*1.3+.5; float near1=exp(-dist/45.), near2=exp(-dist/260.);
         float cut=(1.-piste)*(1.-road)*(1.-smoothstep(9000.,20000.,dist)), wide=smoothstep(700.,1100.,dist); vec3 fc=vec3(0.,0.,.5); if(cut>.01){ if(wide<=0.) fc=facet(P,19.); else if(wide>=1.) fc=facet(P,74.); else fc=mix(facet(P,19.),facet(P,74.),wide); } steep=mix(steep,length(fc.xy),cut);
-        float rock=smoothstep(.66,.82, steep+(n1.r-.5)*.5+(fc.z-.5)*.12+(n2.g-.5)*.12)*(1.-piste)*(1.-road);
+        float rock=smoothstep(.66,.82, steep+(n1.r-.5)*.5+(fc.z-.5)*.12+(n2.g-.5)*.12)*(1.-piste)*(1.-road)*(1.-.85*smoothstep(3500.,4300.,vW.y)); // the high summits are under ice
         float bare=smoothstep(1700.,1500., vW.y+(n1.g-.5)*700.+(fc.z-.5)*200.*smoothstep(250.,1500.,dist)+((n2.g-.5)*330.+(n3.g-.5)*260.*near2)*(1.-smoothstep(600.,1800.,dist)))*(1.-piste);
         gRock=max(rock,bare); sl=mix(sl,fc.xy,cut*.8);
         sl+=.55*((n2.rg-.5)*mix(.16,.02,piste)*(1.+rock*2.5)+(texture2D(uNoise,vec2(P.x*.9+P.y*.45,P.y*.9-P.x*.45)*vec2(1./26.,1./7.)).rg-.5)*.13*near2*(1.-piste)+(n3.rg-.5)*mix(.2,.03,piste)*near2*(1.+rock*3.)+(n4.rg-.5)*.22*near1*(1.-piste*.7));

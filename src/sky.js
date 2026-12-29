@@ -30,7 +30,7 @@ export class Sky {
         #include <colorspace_fragment>
       }` }));
     this.dome.frustumCulled = false; this.dome.renderOrder = -10; scene.add(this.dome);
-    this.toward = new THREE.Vector3();
+    this.toward = new THREE.Vector3(); this.cover = 0.32; this.thin = 1;
   }
   update(dt, focus) {
     this.hour = (this.hour + dt / 100) % 24; this.snowing += (this.wantSnow - this.snowing) * Math.min(1, dt * 0.5);
@@ -41,9 +41,9 @@ export class Sky {
     mix(U.uZenith.value, ZENITH, el); mix(U.uHaze.value, HAZE, el); mix(U.uSunCol.value, SUN, el).multiplyScalar(day);
     const grey = lerp(0.035, 0.62, smooth(-8, 12, el)); U.uHaze.value.lerp(new THREE.Color(grey * 0.95, grey, grey * 1.06), storm * 0.9);
     U.uGlow.value.copy(U.uSunCol.value).multiplyScalar(lerp(0.75, 0.22, smooth(0, 20, el)) * smooth(-9, 0, el) * (1 - storm * 0.9)); if (el < 0) U.uGlow.value.setRGB(1, 0.42, 0.2).multiplyScalar(0.7 * smooth(-10, -1, el) * (1 - storm));
-    U.uNight.value = night; U.uDensity.value = lerp(1 / 62000, 1 / 900, storm ** 1.6); U.uCloud.value = lerp(0.32, 1, storm); this.dome.material.uniforms.uStorm.value = storm;
+    U.uNight.value = night; U.uDensity.value = lerp(1 / 62000, 1 / 900, storm ** 1.6); U.uCloud.value = lerp(this.cover, 1, storm); this.dome.material.uniforms.uStorm.value = storm;
     // valley fog: thick from the evening until late morning, thin in the afternoon, gone in a snowstorm
-    U.uFog.value = (lerp(0.15, 1, Math.max(1 - smooth(11, 14, this.hour), smooth(17, 20.5, this.hour))) * (1 - storm)) / 45000;
+    U.uFog.value = (lerp(0.15, 1, Math.max(1 - smooth(11, 14, this.hour), smooth(17, 20.5, this.hour))) * (1 - storm) * this.thin) / 45000;
     U.uFogCol.value.copy(U.uHaze.value).multiplyScalar(0.6).add(new THREE.Color().copy(U.uSunCol.value).multiplyScalar(0.4)).add(new THREE.Color(0.07, 0.1, 0.19).multiplyScalar(night));
     const useMoon = el < -4; this.toward.copy(useMoon ? moon : U.uSun.value); if (!useMoon && this.toward.y < 0.02) this.toward.setY(0.02).normalize();
     if (useMoon) { this.light.color.set('#9db8ea'); this.light.intensity = 0.55 * night * (1 - storm * 0.7); } else { this.light.color.copy(mix(new THREE.Color(), SUN, el)); this.light.intensity = 4 * day * (1 - storm * 0.85); }

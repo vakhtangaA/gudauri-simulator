@@ -37,6 +37,8 @@ grid(768, 80, 'outer.bin');
 const els = JSON.parse(readFileSync('raw/osm.json')).elements;
 const line = (g) => g.filter(Boolean).map((p) => toXZ(p).map(r1));
 const title = (t) => (t['name:en'] || t.int_name || t.name || '').replace('Frini', 'Firni');
+/** Georgian and Russian names, where the map has them. */
+const local = (t) => { const ka = t['name:ka'] || (/[ა-ჰ]/.test(t.name || '') ? t.name : ''), ru = t['name:ru'] || ''; return { ...(ka && { ka }), ...(ru && { ru }) }; };
 const len = (p) => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
 const map = { lifts: [], pistes: [], runs: [], buildings: [], roads: [], woods: [], scrub: [], water: [], streams: [], peaks: [], places: [] };
 const same = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.3;
@@ -75,10 +77,10 @@ for (const e of els) {
   else if (t.natural === 'scrub') map.scrub.push(...rings(e));
   else if (t.natural === 'water') map.water.push(...rings(e));
   else if (t.waterway && e.geometry) map.streams.push({ k: t.waterway, p: line(e.geometry) });
-  else if (t.natural === 'peak') map.peaks.push({ n: title(t), e: parseFloat(t.ele) || 0, p: toXZ(e).map(r1) });
+  else if (t.natural === 'peak') map.peaks.push({ n: title(t), e: parseFloat(t.ele) || 0, p: toXZ(e).map(r1), ...local(t) });
   else if (title(t) && (t.tourism || t.amenity || t.historic)) {
     const g = e.lat ? e : e.geometry?.[0] || e.members?.find((m) => m.geometry)?.geometry[0];
-    if (g) map.places.push({ n: title(t), k: t.tourism || t.amenity || t.historic, p: toXZ(g).map(r1) });
+    if (g) map.places.push({ n: title(t), k: t.tourism || t.amenity || t.historic, p: toXZ(g).map(r1), ...local(t) });
   }
 }
 // Runs for the races: named pieces joined end to end, always downhill.

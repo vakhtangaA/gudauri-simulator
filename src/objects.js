@@ -159,6 +159,13 @@ export function along(r, s) {
 }
 
 // ---------- landmarks and the road
+/** The orange and white stone of the mineral springs beside the pass road. */
+export function travertine(scene) {
+  const X = (44.4704 - 44.487) * 82090, Z = -(42.532 - 42.491) * 111080, N = 46, E = 0.5, e = 4, sx = heightAt(X + e, Z) - heightAt(X - e, Z), sz = heightAt(X, Z + e) - heightAt(X, Z - e), l = Math.hypot(sx, sz) || 1, dx = -sx / l, dz = -sz / l, pos = [], col = [], idx = [], c = new THREE.Color(), W = new THREE.Color('#f2ead9'), O = new THREE.Color('#d9772b'), R = new THREE.Color('#a8481d');
+  const wave = (a, b) => Math.sin(a * 1.7 + Math.sin(b * 1.3) * 1.6) * 0.5 + Math.sin(b * 2.9 - a * 0.8) * 0.3 + Math.sin(a * 5.3 + b * 4.1) * 0.2;
+  for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { const u = (i / N) * 2 - 1, v = (j / N) * 2 - 1, wide = 30 + 22 * (v + 1), rim = Math.min(1, 2.4 * (0.8 + 0.2 * wave(u * 2.6 + 1, v * 2.6) - Math.hypot(u, v))), a = u * wide + wave(v * 4, 2) * 9 * (1 - Math.abs(v)), b = v * 58, x = X - dz * a + dx * b, z = Z + dx * a + dz * b, step = Math.floor((v * 3 + wave(u * 3, v * 2) * 0.5) * 3) / 3; pos.push(x, heightAt(x, z) + (rim > 0 ? E * rim * 1.4 + 1.1 * rim + (v * 3 - step) * 0.9 * rim : Math.max(-3, rim * 9)), z); const w = wave(u * 5.2, v * 3.1) + (step * 7.3 % 1) * 0.25; c.copy(W).lerp(O, Math.min(1, Math.max(0, 0.55 + w * 1.1))); if (w > 0.45) c.lerp(R, (w - 0.45) * 1.4); col.push(c.r, c.g, c.b); if (i && j) { const o = i * (N + 1) + j; idx.push(o, o - 1, o - N - 2, o, o - N - 2, o - N - 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); const f = g.toNonIndexed(); f.computeVertexNormals(); const m = new THREE.Mesh(f, weather(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }))); m.receiveShadow = true; scene.add(m);
+}
 export function landmarks(scene) {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 256; const g = c.getContext('2d'), P = ['#d8412f', '#f0a92e', '#2f7fb8', '#3a9a77', '#f3e2bd', '#6b3f8f', '#e77a3c', '#1d3f73'];
   for (let y = 0; y < 256; y += 8) for (let x = 0; x < 2048; x += 8) { const a = Math.sin(x / 90 + Math.sin(y / 40) * 2) + Math.cos(y / 28 + x / 210), q = Math.floor((a + 2) * 2 + hash(x, y) * 0.9); g.fillStyle = P[((q % 8) + 8) % 8]; g.fillRect(x, y, 7.4, 7.4); }
