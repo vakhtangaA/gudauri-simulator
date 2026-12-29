@@ -5,7 +5,8 @@ import { U, prepareShade, weather } from './shade.js';
 import { Terrain } from './terrain.js';
 import { Sky } from './sky.js';
 import { Lifts, Village, Wild, Kickers, Traffic, landmarks, along, label, tint, box, rod } from './objects.js';
-import { Skier, smallSkier } from './skier.js';
+import { Skier } from './skier.js';
+import { smallSkier, dressed } from './people.js';
 import { Quarter } from './quarter.js';
 import { Ride, wrap } from './ride.js';
 import { Puffs, Snowfall, Tracks, glow } from './fx.js';
@@ -27,7 +28,7 @@ const shadeLand = prepareShade(); bar(0.8); await new Promise((r) => setTimeout(
 const runs = land.map.runs; runs.forEach((r) => { // a run starts on the crest, not on the path from the lift to it
   along(r, 0); let top = 0, high = -1; for (let s = 0; s < 140; s += 5) { const a = along(r, s), h = heightAt(a.x, a.z); if (h > high) { high = h; top = s; } } if (top > 5) { const a = along(r, top); r.p = [[a.x, a.z], ...r.p.filter((_, i) => r.sum[i] > top + 1)]; r.sum = null; along(r, 0); } r.len = r.sum.at(-1);
 });
-const terrain = new Terrain(scene), sky = new Sky(scene), lifts = new Lifts(scene), village = new Village(scene), wild = new Wild(scene, touch), kickers = new Kickers(scene, runs), monument = landmarks(scene), traffic = new Traffic(scene), quarter = new Quarter(scene, lifts);
+const terrain = new Terrain(scene), sky = new Sky(scene), lifts = new Lifts(scene), village = new Village(scene), wild = new Wild(scene, touch), kickers = new Kickers(scene, runs), monument = landmarks(scene), traffic = new Traffic(scene), quarter = new Quarter(scene, lifts, village);
 const ride = new Ride({ monument, village, wild, kickers, lifts }), skier = new Skier(scene), spray = new Puffs(scene, 1300), cloud = new Puffs(scene, 900, 0.85), flakes = new Snowfall(scene, touch ? 3500 : 8000), tracks = new Tracks(scene), sound = new Sound(), chart = new Chart($('#chart canvas'));
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(0, 0, 0, 'YXZ'), A = new THREE.Vector3(), B = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1), UP = new THREE.Vector3(0, 1, 0), Col = new THREE.Color();
 
@@ -35,7 +36,7 @@ const glowMat = (c) => weather(new THREE.MeshLambertMaterial({ vertexColors: tru
 
 // ---------- the others on the piste
 const crowd = []; { const n = touch ? 90 : 190, all = runs.reduce((s, r) => s + r.len, 0); for (let i = 0; i < n; i++) { let d = hash(i, 71) * all, r = runs[0]; for (const q of runs) { r = q; if (d < q.len) break; d -= q.len; } crowd.push({ r, s: d % r.len, v: 6 + hash(i, 72) * 7, a: 4 + hash(i, 73) * 6, w: 22 + hash(i, 74) * 26, p: hash(i, 75) * 9, c: hash(i, 76), down: 0, x: 0, y: 0, z: 0 }); } }
-const folk = new THREE.InstancedMesh(smallSkier(), weather(new THREE.MeshLambertMaterial({ vertexColors: true })), crowd.length), ghost = new THREE.Mesh(smallSkier(), new THREE.MeshBasicMaterial({ color: 0x35a7ff, transparent: true, opacity: 0.45, depthWrite: false })); crowd.forEach((c, i) => folk.setColorAt(i, Col.setHSL(c.c, 0.75, 0.5))); folk.frustumCulled = false; folk.castShadow = true; ghost.visible = false; scene.add(folk, ghost);
+const folk = new THREE.InstancedMesh(smallSkier(), dressed(), crowd.length), ghost = new THREE.Mesh(smallSkier(), new THREE.MeshBasicMaterial({ color: 0x35a7ff, transparent: true, opacity: 0.45, depthWrite: false })); crowd.forEach((c, i) => folk.setColorAt(i, Col.setHSL(c.c, 0.75, 0.5))); folk.frustumCulled = false; folk.castShadow = true; ghost.visible = false; scene.add(folk, ghost);
 function people(dt, eye) {
   let n = 0; for (const c of crowd) {
     if (c.down > 0) c.down -= dt; else { const old = Math.sin(c.s / c.w + c.p); c.s += c.v * (0.75 + 0.25 * Math.abs(old)) * dt; if (c.s > c.r.len) c.s = 0; }
@@ -155,7 +156,7 @@ export function step(dt) {
   if (state.play && !state.drone) { if (state.seat) liftStep(dt); else { const n = Math.ceil(dt / (1 / 120)); for (let i = 0; i < n; i++) ride.step(dt / n, race?.wait > 0 ? zero_ : I); } raceStep(dt); slideStep(dt); state.comboT -= dt; if (state.comboT < 0) state.combo = 1; }
   const p = ride.pos, sp = ride.vel.length(), eye = cam.position; lifts.update(dt, eye); pose(dt); camera(dt, T); cam.updateMatrixWorld();
   if (ride.mode === 'ski' && state.play) { const k = Math.min(6, (Math.abs(ride.slip) * 0.5 + (I.brake ? sp * 0.25 : 0) + (maskAt(p.x, p.z, 0) < 0.3 ? sp * 0.09 : sp * 0.015)) * dt * 60); const s = Math.sign(ride.slip) || 1, cx = Math.cos(ride.yaw), cz = -Math.sin(ride.yaw); for (let i = 0; i < k - Math.random(); i++) spray.add(p.x + (Math.random() - 0.5) * 0.7, p.y + 0.06, p.z + (Math.random() - 0.5) * 0.7, ride.vel.x * 0.55 + cx * s * Math.random() * 4.5, 0.8 + Math.random() * (1.5 + Math.abs(ride.slip) * 0.3), ride.vel.z * 0.55 + cz * s * Math.random() * 4.5, 0.18 + Math.random() * 0.55, 0.35 + Math.random() * 0.6); }
-  tracks.update(ride.mode === 'ski' && state.play, p.x, p.z, ride.yaw, skier.snowboard ? 0.13 : 0.05 + Math.min(0.12, Math.abs(ride.slip) * 0.015), skier.snowboard, (x, z, y) => ride.ground(x, z, y), p.y); people(dt, eye); traffic.update(dt, eye); quarter.update(dt, eye); wild.update(eye);
+  tracks.update(ride.mode === 'ski' && state.play, p.x, p.z, ride.yaw, skier.snowboard ? 0.13 : 0.05 + Math.min(0.12, Math.abs(ride.slip) * 0.015), skier.snowboard, (x, z, y) => ride.ground(x, z, y), p.y); people(dt, eye); traffic.update(dt, eye); quarter.update(dt, eye); village.update(eye); wild.update(eye);
   sky.update(dt, state.play && !state.drone ? p : eye); glow.value.copy(sky.hemi.color).multiplyScalar(sky.hemi.intensity * 0.42).add(Col.copy(sky.light.color).multiplyScalar(sky.light.intensity * 0.24)); const H = renderer.domElement.height / (2 * Math.tan((cam.fov * Math.PI) / 360)); spray.update(dt, H); cloud.update(dt, H); flakes.update(dt, eye, sky.snowing, H); for (const s of signs) { const d = s.position.distanceTo(eye); s.visible = state.play && d < s.userData.far * (sky.snowing > 0.5 ? 0.15 : 1) && d > 12; s.material.opacity = smooth(s.userData.far, s.userData.far * 0.8, d); }
   terrain.update(cam); hud(dt, sp); sound.update({ speed: state.drone ? 6 : sp, slip: Math.abs(ride.slip) + (I.brake ? sp * 0.4 : 0), ground: ride.mode === 'ski', rumble: state.slide ? 1 : 0, lift: !!state.seat, quiet: !state.play });
 }
@@ -174,4 +175,4 @@ function frame(now) { requestAnimationFrame(frame); if (G.hold) return; const re
   if (since > 1.5 && !document.hidden) { const old = sharp; if (ms > 24) sharp = Math.max(0.6, sharp * 0.86); else if (ms < 17.6 && sharp < 1 && ++slow > 6) { sharp = Math.min(1, sharp * 1.1); slow = 0; } if (sharp !== old) fit(); since = 0; } // before drawing: a new size empties the picture
   input(); if (!busy()) step(dt); shadeLand(renderer, sky.toward, false); renderer.render(scene, cam);
 }
-const G = (window.G = { board: () => skier.snowboard, maskAt, raceStep, slideStep, wild, sky,  hold: false, ride, state, sky, cam, lifts, runs, step, render: () => { shadeLand(renderer, sky.toward, true); renderer.render(scene, cam); }, I, startRace, goRun, drop, back, renderer, terrain, tap, race: () => race, along, par, startSlide, heightAt, fly, crowd, monument, get ms() { return ms; }, get sharp() { return sharp; } }); requestAnimationFrame(frame);
+const G = (window.G = { village, board: () => skier.snowboard, maskAt, raceStep, slideStep, wild, sky,  hold: false, ride, state, sky, cam, lifts, runs, step, render: () => { shadeLand(renderer, sky.toward, true); renderer.render(scene, cam); }, I, startRace, goRun, drop, back, renderer, terrain, tap, race: () => race, along, par, startSlide, heightAt, fly, crowd, monument, get ms() { return ms; }, get sharp() { return sharp; } }); requestAnimationFrame(frame);

@@ -58,5 +58,3 @@ export class Skier {
     }
   }
 }
-/** A simple skier in one piece for the crowd and the ghost. */
-export function smallSkier() { return mergeGeometries([box(0.09, 0.03, 1.65, -0.13, 0.02, 0, '#c8d0d8'), box(0.09, 0.03, 1.65, 0.13, 0.02, 0, '#c8d0d8'), rod(0.085, v(-0.13, 0.08, 0), v(-0.11, 0.5, -0.17), '#2a3342', 5), rod(0.085, v(0.13, 0.08, 0), v(0.11, 0.5, -0.17), '#2a3342', 5), rod(0.1, v(-0.11, 0.5, -0.17), v(-0.08, 0.78, 0.13), '#2a3342', 5), rod(0.1, v(0.11, 0.5, -0.17), v(0.08, 0.78, 0.13), '#2a3342', 5), tint(new THREE.CapsuleGeometry(0.19, 0.32, 3, 8).rotateX(-0.5).translate(0, 1.05, -0.02), '#ffffff'), rod(0.06, v(-0.2, 1.22, -0.12), v(-0.36, 0.95, -0.42), '#ffffff', 5), rod(0.06, v(0.2, 1.22, -0.12), v(0.36, 0.95, -0.42), '#ffffff', 5), rod(0.012, v(-0.36, 0.98, -0.42), v(-0.46, 0.1, 0.2), '#20262e', 4), rod(0.012, v(0.36, 0.98, -0.42), v(0.46, 0.1, 0.2), '#20262e', 4), tint(new THREE.SphereGeometry(0.15, 8, 7).translate(0, 1.52, -0.2), '#28303c')]); }
