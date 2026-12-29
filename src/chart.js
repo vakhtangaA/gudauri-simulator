@@ -7,10 +7,9 @@ export class Chart {
   constructor(canvas) { this.c = canvas; const w = 900, h = Math.round((w * (Z1 - Z0)) / (X1 - X0)); canvas.width = w; canvas.height = h; this.k = w / (X1 - X0); this.base = null; }
   xy(x, z) { return [(x - X0) * this.k, (z - Z0) * this.k]; }
   from(px, py) { return [px / this.k + X0, py / this.k + Z0]; }
-  draw(me, prize, chosen) {
+  draw(me, chosen) {
     const { c } = this, g = c.getContext('2d'); if (!this.base) this.base = this.ground(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.base, 0, 0); const line = (p) => { g.beginPath(); p.forEach((q, i) => { const [a, b] = this.xy(q[0], q[1]); i ? g.lineTo(a, b) : g.moveTo(a, b); }); }; g.lineCap = g.lineJoin = 'round';
     if (chosen) { line(chosen.p); g.strokeStyle = '#ffb21a'; g.lineWidth = 15; g.stroke(); line(chosen.p); g.strokeStyle = LEVEL[chosen.level]; g.lineWidth = 6; g.stroke(); }
-    for (const p of prize) { const [a, b] = this.xy(p.x, p.z); g.fillStyle = p.got ? '#8d99a8' : '#ffb21a'; g.strokeStyle = '#12203a'; g.lineWidth = 2; g.beginPath(); g.ellipse(a, b, 8, 5.5, -0.5, 0, 7); g.fill(); g.stroke(); }
     const [a, b] = this.xy(me.x, me.z); g.save(); g.translate(a, b); g.rotate(-me.yaw); g.fillStyle = '#e8482c'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -17); g.lineTo(11, 12); g.lineTo(0, 6); g.lineTo(-11, 12); g.closePath(); g.stroke(); g.fill(); g.restore();
   }
   ground() {

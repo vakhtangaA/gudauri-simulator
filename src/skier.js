@@ -43,13 +43,13 @@ export class Skier {
     const legs = [['L', -1], ['R', 1]], foot = {}, fwd = v(0, 0, -1);
     for (const [s, k] of legs) { const ski = this['ski' + s], f = sb ? v(0, 0.1, k * 0.24) : v(k * wide, 0.12, -lean * k * 0.13); if (hang) f.lerp(v(k * 0.14, 0.32, -0.28), hang); if (P.grab && !sb) f.y += P.grab * 0.06 * (k + 1); foot[s] = f; ski.position.set(f.x, f.y - 0.12, f.z); ski.rotation.set(P.air * 0.12 * (1 - hang), P.brake * -k * 0.42 + P.grab * k * 0.32, -lean * 0.75, 'YXZ'); }
     this.board.rotation.set(0, 0, -lean * 0.75); this.board.position.set(0, hang * 0.2, 0);
-    const side = sb ? 1 : 0, right = sb ? v(0, 0, -1) : v(1, 0, 0), front = sb ? v(1, 0, 0) : fwd; if (sb) hip.set(-lean * 0.38 - 0.1 * low, hip.y, 0);
+    const side = sb ? 1 : 0, right = sb ? v(0, 0, 1) : v(1, 0, 0), front = sb ? v(1, 0, 0) : fwd; if (sb) hip.set(-lean * 0.38 - 0.1 * low, hip.y, 0);
     const bend = lerp(lerp(0.3 + low * 0.55 + P.tuck * 0.55, 0.12, sit), 0.05, hang), up = v(-lean * 0.12, Math.cos(bend), 0).addScaledVector(front, Math.sin(bend)).normalize(), neck = hip.clone().addScaledVector(up, 0.56);
     const basis = new THREE.Matrix4(), X = right.clone().addScaledVector(up, -right.dot(up)).normalize(), Z = new THREE.Vector3().crossVectors(X, up); basis.makeBasis(X, up, Z); this.torso.position.copy(hip); this.torso.quaternion.setFromRotationMatrix(basis);
     this.head.position.copy(neck).addScaledVector(up, 0.03); this.head.rotation.set(sb ? 0 : -bend * 0.12, sb ? 0 : lean * -0.25, -lean * 0.2, 'YXZ');
     const pump = Math.sin(this.t * 7) * P.push, wob = Math.sin(this.t * 13) * P.wreck;
     for (const [s, k] of legs) {
-      const h = hip.clone().addScaledVector(right, sb ? k * 0.1 * -1 : k * 0.1), kd = sb ? front.clone().addScaledVector(v(0, 0, k), 0.35) : v(k * 0.12, 0.1, -1), ft = foot[s].clone(); const knee = this.joint(h, ft, 0.45, 0.46, kd); this.put('thigh' + s, h, knee); this.put('shin' + s, knee, ft);
+      const h = hip.clone().addScaledVector(right, k * 0.1), kd = sb ? front.clone().addScaledVector(v(0, 0, k), 0.35) : v(k * 0.12, 0.1, -1), ft = foot[s].clone(); const knee = this.joint(h, ft, 0.45, 0.46, kd); this.put('thigh' + s, h, knee); this.put('shin' + s, knee, ft);
       const sh = hip.clone().addScaledVector(up, 0.48).addScaledVector(X, k * 0.21); let hand = hip.clone().addScaledVector(right, k * lerp(0.36, 0.13, P.tuck)).addScaledVector(front, lerp(0.42, 0.5, P.tuck) + pump * 0.3).add(v(0, lerp(0.24, 0.3, P.tuck) + lean * k * 0.1 + pump * 0.12, 0));
       if (sb) hand.addScaledVector(right, k * 0.2).y += 0.1; if (P.air > 0.01) hand.lerp(hip.clone().addScaledVector(right, k * 0.62).add(v(0, 0.5 + 0.08 * Math.sin(this.t * 9 + k), -0.1)), P.air * 0.75 * (1 - P.grab)); if (P.grab > 0.01 && k > 0) hand.lerp(foot.R.clone().add(v(0.07, 0.03, sb ? -0.2 : 0.2)), P.grab);
       if (sit > 0.01) hand.lerp(hip.clone().add(v(k * 0.17, 0.2, -0.35)), sit); if (hang > 0.01) hand.lerp(hip.clone().add(v(k * 0.24, 0.98 - lean * k * 0.25, -0.06)), hang); if (P.wreck > 0.01) hand.lerp(hip.clone().add(v(k * 0.6, 0.6 + wob * k * 0.4, wob * 0.4)), P.wreck);
