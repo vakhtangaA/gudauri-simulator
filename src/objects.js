@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { land, heightAt, slopeAt, maskAt, hash, clamp, lerp, INNER_SIZE } from './land.js';
+import { land, heightAt, slopeAt, maskAt, bareAt, hash, clamp, lerp, INNER_SIZE } from './land.js';
 import { weather, U } from './shade.js';
 import { Soup, house, houseMaterial, houseSize } from './house.js';
 
@@ -121,7 +121,7 @@ export class Wild {
       const id = (i * 5000 + a) * 7 + 1, jd = (j * 5000 + b) * 7 + 3, x = i * CELL + (a + hash(id, jd)) * step, z = j * CELL + (b + hash(id + 1, jd)) * step, q = hash(id + 2, jd); if (Math.max(Math.abs(x), Math.abs(z)) > INNER_SIZE / 2 - 20) continue;
       const wood = maskAt(x, z, 2), clear = maskAt(x, z, 0) + maskAt(x, z, 1); if (clear > 0.12) continue;
       if (q < wood * 0.8) { const y = heightAt(x, z); if (y < 2550) c.trees.push({ x, y: y - 0.2, z, s: 0.65 + hash(id + 3, jd) * 0.75, r: q * 40, t: hash(id + 4, jd) }); }
-      else if (q > 0.965) { const [sx, sz] = slopeAt(x, z, 6), k = Math.hypot(sx, sz); if (k > 0.42 && hash(id + 5, jd) < k * 0.9) { const s = 0.6 + hash(id + 6, jd) ** 3 * 3.4; c.rocks.push({ x, y: heightAt(x, z) - s * 0.12, z, s, r: q * 900 }); } }
+      else if (q > 0.965) { const [sx, sz] = slopeAt(x, z, 6), k = Math.hypot(sx, sz), open = bareAt(x, z); if (k > 0.3 && ![[22, 0], [-22, 0], [0, 22], [0, -22]].some(([u, v]) => maskAt(x + u, z + v, 0) > 0.2) && hash(id + 5, jd) < open * 1.3 + 0.02) { const s = 0.6 + hash(id + 6, jd) ** 3 * 3.4; c.rocks.push({ x, y: heightAt(x, z) - s * 0.12, z, s, r: q * 900 }); } }
     }
     if (this.cells.size > 900) this.cells.clear(); this.cells.set(key, c); return c;
   }

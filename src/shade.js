@@ -49,13 +49,15 @@ export function weather(mat, more) {
 }
 
 const float = (a, n) => { const t = new THREE.DataTexture(a, n, n, THREE.RedFormat, THREE.FloatType); t.needsUpdate = true; return t; };
+/** Slope in r and g; b tells hollows (below 0) from ridges (above 0), near and wide together. */
 function slopes(a, n, cell) {
-  const o = new Uint16Array(n * n * 2), f = THREE.DataUtils.toHalfFloat;
+  const o = new Uint16Array(n * n * 4), f = THREE.DataUtils.toHalfFloat;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const l = i ? i - 1 : i, r = i < n - 1 ? i + 1 : i, u = j ? j - 1 : j, d = j < n - 1 ? j + 1 : j;
-    o[(j * n + i) * 2] = f((a[j * n + r] - a[j * n + l]) / ((r - l) * cell)); o[(j * n + i) * 2 + 1] = f((a[d * n + i] - a[u * n + i]) / ((d - u) * cell));
+    const k = j * n + i; let hump = 0; for (const [q, w] of cell < 20 ? [[3, 0.5], [9, 0.5]] : [[2, 0.55], [5, 0.45]]) { const e = Math.max(0, i - q) - i, g = Math.min(n - 1, i + q) - i, t = (Math.max(0, j - q) - j) * n, b = (Math.min(n - 1, j + q) - j) * n; hump += ((a[k] - (a[k + e] + a[k + g] + a[k + t] + a[k + b] + a[k + e + t] + a[k + g + t] + a[k + e + b] + a[k + g + b]) / 8) / (q * cell)) * w; }
+    o[k * 4 + 2] = f(hump); o[k * 4] = f((a[j * n + r] - a[j * n + l]) / ((r - l) * cell)); o[k * 4 + 1] = f((a[d * n + i] - a[u * n + i]) / ((d - u) * cell));
   }
-  const t = new THREE.DataTexture(o, n, n, THREE.RGFormat, THREE.HalfFloatType);
+  const t = new THREE.DataTexture(o, n, n, THREE.RGBAFormat, THREE.HalfFloatType);
   t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 }
 function noiseTexture() { // four octave blends of tiling noise in r, g, b, a

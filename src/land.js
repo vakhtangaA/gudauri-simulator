@@ -1,8 +1,8 @@
 // Heights of the ground. The GPU (shade.js) and the physics evaluate the very same spline.
-export const INNER = { n: 1536, cell: 10 }, OUTER = { n: 768, cell: 80 };
+export const INNER = { n: 1536, cell: 10 }, OUTER = { n: 1536, cell: 40 };
 export const INNER_SIZE = INNER.n * INNER.cell, WORLD_SIZE = OUTER.n * OUTER.cell;
 export const EDGE0 = 7100, EDGE1 = 7500;
-export const land = { inner: null, outer: null, map: null, mask: null, maskN: 1536, maskCanvas: null, dirCanvas: null };
+export const land = { inner: null, outer: null, map: null, mask: null, maskN: 1536, maskCanvas: null, dirCanvas: null, photo: {}, bare: null };
 
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -43,6 +43,20 @@ export function maskAt(x, z, c) {
   return i < 0 || j < 0 || i >= n || j >= n ? 0 : land.mask[(j * n + i) * 4 + c] / 255;
 }
 
+/** How much rock or grass showed through the snow in the satellite pictures, 0..1 */
+export function bareAt(x, z) { const n = INNER.n, i = Math.floor(x / 10 + n / 2), j = Math.floor(z / 10 + n / 2); return i < 0 || j < 0 || i >= n || j >= n ? 0 : land.bare[j * n + i] / 255; }
+
+/** Undoes grid() in tools/build-data.mjs */
+async function survey(file, n, unit) {
+  const r = await fetch(`./data/${file}`); if (!r.ok) throw new Error(file); let b = await r.arrayBuffer(); const m = new Uint8Array(b, 0, 2);
+  if (m[0] === 31 && m[1] === 139) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const d = new Uint8Array(b), q = new Int32Array(n * n), o = new Float32Array(n * n);
+  for (let j = 0, k = 0; j < n; j++) for (let i = 0; i < n; i++, k++) { const z = d[k] | (d[k + n * n] << 8); q[k] = ((z >> 1) ^ -(z & 1)) + (i ? q[k - 1] : 0) + (j ? q[k - n] : 0) - (i && j ? q[k - n - 1] : 0) + (k ? 0 : 2000 / unit); o[k] = q[k] * unit; }
+  return o;
+}
+async function picture(file) { const i = new Image(); i.src = `./data/${file}.webp`; await i.decode(); return i; }
+function gray(img) { const n = img.width, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, n, n).data, o = new Uint8Array(n * n); for (let i = 0; i < o.length; i++) o[i] = d[i * 4]; return o; }
+
 const ROAD = { trunk: 10, secondary: 8, residential: 5, unclassified: 5, service: 4, pedestrian: 5, construction: 8 };
 function paint(size) {
   const make = () => { const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d', { willReadFrequently: false }); g.fillStyle = '#000'; g.fillRect(0, 0, size, size); g.scale(size / INNER_SIZE, size / INNER_SIZE); g.translate(INNER_SIZE / 2, INNER_SIZE / 2); g.lineCap = g.lineJoin = 'round'; return [c, g]; };
@@ -67,11 +81,9 @@ function paint(size) {
 }
 
 export async function loadLand(phone, progress) {
-  const bin = async (f) => new Uint16Array(await (await fetch(`./data/${f}`)).arrayBuffer());
-  const [a, b, map] = await Promise.all([bin('inner.bin'), bin('outer.bin'), fetch('./data/map.json').then((r) => r.json())]);
+  const [raw, outer, map, near, far, ground, bumps] = await Promise.all([survey('inner.bin', 768, 0.1), survey('outer.bin', OUTER.n, 0.25), fetch('./data/map.json').then((r) => r.json()), ...['bare-in', 'bare-out', 'ground', 'fine'].map(picture)]);
   land.map = map; { const g = map.lifts.find((l) => l.name === 'Goodaura').p[0]; land.base = { x: g[0], z: g[1] }; } progress(0.3);
-  land.outer = Float32Array.from(b, (v) => v / 10);
-  const raw = Float32Array.from(a, (v) => v / 10);
+  land.outer = outer; land.photo = { near, far, ground }; land.bare = gray(near); const fine = gray(bumps);
   [land.maskCanvas, land.dirCanvas] = paint(phone ? 2048 : 4096);
   // the same map, small, for the program itself
   const small = document.createElement('canvas'); small.width = small.height = land.maskN;
@@ -84,13 +96,13 @@ export async function loadLand(phone, progress) {
   for (const h of map.buildings) q.fillRect(h.p[0][0] - 25, h.p[0][1] - 25, 50, 50);
   const calm = q.getImageData(0, 0, 512, 512).data;
   progress(0.45); await new Promise((r) => setTimeout(r));
-  // twice as fine as the survey, with rolls and hollows that a 30 m survey cannot see
+  // twice as fine as the survey, with the bumps the satellite pictures show and small rolls that nothing can see from up there
   const n = INNER.n, out = new Float32Array(n * n), m = 768;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const x = (i + 0.5 - n / 2) * 10, z = (j + 0.5 - n / 2) * 10, u = clamp(i / 3 - 0.33, 0, 510.99), v = clamp(j / 3 - 0.33, 0, 510.99), ui = u | 0, vi = v | 0, fu = u - ui, fv = v - vi;
     const c = (p) => Math.max(calm[p], calm[p + 1]) / 255, o = (vi * 512 + ui) * 4;
     const still = Math.min(1, 1.6 * lerp(lerp(c(o), c(o + 4), fu), lerp(c(o + 2048), c(o + 2052), fu), fv));
-    out[j * n + i] = spline(raw, m, 20, x, z) + (noise(x / 85, z / 85) * 2.6 + noise(x / 34 + 9, z / 34) * 1.5) * (1 - 0.88 * still);
+    out[j * n + i] = spline(raw, m, 20, x, z) + ((fine[j * n + i] - 127.5) * (16 / 255) + noise(x / 85, z / 85) * 0.9 + noise(x / 34 + 9, z / 34) * 0.7) * (1 - 0.88 * still);
   }
   land.inner = out; progress(0.7);
 }

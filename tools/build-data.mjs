@@ -1,6 +1,7 @@
 // Turns raw/dem.tif (Copernicus GLO-30) and raw/osm.json (Overpass) into public/data.
 // Local frame: metres, x = east, z = south, origin = ORIGIN.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { fromFile } from 'geotiff';
 
 const ORIGIN = { lat: 42.491, lon: 44.487 };
@@ -21,17 +22,18 @@ function demAt(x, z) {
   for (let k = -1; k < 3; k++) row.push(cr(px(i - 1, j + k), px(i, j + k), px(i + 1, j + k), px(i + 2, j + k), fu));
   return cr(...row, fv);
 }
-function grid(n, cell, file) {
-  const out = new Uint16Array(n * n); let lo = 1e9, hi = -1e9;
+/** The first height counts from 2000 m, each other as the difference from what its neighbours suggest, low bytes then high bytes, gzipped: a third of the size. */
+function grid(n, cell, unit, file) {
+  const q = new Int32Array(n * n), out = Buffer.alloc(n * n * 2); let lo = 1e9, hi = -1e9;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    const h = demAt((i + 0.5 - n / 2) * cell, (j + 0.5 - n / 2) * cell);
-    lo = Math.min(lo, h); hi = Math.max(hi, h); out[j * n + i] = Math.round(h * 10);
+    const h = demAt((i + 0.5 - n / 2) * cell, (j + 0.5 - n / 2) * cell), k = j * n + i; lo = Math.min(lo, h); hi = Math.max(hi, h); q[k] = Math.round(h / unit);
+    const d = q[k] - ((i ? q[k - 1] : 0) + (j ? q[k - n] : 0) - (i && j ? q[k - n - 1] : 0)) - (k ? 0 : 2000 / unit), z = ((d << 1) ^ (d >> 31)) & 65535; out[k] = z & 255; out[k + n * n] = z >> 8;
   }
-  writeFileSync(`public/data/${file}`, out);
-  console.log(file, n, cell, 'm', lo.toFixed(0), '..', hi.toFixed(0));
+  const g = gzipSync(out, { level: 9 }); writeFileSync(`public/data/${file}`, g);
+  console.log(file, n, cell, 'm', lo.toFixed(0), '..', hi.toFixed(0), (g.length / 1e6).toFixed(2), 'MB');
 }
-grid(768, 20, 'inner.bin');
-grid(768, 80, 'outer.bin');
+grid(768, 20, 0.1, 'inner.bin');
+grid(1536, 40, 0.25, 'outer.bin');
 
 // ---------- map
 const els = JSON.parse(readFileSync('raw/osm.json')).elements;

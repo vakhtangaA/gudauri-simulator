@@ -7,12 +7,14 @@ The real Gudauri in 3D, in the browser: tap lifts, pistes, peaks and places, rea
     npm run build    # finished site in dist/, any static host will do
 
 `npm run data` rebuilds `public/data` from `raw/dem.tif` (Copernicus GLO-30, tile N42 E044) and `raw/osm.json` (Overpass export).
+`npm run photo` downloads two clear winter Sentinel-2 pictures (8 January 2025 and 11 March 2026) and works out from them where rock and grass show through the snow, what colour the ground is, and the bumps the 30 m heights miss. It needs Python with Pillow.
 
 `node tools/shot.mjs <script.mjs>` opens the running game in Chrome for tests; `window.G` is the handle.
 
 ## Data
 
 - Map: (c) OpenStreetMap contributors, ODbL 1.0. `public/data/map.json` is derived from it and stays under the ODbL.
+- Rock, snow cover and fine relief: contains modified Copernicus Sentinel data 2025 and 2026.
 - Heights: produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
 - Weather: Open-Meteo.com, CC BY 4.0, asked for live by the visitor's browser.
 - Typeface: FiraGO, SIL Open Font License 1.1.

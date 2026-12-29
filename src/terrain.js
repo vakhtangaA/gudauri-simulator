@@ -22,44 +22,54 @@ export class Terrain {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
     this.nodes = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4); this.nodes.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aNode', this.nodes); this.g = g;
     const tex = (c, near) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = !near; t.magFilter = near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = near ? THREE.NearestFilter : THREE.LinearMipmapLinearFilter; t.anisotropy = near ? 1 : 8; return t; };
+    const photo = (img) => { const t = new THREE.Texture(img); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 2; t.needsUpdate = true; return t; };
     this.eye = { value: new THREE.Vector3() };
-    const own = { uTracks: { value: skiTracks() }, uFeet: { value: footprints() }, uMask: { value: tex(land.maskCanvas) }, uDirs: { value: tex(land.dirCanvas, true) }, uEye: this.eye, uBase: { value: new THREE.Vector2(land.base.x, land.base.z) } };
+    const own = { uBareIn: { value: photo(land.photo.near) }, uBareOut: { value: photo(land.photo.far) }, uGroundCol: { value: photo(land.photo.ground) }, uTracks: { value: skiTracks() }, uFeet: { value: footprints() }, uMask: { value: tex(land.maskCanvas) }, uDirs: { value: tex(land.dirCanvas, true) }, uEye: this.eye, uBase: { value: new THREE.Vector2(land.base.x, land.base.z) } };
     const mat = weather(new THREE.MeshLambertMaterial({ color: 0xffffff }), (s) => {
       Object.assign(s.uniforms, own);
       s.vertexShader = s.vertexShader.replace('void main() {', `attribute vec4 aNode; uniform vec3 uEye; ${HEIGHT}
         void main() {`).replace('#include <begin_vertex>', `
         vec2 p = aNode.xy + position.xz*aNode.z; float far_ = length(vec3(p.x-uEye.x, uEye.y, p.y-uEye.z)), k = smoothstep(.72,.98, far_/aNode.w);
         p -= fract(position.xz*${Q / 2}.)*${2 / Q}*aNode.z*k; vec3 transformed = vec3(p.x, landH(p), p.y);`);
-      s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uSlopeIn, uSlopeOut, uMask, uDirs; uniform sampler2D uTracks, uFeet; uniform vec2 uBase; float gRock; 
+      s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uSlopeIn, uSlopeOut, uMask, uDirs; uniform sampler2D uTracks, uFeet, uBareIn, uBareOut, uGroundCol; uniform vec2 uBase; float gRock; 
         float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-        vec2 slopeOf(vec2 p){ return max(abs(p.x),abs(p.y))<7300. ? textureLod(uSlopeIn,p/${INNER_SIZE}.+.5,0.).rg : textureLod(uSlopeOut,p/${WORLD_SIZE}.+.5,0.).rg; }
-        vec3 facet(vec2 P,float size){ vec2 q=P/size, s=q+dot(q,vec2(.366)), i=floor(s), f=s-i, c=i+(f.x>f.y?vec2(.667,.333):vec2(.333,.667)); float r=h21(c*.37); c-=dot(c,vec2(.2113)); return vec3(slopeOf(c*size), r); }
+        float px_; float lodAt(float size){ return log2(max(1.,px_*256./size)); } // a mip level that needs no neighbours, so branches may use it
         void main() {`)
         .replace('#include <normal_fragment_maps>', `
         vec2 P=vW.xz, uvI=P/${INNER_SIZE}.+.5; float e=smoothstep(7100.,7500.,max(abs(P.x),abs(P.y))), dist=distance(vW,cameraPosition);
-        vec2 sl=mix(texture2D(uSlopeIn,uvI).rg, texture2D(uSlopeOut,P/${WORLD_SIZE}.+.5).rg, e);
+        vec2 uvO=P/${WORLD_SIZE}.+.5, ix=dFdx(uvI), iy=dFdy(uvI), ox=dFdx(uvO), oy=dFdy(uvO); vec3 sh=vec3(0.); float seen=0.; if(e<1.){ sh=textureGrad(uSlopeIn,uvI,ix,iy).rgb*(1.-e); seen=textureGrad(uBareIn,uvI,ix,iy).r*(1.-e); } if(e>0.){ sh+=textureGrad(uSlopeOut,uvO,ox,oy).rgb*e; seen+=textureGrad(uBareOut,uvO,ox,oy).r*e; } vec2 sl=sh.rg; float hump=clamp(sh.b*5.,-1.,1.);
         vec4 n1=texture2D(uNoise,P/900.), n2=.5*texture2D(uNoise,P/97.+.3)+.5*texture2D(uNoise,vec2(P.x*.8-P.y*.6,P.x*.6+P.y*.8)/283.), n3=mix(vec4(.5),texture2D(uNoise,P/11.),exp(-dist/420.)), n4=texture2D(uNoise,P/2.3);
         vec3 mask=e<1.?texture2D(uMask,uvI).rgb*(1.-e):vec3(0.); float steep=length(sl), piste=smoothstep(.25,.75,mask.r+(n3.r-.5)*.25), road=smoothstep(.3,.7,mask.g)*smoothstep(430.,500.,distance(P,uBase)), wood=mask.b;
-        n2=(n2-.5)*1.3+.5; float near1=exp(-dist/45.), near2=exp(-dist/260.);
-        float cut=(1.-piste)*(1.-road)*(1.-smoothstep(9000.,20000.,dist)), wide=smoothstep(700.,1100.,dist); vec3 fc=vec3(0.,0.,.5); if(cut>.01){ if(wide<=0.) fc=facet(P,19.); else if(wide>=1.) fc=facet(P,74.); else fc=mix(facet(P,19.),facet(P,74.),wide); } steep=mix(steep,length(fc.xy),cut);
-        float rock=smoothstep(.66,.82, steep+(n1.r-.5)*.5+(fc.z-.5)*.12+(n2.g-.5)*.12)*(1.-piste)*(1.-road)*(1.-.85*smoothstep(3500.,4300.,vW.y)); // the high summits are under ice
-        float bare=smoothstep(1700.,1500., vW.y+(n1.g-.5)*700.+(fc.z-.5)*200.*smoothstep(250.,1500.,dist)+((n2.g-.5)*330.+(n3.g-.5)*260.*near2)*(1.-smoothstep(600.,1800.,dist)))*(1.-piste);
-        gRock=max(rock,bare); sl=mix(sl,fc.xy,cut*.8);
+        n2=(n2-.5)*1.3+.5; float near1=exp(-dist/45.), near2=exp(-dist/260.), near3=exp(-dist/1100.); vec4 n5=texture2D(uNoise,P/31.+.6);
+        // bare ground is where the satellite saw it; noise only breaks up its edge
+        px_=max(length(dFdx(P)),length(dFdy(P)))*.6; float open_=0.; if(seen>.02){ float rag=(n2.g-.5)*.7+((n5.g-.5)*1.1+(near3>.02?(textureLod(uNoise,P/11.+.2,lodAt(11.)).g-.5)*.9:0.))*near3+(n4.g-.5)*.5*near1-hump*.35, soft=mix(.09,.42,smoothstep(300.,4000.,dist)), some=smoothstep(.02,.2,seen);
+          open_=smoothstep(.5-soft,.5+soft, seen+rag*some*(1.-smoothstep(.85,1.,seen)*.6)+(steep-.8)*.12*some)*(1.-piste)*(1.-road); }
+        float crag=smoothstep(.5,.85,steep+(n1.r-.5)*.4+(n2.b-.5)*.3), rock=open_*crag, bare=open_*(1.-crag); gRock=open_;
+        float wildS=(1.-piste)*(1.-road)*(1.-open_*.7)*near3; if(wildS>.03){ // runnels straight down the steep faces, soft drifts on the gentle ones
+          vec2 k=smoothstep(.25,.75,abs(sl)/(abs(sl.x)+abs(sl.y)+1e-4)); float run=smoothstep(.22,.6,steep); vec2 g=vec2(0.);
+          if(run>.02){ if(k.y>.02) g.x=(textureLod(uNoise,vec2(P.x/34.+.5,P.y/210.),lodAt(34.)).r-.5)+(dist<700.?(textureLod(uNoise,vec2(P.x/12.,P.y/90.+.2),lodAt(12.)).g-.5)*.8:0.); if(k.x>.02) g.y=(textureLod(uNoise,vec2(P.y/34.,P.x/210.),lodAt(34.)).r-.5)+(dist<700.?(textureLod(uNoise,vec2(P.y/12.+.3,P.x/90.),lodAt(12.)).g-.5)*.8:0.); }
+          sl+=g*k.yx*run*wildS*.75+(n5.rb-.5)*vec2(.2,.12)*wildS*(1.-run*.6); }
+        vec3 wall=vec3(0.); if(open_>.02 && dist<2200.){ // layers and cracks, laid along the face
+          vec2 k=abs(sl)/(abs(sl.x)+abs(sl.y)+1e-4); k=smoothstep(.3,.7,k); float y=vW.y+(P.x+P.y)*.18; vec2 u=vec2(P.y,P.x); float q=exp(-dist/650.);
+          vec3 a=texture2D(uNoise,vec2(u.x,y*1.7)/61.).rgb*k.x+texture2D(uNoise,vec2(u.y,y*1.7)/61.+.4).rgb*k.y, b=texture2D(uNoise,vec2(u.x,y*1.4)/12.7).rgb*k.x+texture2D(uNoise,vec2(u.y,y*1.4)/12.7+.2).rgb*k.y;
+          wall=(a-.5)*1.5+(b-.5)*1.5*q; float cr=(1.-smoothstep(0.,.07,abs(a.g-.5)))*.5+(1.-smoothstep(0.,.06,abs(b.g-.5)))*.5*q; wall.b-=cr*.45; if(near1>.02){ vec3 d=texture2D(uNoise,vec2(u.x,y*1.2)/2.9).rgb*k.x+texture2D(uNoise,vec2(u.y,y*1.2)/2.9+.3).rgb*k.y, f=texture2D(uNoise,vec2(u.x,y)/.71).rgb*k.x+texture2D(uNoise,vec2(u.y,y)/.71+.6).rgb*k.y; wall+=((d-.5)*1.5+(f-.5)*1.1)*near1; } sl+=wall.rg*mix(bare*.35,1.3,rock); wall*=rock; }
         sl+=.55*((n2.rg-.5)*mix(.16,.02,piste)*(1.+rock*2.5)+(texture2D(uNoise,vec2(P.x*.9+P.y*.45,P.y*.9-P.x*.45)*vec2(1./26.,1./7.)).rg-.5)*.13*near2*(1.-piste)+(n3.rg-.5)*mix(.2,.03,piste)*near2*(1.+rock*3.)+(n4.rg-.5)*.22*near1*(1.-piste*.7));
+        float loose=near1*(1.-piste)*(1.-open_)*(1.-road); if(loose>.04){ // snow the west wind has combed
+          vec2 w=vec2(P.x*.88+P.y*.47,P.y*.88-P.x*.47); vec4 c=texture2D(uNoise,vec2(w.x/6.5,w.y/21.)), d=texture2D(uNoise,vec2(w.x/1.9,w.y/5.3)); float patch_=smoothstep(.4,.62,n2.b); sl+=((c.rg-.5)*vec2(.6,.2)+(d.rg-.5)*vec2(.36,.12))*loose*patch_; }
         vec2 dr=texture2D(uDirs,uvI).rg*2.-1.; float cord=0.;
         if(piste>.01 && dist<90.){ vec2 a=normalize(dr+1e-4), c=vec2(-a.y,a.x); float q=dot(P,c); cord=sin(q*19.)*piste*smoothstep(90.,15.,dist)*(1.-smoothstep(.35,1.1,fwidth(q)*6.)); sl+=c*cord*.16; }
         float dent=0., lump=0.; if(dist<110. && gRock<.9){ float near=smoothstep(110.,30.,dist)*(1.-gRock)*(1.-road), lod=log2(max(1.,dist*.1)); // tracks, footprints and wind-packed crust
           vec2 A=vec2(P.x*.94+P.y*.34,P.y*.94-P.x*.34); float w1=smoothstep(.42,.6,n1.g+n2.r*.3-.1)*near, w2=smoothstep(.5,.62,n2.g)*near; vec3 t1=w1>.02?textureLod(uTracks,A/34.,lod).rgb:vec3(.5,.5,0.), t2=w2>.02?textureLod(uTracks,vec2(A.x*.8-A.y*.6,A.x*.6+A.y*.8)/47.+.37,lod).rgb:vec3(.5,.5,0.); vec2 q1=(t1.rg-.5)*w1, q2=(t2.rg-.5)*w2; q1=vec2(q1.x*.94-q1.y*.34,q1.x*.34+q1.y*.94); sl+=(q1+q2)*1.5; dent=t1.b*w1+t2.b*w2;
           float walk=smoothstep(125.,60.,distance(P,uBase+vec2(-12.,42.)))*(1.-piste*.75)*near; if(walk>.01){ vec3 f=textureLod(uFeet,P/17.,log2(max(1.,dist*.2))).rgb; sl+=(f.rg-.5)*1.7*walk; dent+=f.b*walk*.9; }
-          float off=near1*(1.-piste)*(1.-gRock); if(off>.01){ vec2 q=P/1.15, s=q+dot(q,vec2(.366)), i=floor(s), f=s-i; float up=step(f.y,f.x), r=h21(i+up*17.3), r2=h21(i*1.7+up*5.1+3.); sl+=(vec2(r,r2)-.5)*.2*off; lump=(r-.5)*off; } }
-        vec3 wn=normalize(vec3(-sl.x,1.,-sl.y)); normal=normalize((viewMatrix*vec4(wn,0.)).xyz);
-        vec3 snow=mix(vec3(.9,.93,.97)*(.9+.1*n2.r),vec3(.985,.985,.98),piste)+cord*.025; float rim=mask.r*(1.-mask.r)*4.; snow*=1.-.1*rim*(1.-near1); snow=mix(snow,snow*vec3(.7,.8,.95),min(dent,1.)*.6)*(1.+lump*.05);
-        vec3 stone=mix(vec3(.17,.155,.15),vec3(.36,.33,.31),n3.b*.55+.45*texture2D(uNoise,vec2(vW.y/38.+n2.r*.25,(P.x+P.y)/700.)).r);
-        vec3 grass=mix(vec3(.2,.165,.1),vec3(.33,.28,.18),n2.b); 
-        vec3 col=mix(snow,grass,bare*.85); col=mix(col,stone,rock*.94);
+ }
+        sl*=1.+.3*smoothstep(150.,2000.,dist)*(1.-open_); vec3 wn=normalize(vec3(-sl.x,1.,-sl.y)); normal=normalize((viewMatrix*vec4(wn,0.)).xyz);
+        vec3 snow=mix(vec3(.9,.93,.97)*(.9+.1*n2.r),vec3(.985,.985,.98),piste)+cord*.025; float rim=mask.r*(1.-mask.r)*4.; snow*=1.-.1*rim*(1.-near1); snow*=mix(vec3(.93,.94,.96),mix(vec3(.62,.72,.88),vec3(1.03,1.02,1.),smoothstep(-1.,1.,hump)),(1.-piste*.6)*.85)*.86; snow=mix(snow,snow*vec3(.7,.8,.95),min(dent,1.)*.6)*(1.+lump*.05);
+        vec3 soil=texture2D(uGroundCol,P/${WORLD_SIZE}.+.5).rgb; soil*=soil; float lum=dot(soil,vec3(.3,.5,.2)); soil=mix(vec3(lum),soil,1.4)*vec3(1.1,1.,.86);
+        vec3 stone=soil*(.75+.9*(n3.b*.4+n2.r*.6)+wall.b*.9), grass=soil*mix(vec3(.95,.82,.55),vec3(1.5,1.28,.88),n2.b*.6+n3.a*.4)*(1.+(texture2D(uNoise,P/.83).r-.5+n4.b-.5)*1.3*near1);
+        vec3 col=mix(snow,grass,bare*.85); col=mix(col,stone,rock*.96); col=mix(col,snow,open_*smoothstep(.5,.68,n3.a*.55+n2.a*.45-wall.g*.3)*.6*(1.-near1*.3));
         vec3 forest=mix(vec3(.05,.07,.06),vec3(.19,.17,.15),n2.r*.7+n3.g*.4); col=mix(col,forest,wood*smoothstep(.3,.6,n3.a*.6+n2.a*.55)*.85);
         col=mix(col,mix(vec3(.2,.2,.215),vec3(.62,.64,.67),smoothstep(.5,.75,n3.r)*.22),road*.92);
-        col*=1.+(fc.z-.5)*.07*cut; float lv=texture2D(uDirs,uvI).b; vec3 mark=lv<.27?vec3(.1,.55,.28):lv<.5?vec3(.07,.3,.8):lv<.75?vec3(.85,.09,.07):vec3(.05,.055,.07); float line=smoothstep(.2,.42,mask.r)*(1.-smoothstep(.55,.78,mask.r)); col=mix(col,mark,line*.75*smoothstep(50.,220.,dist)*(1.-smoothstep(3500.,7000.,dist)));
+        float lv=texture2D(uDirs,uvI).b; vec3 mark=lv<.27?vec3(.1,.55,.28):lv<.5?vec3(.07,.3,.8):lv<.75?vec3(.85,.09,.07):vec3(.05,.055,.07); float line=smoothstep(.2,.42,mask.r)*(1.-smoothstep(.55,.78,mask.r)); col=mix(col,mark,line*.75*smoothstep(50.,220.,dist)*(1.-smoothstep(3500.,7000.,dist)));
         diffuseColor.rgb=col;`)
         .replace('#include <opaque_fragment>', `
         float glit=0.; if(dist<38.){ vec2 c=floor(P*34.); float r=h21(c); vec3 v=normalize(cameraPosition-vW); glit=step(.9935,r)*pow(max(0.,sin(dot(v,vec3(37.,51.,29.))*9.+r*900.)),18.)*smoothstep(38.,4.,dist)*(1.-gRock); }
