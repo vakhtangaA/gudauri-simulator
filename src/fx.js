@@ -23,14 +23,14 @@ export class Tracks {
     this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, uniforms: { uSun: U.uSun, uLight: glow },
       vertexShader: 'attribute vec3 side; varying vec3 s; varying float d; void main(){ s=side; vec4 q=modelViewMatrix*vec4(position,1.); d=-q.z; gl_Position=projectionMatrix*q; }',
       fragmentShader: `varying vec3 s; varying float d; uniform vec3 uSun, uLight; void main(){ float u=s.x, wall=smoothstep(.15,.75,abs(u))*(1.-smoothstep(.8,1.,abs(u))), lit=-sign(u)*dot(normalize(s.yz+1e-5),uSun.xz)*1.4, rim=smoothstep(.72,.86,abs(u))*(1.-smoothstep(.9,1.,abs(u)));
-        float shade=(.34*(1.-smoothstep(.7,.95,abs(u)))+wall*clamp(-lit,0.,1.)*.6), light=max(wall*clamp(lit,0.,1.)*.5,rim*.35), a=max(shade,light)*(1.-smoothstep(120.,900.,d)*.6); gl_FragColor=vec4(mix(uLight*vec3(.3,.42,.62),uLight*1.1,light/(light+shade+1e-3)),a);
+        float shade=(.34*(1.-smoothstep(.7,.95,abs(u)))+wall*clamp(-lit,0.,1.)*.6), deep=min(1.4,length(s.yz)), light=max(wall*clamp(lit,0.,1.)*.5,rim*.35), a=max(shade,light)*(1.-smoothstep(120.,900.,d)*.6)*deep; gl_FragColor=vec4(mix(uLight*vec3(.3,.42,.62),uLight*1.1,light/(light+shade+1e-3)),a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` })); this.m.frustumCulled = false; this.m.renderOrder = 2; scene.add(this.m);
   }
-  update(on, x, z, yaw, wide, single, ground, y) {
+  update(on, x, z, yaw, wide, single, ground, y, deep = 1) {
     if (!on) { this.last = null; return; } if (this.last && Math.hypot(x - this.last.x, z - this.last.z) < 0.55) return;
-    const c = Math.cos(yaw), s = -Math.sin(yaw), make = (k) => [-1, 1].map((e) => { const a = (single ? 0 : k * 0.15) + e * wide * 1.25, X = x + c * a, Z = z + s * a; return [X, ground(X, Z, y) + 0.025, Z]; }), now = { x, z, c, s, a: make(-1), b: make(1) }; if (!this.last) { this.last = now; return; } const L = this.last;
-    for (const q of ['a', 'b']) { const o = (this.i++ % (this.n * 2)) * 12; this.p.set([...L[q][0], ...L[q][1], ...now[q][0], ...now[q][1]], o); this.s.set([-1, L.c, L.s, 1, L.c, L.s, -1, c, s, 1, c, s], o); this.g.attributes.position.addUpdateRange(o, 12); this.g.attributes.side.addUpdateRange(o, 12); } this.g.attributes.position.needsUpdate = this.g.attributes.side.needsUpdate = true; this.last = now;
+    const c = Math.cos(yaw), s = -Math.sin(yaw), C = c * deep, D = s * deep, make = (k) => [-1, 1].map((e) => { const a = (single ? 0 : k * 0.15) + e * wide * 1.25, X = x + c * a, Z = z + s * a; return [X, ground(X, Z, y) + 0.025, Z]; }), now = { x, z, c: C, s: D, a: make(-1), b: make(1) }; if (!this.last) { this.last = now; return; } const L = this.last;
+    for (const q of ['a', 'b']) { const o = (this.i++ % (this.n * 2)) * 12; this.p.set([...L[q][0], ...L[q][1], ...now[q][0], ...now[q][1]], o); this.s.set([-1, L.c, L.s, 1, L.c, L.s, -1, C, D, 1, C, D], o); this.g.attributes.position.addUpdateRange(o, 12); this.g.attributes.side.addUpdateRange(o, 12); } this.g.attributes.position.needsUpdate = this.g.attributes.side.needsUpdate = true; this.last = now;
   }
 }

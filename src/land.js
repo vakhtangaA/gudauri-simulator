@@ -2,7 +2,7 @@
 export const INNER = { n: 1536, cell: 10 }, OUTER = { n: 1536, cell: 40 };
 export const INNER_SIZE = INNER.n * INNER.cell, WORLD_SIZE = OUTER.n * OUTER.cell;
 export const EDGE0 = 7100, EDGE1 = 7500;
-export const land = { inner: null, outer: null, map: null, mask: null, maskN: 1536, maskCanvas: null, dirCanvas: null, photo: {}, bare: null };
+export const land = { inner: null, outer: null, map: null, mask: null, maskN: 1536, maskCanvas: null, dirCanvas: null, photo: {}, bare: null, snow: null, fresh: 0 };
 
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -45,6 +45,24 @@ export function maskAt(x, z, c) {
 
 /** How much rock or grass showed through the snow in the satellite pictures, 0..1 */
 export function bareAt(x, z) { const n = INNER.n, i = Math.floor(x / 10 + n / 2), j = Math.floor(z / 10 + n / 2); return i < 0 || j < 0 || i >= n || j >= n ? 0 : land.bare[j * n + i] / 255; }
+
+/** What lies underfoot: powder and ice, 0..1 each. Neither means groomed on a piste and wind-packed beside it. Falling snow (land.fresh) buries the ice. */
+const kind = { powder: 0, ice: 0 };
+export function snowAt(x, z) {
+  const n = INNER.n, u = clamp(x / 10 + n / 2 - 0.5, 0, n - 1.001), v = clamp(z / 10 + n / 2 - 0.5, 0, n - 1.001), i = u | 0, j = v | 0, f = u - i, g = v - j, k = (j * n + i) * 2, s = land.snow, at = (c) => lerp(lerp(s[k + c], s[k + 2 + c], f), lerp(s[k + n * 2 + c], s[k + n * 2 + 2 + c], f), g) / 255;
+  kind.powder = at(0); kind.ice = smooth(0.35, 0.65, at(1)) * (1 - 0.85 * land.fresh); return kind;
+}
+/** The west wind strips the ridges and west faces down to ice and drops the snow in hollows and behind the crests, north faces keep it dry, and steep pistes get scraped. */
+function layers() {
+  const n = INNER.n, h = land.inner, o = new Uint8Array(n * n * 2);
+  for (let j = 9; j < n - 9; j++) for (let i = 9; i < n - 9; i++) {
+    const k = j * n + i, x = i * 10, z = j * 10, sx = (h[k + 1] - h[k - 1]) / 20, sz = (h[k + n] - h[k - n]) / 20, steep = Math.hypot(sx, sz), hump = clamp(((h[k] - (h[k - 3] + h[k + 3] + h[k - 3 * n] + h[k + 3 * n]) / 4) / 60 + (h[k] - (h[k - 9] + h[k + 9] + h[k - 9 * n] + h[k + 9 * n]) / 4) / 180) * 5, -1, 1);
+    const piste = smooth(0.25, 0.75, land.mask[k * 4] / 255), road = land.mask[k * 4 + 1] / 255, wild = (1 - piste) * (1 - road) * (1 - land.bare[k] / 255), high = smooth(1900, 2900, h[k]), patch = noise(x / 47, z / 47) * 0.6 + noise(x / 19 + 5, z / 19) * 0.4;
+    const powder = clamp(0.38 + 0.25 * high - 0.55 * sx + 0.4 * sz - 0.75 * hump + 0.3 * noise(x / 160, z / 160), 0, 1), swept = clamp(1.5 * hump + 0.8 * Math.max(0, sx) - 0.35 * sz + 0.55 * patch - 0.45, 0, 1) * smooth(0.25, 0.7, high);
+    o[k * 2] = 255 * powder * wild * (1 - swept); o[k * 2 + 1] = 255 * Math.max(swept * wild, piste * (1 - road) * smooth(0.3, 0.5, steep) * smooth(0.05, 0.45, patch));
+  }
+  land.snow = o;
+}
 
 /** Undoes grid() in tools/build-data.mjs */
 async function survey(file, n, unit) {
@@ -104,5 +122,5 @@ export async function loadLand(phone, progress) {
     const still = Math.min(1, 1.6 * lerp(lerp(c(o), c(o + 4), fu), lerp(c(o + 2048), c(o + 2052), fu), fv));
     out[j * n + i] = spline(raw, m, 20, x, z) + ((fine[j * n + i] - 127.5) * (16 / 255) + noise(x / 85, z / 85) * 0.9 + noise(x / 34 + 9, z / 34) * 0.7) * (1 - 0.88 * still);
   }
-  land.inner = out; progress(0.7);
+  land.inner = out; layers(); progress(0.7);
 }

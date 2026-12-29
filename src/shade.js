@@ -5,6 +5,7 @@ import { land, INNER, OUTER, INNER_SIZE, WORLD_SIZE, EDGE0, EDGE1, hash } from '
 export const U = {
   uInner: { value: null }, uOuter: { value: null }, uSlopeIn: { value: null }, uSlopeOut: { value: null }, uShIn: { value: null }, uShOut: { value: null }, uNoise: { value: null },
   uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color() }, uHaze: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uZenith: { value: new THREE.Color() },
+  uSnow: { value: null }, uFresh: { value: 0 },
   uDensity: { value: 1 / 60000 }, uTime: { value: 0 }, uNight: { value: 0 }, uCloud: { value: 0.3 }, uGround: { value: 2000 },
   uFog: { value: 0 }, uFogCol: { value: new THREE.Color() },
 };
@@ -93,6 +94,7 @@ class MountainShadow {
 }
 export function prepareShade() {
   U.uInner.value = float(land.inner, INNER.n); U.uOuter.value = float(land.outer, OUTER.n);
+  { const t = new THREE.DataTexture(land.snow, INNER.n, INNER.n, THREE.RGFormat, THREE.UnsignedByteType); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; U.uSnow.value = t; }
   U.uSlopeIn.value = slopes(land.inner, INNER.n, INNER.cell); U.uSlopeOut.value = slopes(land.outer, OUTER.n, OUTER.cell); U.uNoise.value = noiseTexture();
   const a = new MountainShadow(U.uShIn, 768, INNER_SIZE), b = new MountainShadow(U.uShOut, 384, WORLD_SIZE);
   return (renderer, dir, all) => { a.update(renderer, dir, all); b.update(renderer, dir, all); };

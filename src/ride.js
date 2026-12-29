@@ -1,14 +1,14 @@
 // How it moves: skiing, flying through the air, falling, gliding.
 import * as THREE from 'three';
-import { heightAt, maskAt, clamp, lerp, smooth } from './land.js';
+import { heightAt, maskAt, snowAt, clamp, lerp, smooth } from './land.js';
 
 const G = 11.8, V = () => new THREE.Vector3(), n = V(), f = V(), r = V(), t = V();
 export const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export class Ride {
-  constructor(world) { Object.assign(this, { world, pos: V(), vel: V(), yaw: 0, mode: 'ski', n: new THREE.Vector3(0, 1, 0), steer: 0, slip: 0, charge: 0, spin: 0, flip: 0, spinV: 0, flipV: 0, airT: 0, grabT: 0, bank: 0, wreckT: 0, switch: 0, on: () => {}, fresh: {}, load: 1, airBase: 0 }); }
+  constructor(world) { Object.assign(this, { world, pos: V(), vel: V(), yaw: 0, mode: 'ski', n: new THREE.Vector3(0, 1, 0), steer: 0, slip: 0, charge: 0, spin: 0, flip: 0, spinV: 0, flipV: 0, airT: 0, grabT: 0, bank: 0, wreckT: 0, switch: 0, powder: 0, ice: 0, on: () => {}, fresh: {}, load: 1, airBase: 0 }); }
   ground(x, z, y = 1e9) { let h = heightAt(x, z) + this.world.kickers.at(x, z); const b = this.world.village.hit(x, z); if (b && y > b.top - 1.2) h = Math.max(h, b.top); const m = this.world.monument, d = Math.hypot(x - m.x, z - m.z); if (d < m.R + 2.6 && y > m.y - 2) h = Math.max(h, m.y + 0.3); return h; }
   normal(x, z, y, out) { const e = 0.45; return out.set(this.ground(x - e, z, y) - this.ground(x + e, z, y), 2 * e, this.ground(x, z - e, y) - this.ground(x, z + e, y)).normalize(); }
-  place(x, z, yaw, speed = 0) { this.pos.set(x, this.ground(x, z), z); this.yaw = yaw; this.vel.set(-Math.sin(yaw) * speed, 0, -Math.cos(yaw) * speed); this.mode = 'ski'; this.spin = this.flip = this.spinV = this.flipV = this.airT = this.bank = this.switch = this.charge = 0; this.normal(x, z, this.pos.y, this.n); }
+  place(x, z, yaw, speed = 0) { this.pos.set(x, this.ground(x, z), z); this.yaw = yaw; this.vel.set(-Math.sin(yaw) * speed, 0, -Math.cos(yaw) * speed); this.mode = 'ski'; this.spin = this.flip = this.spinV = this.flipV = this.airT = this.bank = this.switch = this.charge = 0; this.normal(x, z, this.pos.y, this.n); const S = snowAt(x, z); this.powder = S.powder; this.ice = S.ice; }
   takeoff(jump = 0) { this.mode = 'air'; this.airT = 0; this.grabT = 0; this.spin = this.flip = 0; this.spinV = this.flipV = 0; this.fresh = {}; this.jumped = jump > 0; this.top = this.pos.y; this.airBase = this.pos.y; this.on('takeoff', jump); }
   crash(why) { if (this.mode === 'crash') return; this.mode = 'crash'; this.wreckT = 0; this.tumble = 6 + this.vel.length() * 0.25; this.vel.multiplyScalar(0.62); this.vel.y += 2.5; this.on('crash', why); }
   step(dt, I) {
@@ -17,11 +17,12 @@ export class Ride {
   }
   ski(dt, I) {
     const p = this.pos, v = this.vel; this.normal(p.x, p.z, p.y, n); this.n.lerp(n, Math.min(1, dt * 16)).normalize(); f.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw)); f.addScaledVector(n, -f.dot(n)).normalize(); r.crossVectors(f, n).normalize();
-    const speed = v.length(), piste = maskAt(p.x, p.z, 0), road = maskAt(p.x, p.z, 1); let vf = v.dot(f), vs = v.dot(r);
+    const speed = v.length(), piste = maskAt(p.x, p.z, 0), road = maskAt(p.x, p.z, 1), S = snowAt(p.x, p.z), ease = Math.min(1, dt * 7); this.powder += (S.powder - this.powder) * ease; this.ice += (S.ice - this.ice) * ease; const { powder, ice } = this; let vf = v.dot(f), vs = v.dot(r);
     this.yaw -= this.steer * lerp(2.5, 1.15, clamp(speed / 32, 0, 1)) * (I.brake ? 1.35 : 1) * (I.tuck ? 0.72 : 1) * dt;
     v.y -= G * dt; v.addScaledVector(n, -v.dot(n)); vf = v.dot(f); vs = v.dot(r);
-    const grip = Math.min(1, dt * (piste > 0.3 ? 4.6 : 3.1) * (I.brake ? 0.55 : 1)), lost = clamp(vs * grip, -24 * dt, 24 * dt); v.addScaledVector(r, -lost).addScaledVector(f, Math.abs(lost) * 0.42 * Math.sign(vf || 1)); this.slip = vs; this.load = 1 + (Math.abs(lost) / dt) * 0.04;
-    const mu = (piste > 0.3 ? 0.028 : 0.055) + (road > 0.5 ? 0.12 : 0) + (I.brake ? 0.62 : 0), drag = (I.tuck ? 0.0017 : 0.0042) + Math.min(0.012, Math.abs(vs) * 0.0008), sp = v.length(); if (sp > 1e-3) v.multiplyScalar(Math.max(0, 1 - ((mu * G + drag * sp * sp) * dt) / sp));
+    const grip = Math.min(1, dt * lerp(piste > 0.3 ? 4.6 : 3.6 - 1.1 * powder, 1.15, ice) * (I.brake ? 0.55 : 1)), hold = lerp(24, 8.5, ice) * dt, lost = clamp(vs * grip, -hold, hold); // edges carve a groomed piste, float in powder and skid on ice
+     v.addScaledVector(r, -lost).addScaledVector(f, Math.abs(lost) * 0.42 * Math.sign(vf || 1)); this.slip = vs; this.load = 1 + (Math.abs(lost) / dt) * 0.04;
+    const mu = lerp(piste > 0.3 ? 0.028 : 0.042 + 0.045 * powder, 0.014, ice) + (road > 0.5 ? 0.12 : 0) + (I.brake ? lerp(0.62, 0.4, ice) : 0), drag = (I.tuck ? 0.0017 : 0.0042) + powder * 0.003 + Math.min(0.012, Math.abs(vs) * 0.0008), sp = v.length(); if (sp > 1e-3) v.multiplyScalar(Math.max(0, 1 - ((mu * G + drag * sp * sp) * dt) / sp));
     this.push = I.tuck && sp < 9 && !I.brake ? 1 : 0; if (this.push) v.addScaledVector(f, (6.5 + (sp < 6 ? Math.max(0, f.y) * G : 0)) * dt); if (vf < -0.6 && !I.brake) this.yaw += Math.sign(vs || 1) * dt * 1.6;
     if (I.jump) this.charge = Math.min(1, this.charge + dt * 1.9); else if (this.charge > 0) { v.addScaledVector(n, 3.6 + this.charge * 3.6); this.charge = 0; p.addScaledVector(v, dt); p.y += 0.03; return this.takeoff(1); }
     const ox = p.x, oz = p.z; p.addScaledVector(v, dt); const g = this.ground(p.x, p.z, p.y);
@@ -40,8 +41,8 @@ export class Ride {
     const ws = F.s ? -I.steer * 6.6 : 0, wf = (I.tuck && F.u ? -6 : 0) + (I.brake && F.d ? 6 : 0); this.spinV += (ws - this.spinV) * Math.min(1, dt * 7); this.flipV += (wf - this.flipV) * Math.min(1, dt * 7);
     if (!ws) this.spin += (Math.round(this.spin / Math.PI) * Math.PI - this.spin) * Math.min(1, dt * 5); if (!wf) this.flip += (Math.round(this.flip / 6.2832) * 6.2832 - this.flip) * Math.min(1, dt * 4.5); this.spin += this.spinV * dt; this.flip += this.flipV * dt; if (I.grab) this.grabT += dt;
     this.n.lerp(t.set(0, 1, 0), dt * 1.6).normalize(); const g = this.ground(p.x, p.z, p.y); if (p.y > g) { if (this.airT > 0.12) this.hits(v.length()); return; }
-    p.y = g; this.normal(p.x, p.z, p.y, n); const hit = -v.dot(n), wrong = Math.abs(wrap(this.flip)); if ((wrong > 1.15 && this.airT > 0.3) || hit > 19) return this.crash(wrong > 1.15 ? 'flip' : 'hard');
-    v.addScaledVector(n, Math.max(0, hit)); this.n.copy(n); const turns = this.spin / Math.PI, off = Math.abs(wrap(this.spin * 2)) / Math.PI, sloppy = off > 0.55; if (sloppy) v.multiplyScalar(0.72); const travel = Math.atan2(-v.x, -v.z); if (Math.hypot(v.x, v.z) > 3) this.yaw += clamp(wrap(travel - this.yaw), -0.5, 0.5);
+    p.y = g; this.normal(p.x, p.z, p.y, n); const soft = snowAt(p.x, p.z), hit = -v.dot(n) * (1 - 0.3 * soft.powder), wrong = Math.abs(wrap(this.flip)); if ((wrong > 1.15 && this.airT > 0.3) || hit > 19) return this.crash(wrong > 1.15 ? 'flip' : 'hard');
+    v.addScaledVector(n, Math.max(0, -v.dot(n))); this.n.copy(n); const turns = this.spin / Math.PI, off = Math.abs(wrap(this.spin * 2)) / Math.PI, sloppy = off > 0.55; if (sloppy) v.multiplyScalar(0.72); const travel = Math.atan2(-v.x, -v.z); if (Math.hypot(v.x, v.z) > 3) this.yaw += clamp(wrap(travel - this.yaw), -0.5, 0.5);
     this.switch = Math.abs(Math.round(turns)) % 2 ? 1 - this.switch : this.switch; this.mode = 'ski'; const T = { time: this.airT, spins: Math.abs(Math.round(turns)), flips: Math.round(this.flip / 6.2832), grab: this.grabT, hit, sloppy, drop: this.top - p.y }; this.spin = this.flip = 0; this.on('land', T);
   }
   open() { if (this.mode === 'ski' ? this.vel.length() < 5 : this.mode !== 'air') return false; this.mode = 'glide'; this.spin = this.flip = 0; this.sink = this.vel.y; this.air_ = Math.hypot(this.vel.x, this.vel.z); this.bank = 0; this.pos.y += 0.6; this.kick = 2.2; this.on('glide'); return true; }
