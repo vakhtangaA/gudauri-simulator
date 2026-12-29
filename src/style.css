@@ -8,7 +8,7 @@ body.play #start{opacity:0;visibility:hidden}body.play #start>*{pointer-events:n
 #start .lead{max-width:31em;font-size:clamp(17px,1.5vw,22px);background:var(--snow);padding:16px 20px;border-radius:4px}
 .go{display:flex;gap:12px;flex-wrap:wrap}.go button{padding:20px 28px;border-radius:4px;background:var(--snow);font-size:19px;transition:transform .2s var(--ease)}.go .main{background:var(--ink);color:#fff}.go button:hover:not(:disabled){transform:translateY(-3px)}.go button:disabled{cursor:progress}
 .bar{width:min(320px,70vw);height:6px;background:rgba(18,32,58,.18);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}body:not(.loading) .bar{display:none}
-.credit{margin-top:auto;font-size:12px;max-width:62em;color:#fff;background:rgba(18,32,58,.62);padding:7px 11px;border-radius:4px}
+.credit{margin-top:auto;font-size:12px;max-width:62em;color:#fff;background:rgba(18,32,58,.62);padding:7px 11px;border-radius:4px}.credit a{color:inherit}
 #hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 1px 10px rgba(10,22,46,.55),0 0 2px rgba(10,22,46,.6);font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#hud button{pointer-events:auto}
 #where{position:absolute;left:28px;top:22px}#where b{display:block;font-weight:800;font-size:24px;line-height:1.2}#where span{font-size:16px}
 #points{position:absolute;right:28px;top:20px;text-align:right}#score{font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}#combo{display:block;font-weight:800;color:var(--sun);min-height:1.4em}

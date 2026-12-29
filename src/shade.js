@@ -6,6 +6,7 @@ export const U = {
   uInner: { value: null }, uOuter: { value: null }, uSlopeIn: { value: null }, uSlopeOut: { value: null }, uShIn: { value: null }, uShOut: { value: null }, uNoise: { value: null },
   uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color() }, uHaze: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uZenith: { value: new THREE.Color() },
   uDensity: { value: 1 / 60000 }, uTime: { value: 0 }, uNight: { value: 0 }, uCloud: { value: 0.3 }, uGround: { value: 2000 },
+  uFog: { value: 0 }, uFogCol: { value: new THREE.Color() },
 };
 export const HEIGHT = /* glsl */ `
 uniform highp sampler2D uInner, uOuter;
@@ -21,10 +22,16 @@ float lin(highp sampler2D t, int n, float cell, vec2 p){
 float edge(vec2 p){ return smoothstep(${EDGE0}., ${EDGE1}., max(abs(p.x),abs(p.y))); }
 float landH(vec2 p){ float e=edge(p); if(e<=0.) return cub(uInner,${INNER.n},${INNER.cell}.,p); float o=cub(uOuter,${OUTER.n},${OUTER.cell}.,p); return e>=1.?o:mix(cub(uInner,${INNER.n},${INNER.cell}.,p),o,e); }
 float landL(vec2 p){ return edge(p)<.5 ? lin(uInner,${INNER.n},${INNER.cell}.,p) : lin(uOuter,${OUTER.n},${OUTER.cell}.,p); }`;
+/** A sea of fog in the valleys, below the lowest lift (1976 m). It thickens evenly with depth, so the way through it has an exact answer. */
+export const FOG = /* glsl */ `
+uniform float uFog; uniform vec3 uFogCol;
+float fogTop(vec2 p, float t){ return 1850.+(texture2D(uNoise,p/5200.+t*.0006).r-.5)*170.+(texture2D(uNoise,p/1300.-t*.0011).g-.5)*60.; }
+float fogged(float y0, float y1, float l, float top){ float a=max(top-y0,0.), b=max(top-y1,0.), dy=y1-y0; return 1.-exp(-uFog*l*(abs(dy)<1. ? .5*(a+b) : (a*a-b*b)/(2.*dy))); }`;
 const AIR = /* glsl */ `
-uniform vec3 uSun, uSunCol, uHaze, uGlow; uniform float uDensity, uTime, uNight; uniform sampler2D uShIn, uShOut, uNoise; varying vec3 vW;
+uniform vec3 uSun, uSunCol, uHaze, uGlow; uniform float uDensity, uTime, uNight; uniform sampler2D uShIn, uShOut, uNoise; varying vec3 vW; ${FOG}
 float landShade(vec2 p){ float e=smoothstep(7000.,7400.,max(abs(p.x),abs(p.y))); return mix(texture2D(uShIn,p/${INNER_SIZE}.+.5).r, texture2D(uShOut,p/${WORLD_SIZE}.+.5).r, e); }
 vec3 hazed(vec3 c, vec3 w){ vec3 d=w-cameraPosition; float l=length(d); d/=l; float low=clamp(1.5-(w.y-1500.)/1800.,.35,1.5);
+  if(uFog>0. && min(w.y,cameraPosition.y)<1965.) c=mix(c, uFogCol+uGlow*.35*pow(max(dot(d,uSun),0.),6.), fogged(cameraPosition.y,w.y,l,fogTop(w.xz,uTime)));
   float a=1.-exp(-l*uDensity*low); return mix(c, uHaze+uGlow*pow(max(dot(d,uSun),0.),6.), a); }`;
 /** Makes a built-in material stand in the shadow of the mountains and in the haze. `more(shader)` may change it further. */
 export function weather(mat, more) {

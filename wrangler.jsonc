@@ -1,0 +1,7 @@
+{
+  // Static site on Cloudflare: npm run build && npx wrangler deploy
+  "name": "gudauri",
+  "compatibility_date": "2026-12-29",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "gudauri.app", "custom_domain": true }]
+}
