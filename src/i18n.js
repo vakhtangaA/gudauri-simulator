@@ -1,5 +1,6 @@
 // Three languages. English is the key; what has no translation stays English.
 const KA = {
+  'This lift has not run for several seasons.': 'ეს საბაგირო რამდენიმე სეზონია არ მუშაობს.',
   'The real mountain in 3D. Every lift, piste and peak stands where it really is.': 'ნამდვილი მთა 3D-ში. ყველა საბაგირო, ტრასა და მწვერვალი თავის ადგილზე დგას.',
   'Now in Gudauri': 'ახლა გუდაურში',
   'Unofficial fan project': 'არაოფიციალური სამოყვარულო პროექტი',
@@ -25,6 +26,7 @@ const KA = {
   '{0} lift': 'საბაგირო {0}', Drone: 'დრონი', Paragliding: 'პარაპლანი', 'Off-piste': 'ტრასის გარეთ', Piste: 'ტრასა', climbing: 'ადის', sinking: 'ეშვება', '<kbd>E</kbd> Ride the {0} lift up': '<kbd>E</kbd> ასვლა: {0}', '<kbd>G</kbd> Open the paraglider': '<kbd>G</kbd> გაშალე პარაპლანი', 'Steer with the stick. Hold Jump and let go to leap': 'მართე ჯოისტიკით. ხტომას დააჭირე და აუშვი', '<kbd>A</kbd> <kbd>D</kbd> turn, <kbd>W</kbd> tuck, <kbd>S</kbd> brake, <kbd>Space</kbd> jump, <kbd>H</kbd> all controls': '<kbd>A</kbd> <kbd>D</kbd> მოხვევა, <kbd>W</kbd> ჩაჯდომა, <kbd>S</kbd> მუხრუჭი, <kbd>Space</kbd> ხტომა, <kbd>H</kbd> მართვა',
 };
 const RU = {
+  'This lift has not run for several seasons.': 'Этот подъёмник не работает уже несколько сезонов.',
   'The real mountain in 3D. Every lift, piste and peak stands where it really is.': 'Настоящая гора в 3D. Все подъёмники, трассы и вершины стоят на своих местах.',
   'Now in Gudauri': 'Сейчас в Гудаури',
   'Unofficial fan project': 'Неофициальный любительский проект',

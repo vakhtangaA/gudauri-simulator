@@ -37,7 +37,7 @@ export class Lifts {
       const posts = [0], every = gondola ? 130 : 105, n = Math.max(1, Math.round(D / every)); for (let i = 1; i <= n; i++) posts.push(Math.round(((pts.length - 1) * i) / n));
       const ground = pts.map((p) => heightAt(p[0], p[1])), y = new Array(pts.length), top = posts.map((i, k) => ground[i] + (k === 0 || k === n ? (l.kind === 'chair_lift' ? 4.62 : 4.4 + hang * 0.35) : tall));
       for (let pass = 0; pass < 6; pass++) for (let k = 0; k < n; k++) { let need = 0; const a = posts[k], b = posts[k + 1]; for (let i = a; i <= b; i++) { const t = (i - a) / (b - a || 1); y[i] = lerp(top[k], top[k + 1], t) - 4 * t * (1 - t) * (b - a) * 5 * 0.012; if (i > a + 3 && i < b - 3) need = Math.max(need, ground[i] + hang + 1.6 - y[i]); } if (need > 0) { if (k > 0) top[k] += need * 0.7; if (k + 1 < n) top[k + 1] += need * 0.7; } }
-      const L = { name: l.name, kind: l.kind, D, pts, y, half, hang, gondola, offset: 0, speed: 5, base: v3(l.p[0][0], ground[0], l.p[0][1]), end: v3(last[0], ground.at(-1), last[1]), gap: gondola ? 42 : l.kind === 'platter' ? 14 : 21 };
+      const L = { name: l.name, kind: l.kind, closed: l.name === 'Sadzele', D, pts, y, half, hang, gondola, offset: 0, speed: 5, base: v3(l.p[0][0], ground[0], l.p[0][1]), end: v3(last[0], ground.at(-1), last[1]), gap: gondola ? 42 : l.kind === 'platter' ? 14 : 21 };
       L.dir = (i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / q, (b[1] - a[1]) / q]; };
       this.all.push(L);
       posts.forEach((i, k) => {
@@ -75,7 +75,7 @@ export class Lifts {
   update(dt, eye) {
     const n = { chair_lift: 0, gondola: 0, platter: 0 };
     for (const L of this.all) {
-      L.offset = (L.offset + L.speed * dt) % (L.gap * 1e4); const mx = (L.base.x + L.end.x) / 2, mz = (L.base.z + L.end.z) / 2; if (Math.hypot(eye.x - mx, eye.z - mz) > L.D / 2 + 1300) continue;
+      L.offset = (L.offset + (L.closed ? 0 : L.speed) * dt) % (L.gap * 1e4); const mx = (L.base.x + L.end.x) / 2, mz = (L.base.z + L.end.z) / 2; if (Math.hypot(eye.x - mx, eye.z - mz) > L.D / 2 + 1300) continue;
       const mesh = this.mesh[L.kind], count = Math.floor(L.D / L.gap), shift = L.offset % L.gap;
       for (let i = 0; i <= count; i++) for (const side of [1, -1]) { const s = i * L.gap + (side > 0 ? shift : L.gap - shift); if (s > L.D || n[L.kind] >= mesh.instanceMatrix.count) continue; const r = this.at(L, s, side, V); if (V.distanceToSquared(eye) > 1300 * 1300) continue; mesh.setMatrixAt(n[L.kind]++, M.compose(V, Qt.setFromAxisAngle(UP, r), S.set(1, 1, 1))); }
     }
