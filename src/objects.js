@@ -1,6 +1,7 @@
 // Everything that stands on the mountain.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { land, heightAt, slopeAt, maskAt, hash, clamp, lerp, INNER_SIZE } from './land.js';
 import { weather, U } from './shade.js';
 
@@ -41,6 +42,7 @@ export class Lifts {
       posts.forEach((i, k) => {
         const [x, z] = pts[i], [dx, dz] = L.dir(i), ry = Math.atan2(dx, dz), g = ground[i];
         if (k && k < n) { const h = y[i] - g; solid.push(tint(new THREE.CylinderGeometry(0.28, 0.5, h + 1.4, 8).translate(x, g + h / 2 - 0.4, z), '#8d99a6'), box(half * 2 + 0.7, 0.4, 0.5, x, y[i] + 0.35, z, '#5d6a78', ry), box(0.35, 0.25, 2.6, x + dz * half, y[i] + 0.1, z - dx * half, '#e9a51f', ry), box(0.35, 0.25, 2.6, x - dz * half, y[i] + 0.1, z + dx * half, '#e9a51f', ry)); this.posts.add(x, z, { x, z, r: 0.75 }); }
+        else if (l.name === 'Goodaura' && !k) this.posts.add(x + 5.6, z + 9, { x: x + 5.6, z: z + 9, r: 0.8 }); // its hall stands in quarter.js
         else { // stations
           const s = k ? 1 : -1, cx = x + dx * s * 1.5, cz = z + dz * s * 1.5, w = half * 2 + (gondola ? 5 : 2.4), len = gondola ? 17 : 9, c = gondola ? '#d8322b' : '#22508f';
           solid.push(box(w, gondola ? 2.6 : 1.9, len, cx, y[i] + 1, cz, c, ry), box(w + 0.6, 0.35, len + 0.6, cx, y[i] + (gondola ? 2.5 : 2.1), cz, '#f3f6fa', ry), box(w + 0.05, 0.5, len + 0.05, cx, y[i] + 0.15, cz, '#f2f4f6', ry), box(1.1, y[i] - g + 2, 1.6, cx, g + (y[i] - g) / 2 - 1, cz, '#77818c', ry), box(1.1, y[i] - g + 2, 1.2, cx + dx * s * len * 0.36, g + (y[i] - g) / 2 - 1, cz + dz * s * len * 0.36, '#77818c', ry));
@@ -52,7 +54,7 @@ export class Lifts {
     const m = new THREE.Mesh(mergeGeometries(solid), paint()); m.castShadow = m.receiveShadow = true; scene.add(m);
     const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cable, 3)); scene.add(new THREE.LineSegments(cg, new THREE.LineBasicMaterial({ color: 0x2a323c })));
     const chair = mergeGeometries([rod(0.05, v3(0, 0.3, 0), v3(0, -2.2, 0), '#59636e'), rod(0.05, v3(-1.3, -2.2, 0), v3(1.3, -2.2, 0), '#59636e'), rod(0.05, v3(-1.3, -2.2, 0), v3(-1.3, -4, 0.1), '#59636e'), rod(0.05, v3(1.3, -2.2, 0), v3(1.3, -4, 0.1), '#59636e'), box(2.6, 0.14, 0.62, 0, -4, 0.05, '#1f4f9b'), box(2.6, 0.75, 0.1, 0, -3.55, -0.27, '#2a62b8'), box(2.6, 0.06, 0.06, 0, -3.5, 0.55, '#c9d0d8')]);
-    const cabin = mergeGeometries([rod(0.07, v3(0, 0.3, 0), v3(0, -2.4, 0), '#59636e'), box(1.95, 0.85, 2.15, 0, -4.35, 0, '#d8322b'), box(1.85, 1.05, 2.05, 0, -3.45, 0, '#182430'), box(2, 0.14, 2.2, 0, -2.86, 0, '#f2f4f6'), box(0.1, 1.1, 2.1, 0.92, -3.45, 0, '#d8322b'), box(0.1, 1.1, 2.1, -0.92, -3.45, 0, '#d8322b'), box(0.3, 0.7, 1.4, 1.1, -4.3, 0, '#e9edf1')]);
+    const cabin = mergeGeometries([rod(0.07, v3(0, 0.3, 0), v3(0, -2.4, 0), '#59636e'), tint(new RoundedBoxGeometry(2, 1.95, 2.25, 1, 0.3).translate(0, -3.82, 0), '#d8322b'), tint(new RoundedBoxGeometry(2.05, 0.86, 1.72, 1, 0.16).translate(0, -3.52, 0), '#1b2a38'), tint(new RoundedBoxGeometry(1.5, 0.86, 2.3, 1, 0.16).translate(0, -3.52, 0), '#1b2a38'), box(1.2, 0.12, 1.4, 0, -2.84, 0, '#f2f4f6'), box(0.08, 0.86, 0.06, 1.01, -3.52, 0, '#d8322b'), box(0.08, 0.86, 0.06, -1.01, -3.52, 0, '#d8322b'), box(0.24, 0.6, 1.3, 1.1, -4.25, 0, '#e9edf1')]);
     const tbar = mergeGeometries([rod(0.03, v3(0, 0.3, 0), v3(0, -3, 0), '#59636e'), tint(new THREE.CylinderGeometry(0.22, 0.22, 0.07, 10).translate(0, -3, 0), '#e9a51f')]);
     const inst = (g, n) => { const o = new THREE.InstancedMesh(g, paint(), n); o.frustumCulled = false; o.castShadow = true; scene.add(o); return o; };
     this.mesh = { chair_lift: inst(chair, 900), gondola: inst(cabin, 420), platter: inst(tbar, 60) };
@@ -75,6 +77,21 @@ export class Lifts {
 }
 
 // ---------- houses
+/** Walls with windows. aWin = column, floor (negative, from the eaves), seed; from seed 1000 on it is a shop front. */
+export const houseMaterial = () => weather(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), (s) => {
+  s.vertexShader = s.vertexShader.replace('void main() {', 'attribute vec3 aWin; varying vec3 vWin; void main() { vWin=aWin;');
+  s.fragmentShader = s.fragmentShader.replace('void main() {', `varying vec3 vWin; uniform vec3 uZenith; float lamp;
+    float pane(vec2 f,vec2 a,vec2 b,vec2 w){ vec2 q=smoothstep(a-w,a+w,f)*(1.-smoothstep(b-w,b+w,f)); return q.x*q.y; }
+    void main() { lamp=0.;`).replace('#include <color_fragment>', `#include <color_fragment>
+    if(vWin.y<0. && vWin.x>=0.){ vec2 c=floor(vWin.xy), f=fract(vWin.xy), w=fwidth(vWin.xy)*.6+.004; float shop=step(999.,vWin.z), r=fract(sin(dot(c,vec2(12.9,78.2))+floor(vWin.z)*3.7)*43758.5), fine=1.-smoothstep(.06,.25,max(w.x,w.y));
+      vec2 a=mix(vec2(.27,.2),vec2(.05,.1),shop), b=mix(vec2(.73,.8),vec2(.95,.84),shop); float frame=pane(f,a-vec2(.045),b+vec2(.045),w), glass=pane(f,a,b,w), bar=(1.-smoothstep(.012,.012+w.x*1.5,abs(f.x-.5)))*fine;
+      vec3 sky=mix(vec3(.05,.08,.12),uZenith*.55+uHaze*.35,clamp(f.y*.75+.1*r,0.,1.)*.6); vec3 inside=mix(sky,vec3(.62,.55,.45),step(.68,r)*.45*step(f.y,.55+r*.2)*(1.-shop));
+      diffuseColor.rgb*=.95+.05*step(.5,fract(vWin.y*8.))*fine; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.78,.74),frame); diffuseColor.rgb=mix(diffuseColor.rgb,inside,glass*(1.-bar)); lamp=glass*(1.-bar)*max(step(.45,r)*(.45+r*.8),shop); }`)
+    .replace('#include <opaque_fragment>', 'outgoingLight+=lamp*(uNight+.12*step(999.,vWin.z))*vec3(1.6,.86,.36);\n#include <opaque_fragment>');
+});
+export const isNew = (b) => Math.hypot(b.p[0][0] - land.base.x, b.p[0][1] - land.base.z) < 450;
+/** Foot, eaves and number of floors of a building from the map. */
+export function houseSize(B, A) { const hs = B.p.map((q) => heightAt(q[0], q[1])), lo = Math.min(...hs) - 1, hi = Math.max(...hs), hotel = /hotel|apart/.test(B.k + B.t), floors = B.l || (hotel ? (A > 500 ? 5 : 4) : A > 700 ? 5 : A > 300 ? 3 : A > 60 ? 2 : 1); return { lo, hi, floors, top: Math.max(hi + 2.4, (lo + 1 + hi) / 2 + floors * 3.1) }; }
 const inside = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > z !== p[j][1] > z && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 export class Village {
   constructor(scene) {
@@ -84,11 +101,11 @@ export class Village {
     const quad = (a, b, c, d, k, uv) => { tri(a, b, c, k, uv && [uv[0], uv[1], uv[2]]); tri(a, c, d, k, uv && [uv[0], uv[2], uv[3]]); };
     land.map.buildings.forEach((B, id) => {
       let p = B.p; if (p.length < 3) return; let A = 0; p.forEach((a, i) => { const b = p[(i + 1) % p.length]; A += a[0] * b[1] - b[0] * a[1]; }); if (A > 0) p = [...p].reverse(); A = Math.abs(A) / 2; if (A < 9) return;
-      const hs = p.map((q) => heightAt(q[0], q[1])), lo = Math.min(...hs) - 1, hi = Math.max(...hs), hotel = /hotel|apart/.test(B.k + B.t), floors = B.l || (hotel ? (A > 500 ? 5 : 4) : A > 700 ? 5 : A > 300 ? 3 : A > 60 ? 2 : 1), top = Math.max(hi + 2.4, (lo + 1 + hi) / 2 + floors * 3.1), seed = hash(id, 5), k = WALL[Math.floor(seed * WALL.length)];
-      p.forEach((a, i) => { const b = p[(i + 1) % p.length], w = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(w / 3)), h = top - lo, s = seed * 99 + i; quad([a[0], lo, a[1]], [b[0], lo, b[1]], [b[0], top, b[1]], [a[0], top, a[1]], k, w > 2.4 ? [[0, -h / 3.1, s], [n, -h / 3.1, s], [n, 0, s], [0, 0, s]] : null); });
+      const { lo, top } = houseSize(B, A), old = !isNew(B), seed = hash(id, 5), k = WALL[Math.floor(seed * WALL.length)];
+      if (old) p.forEach((a, i) => { const b = p[(i + 1) % p.length], w = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(w / 3)), h = top - lo, s = seed * 99 + i; quad([a[0], lo, a[1]], [b[0], lo, b[1]], [b[0], top, b[1]], [a[0], top, a[1]], k, w > 2.4 ? [[0, -h / 3.1, s], [n, -h / 3.1, s], [n, 0, s], [0, 0, s]] : null); });
       const e = p.map((q, i) => { const a = p[(i + p.length - 1) % p.length], b = p[(i + 1) % p.length]; let x = 0, z = 0; for (const [m, n] of [[a, q], [q, b]]) { const l = Math.hypot(n[0] - m[0], n[1] - m[1]) || 1; x += -(n[1] - m[1]) / l; z += (n[0] - m[0]) / l; } return [q[0] + x * 0.5, q[1] + z * 0.5]; });
       const up = (q, y) => [q[0], y, q[1]];
-      if (p.length === 4 && A < 900) { // gable roof along the longer side
+      if (!old); else if (p.length === 4 && A < 900) { // gable roof along the longer side
         const L = (i) => Math.hypot(p[(i + 1) % 4][0] - p[i][0], p[(i + 1) % 4][1] - p[i][1]), s = L(0) >= L(1) ? 0 : 1, [a, b, c, d] = [0, 1, 2, 3].map((i) => e[(i + s) % 4]), H = Math.min(6, L(s + 1 & 3) * 0.36), m1 = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], m2 = [(d[0] + a[0]) / 2, (d[1] + a[1]) / 2], t = top - 0.1;
         for (const [o, k2] of [[0, EAVE], [0.38, SNOW]]) { const y = t + o; quad(up(a, y), up(b, y), up(m1, y + H), up(m2, y + H), k2); quad(up(c, y), up(d, y), up(m2, y + H), up(m1, y + H), k2); tri(up(b, y - 0), up(c, y), up(m1, y + H), o ? k : k); tri(up(d, y), up(a, y), up(m2, y + H), k); }
         quad(up(a, t), up(b, t), up(b, t + 0.38), up(a, t + 0.38), SNOW); quad(up(c, t), up(d, t), up(d, t + 0.38), up(c, t + 0.38), SNOW);
@@ -99,13 +116,7 @@ export class Village {
       const cx = p.reduce((s, q) => s + q[0], 0) / p.length, cz = p.reduce((s, q) => s + q[1], 0) / p.length, r = Math.max(...p.map((q) => Math.hypot(q[0] - cx, q[1] - cz))), o = { p, top: top + 0.5, r, x: cx, z: cz }; for (let x = cx - r; x < cx + r + 60; x += 60) for (let z = cz - r; z < cz + r + 60; z += 60) this.cells.add(Math.min(x, cx + r), Math.min(z, cz + r), o);
     });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aWin', new THREE.Float32BufferAttribute(win, 3));
-    const m = new THREE.Mesh(g, weather(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), (s) => {
-      s.vertexShader = s.vertexShader.replace('void main() {', 'attribute vec3 aWin; varying vec3 vWin; void main() { vWin=aWin;');
-      s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec3 vWin; float lamp; void main() { lamp=0.;').replace('#include <color_fragment>', `#include <color_fragment>
-        if(vWin.y<0. && vWin.x>=0.){ vec2 c=floor(vWin.xy), f=fract(vWin.xy); vec2 aa=fwidth(vWin.xy)*.7+.01; vec2 q=smoothstep(vec2(.22,.26)-aa,vec2(.22,.26)+aa,f)*(1.-smoothstep(vec2(.78,.8)-aa,vec2(.78,.8)+aa,f)); float w=q.x*q.y, r=fract(sin(dot(c,vec2(12.9,78.2))+floor(vWin.z)*3.7)*43758.5);
-          diffuseColor.rgb=mix(diffuseColor.rgb*(.93+.07*step(.5,fract(vWin.y*6.))),vec3(.07,.1,.14),w); lamp=w*step(.42,r)*(.6+r); }`)
-        .replace('#include <opaque_fragment>', 'outgoingLight+=lamp*uNight*vec3(1.6,.86,.36);\n#include <opaque_fragment>');
-    })); m.castShadow = m.receiveShadow = true; scene.add(m); this.count = land.map.buildings.length;
+    const m = new THREE.Mesh(g, houseMaterial()); m.castShadow = m.receiveShadow = true; scene.add(m); this.count = land.map.buildings.length;
   }
   hit(x, z) { let r = null; const l = this.cells.m.get(this.cells.key(x, z)); if (l) for (const b of l) if (Math.abs(x - b.x) < b.r && Math.abs(z - b.z) < b.r && inside(b.p, x, z)) r = b; return r; }
 }

@@ -7,7 +7,7 @@ const C = (h) => new THREE.Color(h), mix = (out, stops, v) => { let i = 0; while
 // by the height of the sun in degrees
 const ZENITH = [[-14, C('#0a1430')], [-6, C('#12244f')], [0, C('#2a4a84')], [8, C('#2f66b4')], [30, C('#1f5fbd')]];
 const HAZE = [[-14, C('#16244a')], [-7, C('#27304f')], [-1, C('#c58a86')], [4, C('#dfb79d')], [12, C('#b6cee6')], [30, C('#a9cbec')]];
-const SUN = [[-3, C('#ff5a2a')], [2, C('#ff8648')], [9, C('#ffd0a0')], [25, C('#fff1dc')]];
+const SUN = [[-3, C('#ff5a2a')], [2, C('#ff8648')], [9, C('#ffd0a0')], [25, C('#ffeccb')]];
 export class Sky {
   constructor(scene) {
     this.hour = 10.2; this.snowing = 0; this.wantSnow = 0; this.el = 0;
@@ -42,8 +42,8 @@ export class Sky {
     U.uGlow.value.copy(U.uSunCol.value).multiplyScalar(lerp(0.75, 0.22, smooth(0, 20, el)) * smooth(-9, 0, el) * (1 - storm * 0.9)); if (el < 0) U.uGlow.value.setRGB(1, 0.42, 0.2).multiplyScalar(0.7 * smooth(-10, -1, el) * (1 - storm));
     U.uNight.value = night; U.uDensity.value = lerp(1 / 62000, 1 / 900, storm ** 1.6); U.uCloud.value = lerp(0.32, 1, storm); this.dome.material.uniforms.uStorm.value = storm;
     const useMoon = el < -4; this.toward.copy(useMoon ? moon : U.uSun.value); if (!useMoon && this.toward.y < 0.02) this.toward.setY(0.02).normalize();
-    if (useMoon) { this.light.color.set('#9db8ea'); this.light.intensity = 0.55 * night * (1 - storm * 0.7); } else { this.light.color.copy(mix(new THREE.Color(), SUN, el)); this.light.intensity = 3.6 * day * (1 - storm * 0.85); }
-    this.hemi.color.copy(U.uZenith.value).lerp(U.uHaze.value, 0.5 + storm * 0.4); this.hemi.color.lerp(new THREE.Color(1, 1, 1).multiplyScalar(this.hemi.color.b), 0.35 * day); this.hemi.groundColor.copy(this.hemi.color).lerp(U.uSunCol.value, 0.35 * day * (1 - storm)); this.hemi.intensity = lerp(2.1, 1.5, day) + night * 3.2 + storm * 0.5;
+    if (useMoon) { this.light.color.set('#9db8ea'); this.light.intensity = 0.55 * night * (1 - storm * 0.7); } else { this.light.color.copy(mix(new THREE.Color(), SUN, el)); this.light.intensity = 4 * day * (1 - storm * 0.85); }
+    this.hemi.color.copy(U.uZenith.value).lerp(U.uHaze.value, 0.5 + storm * 0.4); this.hemi.color.lerp(new THREE.Color(0.42, 0.6, 1), 0.55 * day * (1 - storm)); this.hemi.groundColor.copy(this.hemi.color).lerp(new THREE.Color(0.62, 0.72, 1), 0.5 * day * (1 - storm)); this.hemi.intensity = lerp(2.1, 1.65, day) + night * 3.2 + storm * 0.5;
     this.hemi.color.lerp(new THREE.Color(0.055, 0.075, 0.13), 0.55 * night); this.light.target.position.copy(focus); this.light.position.copy(focus).addScaledVector(this.toward, 200);
   }
 }

@@ -56,10 +56,10 @@ function paint(size) {
   g.strokeStyle = g.fillStyle = '#ff0000'; d.lineCap = 'butt';
   for (const p of m.pistes) {
     if (p.area) { trace(g, p.p); g.fill(); continue; }
-    g.lineWidth = 30; trace(g, p.p); g.stroke(); d.lineWidth = 44;
+    g.lineWidth = 30; trace(g, p.p); g.stroke(); d.lineWidth = 44; const lv = { novice: 40, easy: 100, intermediate: 160 }[p.level] ?? 220;
     for (let i = 1; i < p.p.length; i++) {
       const [ax, az] = p.p[i - 1], [bx, bz] = p.p[i], l = Math.hypot(bx - ax, bz - az) || 1, ux = (bx - ax) / l, uz = (bz - az) / l;
-      d.strokeStyle = `rgb(${Math.round(ux * 127 + 128)},${Math.round(uz * 127 + 128)},255)`;
+      d.strokeStyle = `rgb(${Math.round(ux * 127 + 128)},${Math.round(uz * 127 + 128)},${lv})`;
       d.beginPath(); d.moveTo(ax - ux * 4, az - uz * 4); d.lineTo(bx + ux * 4, bz + uz * 4); d.stroke();
     }
   }
@@ -69,7 +69,7 @@ function paint(size) {
 export async function loadLand(phone, progress) {
   const bin = async (f) => new Uint16Array(await (await fetch(`./data/${f}`)).arrayBuffer());
   const [a, b, map] = await Promise.all([bin('inner.bin'), bin('outer.bin'), fetch('./data/map.json').then((r) => r.json())]);
-  land.map = map; progress(0.3);
+  land.map = map; { const g = map.lifts.find((l) => l.name === 'Goodaura').p[0]; land.base = { x: g[0], z: g[1] }; } progress(0.3);
   land.outer = Float32Array.from(b, (v) => v / 10);
   const raw = Float32Array.from(a, (v) => v / 10);
   [land.maskCanvas, land.dirCanvas] = paint(phone ? 2048 : 4096);
