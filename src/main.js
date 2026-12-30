@@ -246,6 +246,12 @@ const lookHere = () => explore({ x: ride.pos.x, y: ride.pos.y, z: ride.pos.z, ya
   open(path) { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (path.startsWith('race/')) return openDare(path); if (!explorer.items.some((i) => i.path === path) && !path.startsWith('list/')) return; explore(); explorer.visit(path); },
 }); };
 
+// ---------- on the home screen and without internet: sw.js keeps the whole game once it has been opened
+{ let kept = false, ask = null; const apple = /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), inside = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const say = () => { $('#offline').textContent = `${tr(kept ? 'Saved on this device: the mountain opens without internet too.' : 'Open the site once with internet and it is saved for later.')}${!inside && apple ? ' ' + tr('To put it on the home screen, tap Share, then Add to Home Screen.') : ''}`; $('#installgo').hidden = !ask; }; onLang(say);
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; say(); }); addEventListener('appinstalled', () => { ask = null; say(); }); $('#installgo').onclick = async () => { const e = ask; ask = null; say(); await e?.prompt(); };
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) setTimeout(() => navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => { kept = true; say(); }).catch((e) => console.warn('not kept for offline use:', e.message)), 3000); } // after the start, so it never slows the first picture
+
 // ---------- run
 document.addEventListener('visibilitychange', () => sound.still(document.hidden));
 let then = 0, slow = 0, ms = 16, since = 0; step(0.016); shadeLand(renderer, sky.toward, true); renderer.compile(scene, cam); renderer.render(scene, cam); bar(1); document.body.classList.remove('loading'); ready = true; try { sessionStorage.removeItem('gudauri.again'); } catch { /* private window */ } $('#explorego').textContent = tr('Explore'); $('#explorego').disabled = $('#ski').disabled = $('#ski').hidden = $('#flygo').hidden = $('#todaygo').hidden = false; follow();

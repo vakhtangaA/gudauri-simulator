@@ -74,7 +74,7 @@ let onBytes = () => {};
 async function load(file) {
   const stop = new AbortController(); let timer; const wait = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(new Error('stalled: ' + file)), 25e3); };
   try {
-    wait(); const r = await fetch(`./data/${file}`, { signal: stop.signal }); if (!r.ok) throw new Error(`${r.status} ${file}`); const parts = [], from = r.body.getReader(); let n = 0;
+    wait(); const r = await fetch(`./data/${file}?${__DATA__}`, { signal: stop.signal }); if (!r.ok) throw new Error(`${r.status} ${file}`); const parts = [], from = r.body.getReader(); let n = 0;
     for (;;) { const { done, value } = await from.read(); if (done) break; wait(); parts.push(value); n += value.length; got[file] = Math.min(n, SIZE[file]); onBytes(); }
     got[file] = SIZE[file]; onBytes(); return new Blob(parts, { type: file.endsWith('.webp') ? 'image/webp' : '' });
   } finally { clearTimeout(timer); }
