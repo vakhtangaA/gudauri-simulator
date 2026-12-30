@@ -31,7 +31,7 @@ export class Terrain {
         void main() {`).replace('#include <begin_vertex>', `
         vec2 p = aNode.xy + position.xz*aNode.z; float far_ = length(vec3(p.x-uEye.x, uEye.y, p.y-uEye.z)), k = smoothstep(.72,.98, far_/aNode.w);
         p -= fract(position.xz*${Q / 2}.)*${2 / Q}*aNode.z*k; vec3 transformed = vec3(p.x, landH(p), p.y);`);
-      s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uSlopeIn, uSlopeOut, uMask, uDirs; uniform sampler2D uTracks, uFeet, uBareIn, uBareOut, uGroundCol, uSnow; uniform float uFresh; uniform vec2 uBase; float gRock, gIce; vec3 gN; 
+      s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform sampler2D uSlopeIn, uSlopeOut, uMask, uDirs; uniform sampler2D uTracks, uFeet, uBareIn, uBareOut, uGroundCol, uSnow; uniform float uFresh; uniform vec3 uForce; uniform vec2 uBase; float gRock, gIce; vec3 gN; 
         float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
         float px_; float lodAt(float size){ return log2(max(1.,px_*256./size)); } // a mip level that needs no neighbours, so branches may use it
         void main() {`)
@@ -44,7 +44,7 @@ export class Terrain {
         // bare ground is where the satellite saw it; noise only breaks up its edge
         px_=max(length(dFdx(P)),length(dFdy(P)))*.6; float open_=0.; if(seen>.02){ float rag=(n2.g-.5)*.7+((n5.g-.5)*1.1+(near3>.02?(textureLod(uNoise,P/11.+.2,lodAt(11.)).g-.5)*.9:0.))*near3+(n4.g-.5)*.5*near1-hump*.35, soft=mix(.09,.42,smoothstep(300.,4000.,dist)), some=smoothstep(.02,.2,seen);
           open_=smoothstep(.5-soft,.5+soft, seen+rag*some*(1.-smoothstep(.85,1.,seen)*.6)+(steep-.8)*.12*some)*(1.-piste)*(1.-road); }
-        vec2 kind=e<1.?textureGrad(uSnow,uvI,ix,iy).rg*(1.-e):vec2(0.); float powder=kind.r, ice=smoothstep(.35,.65,kind.g+(n3.g-.5)*.35*near2)*(1.-.85*uFresh)*(1.-road)*(1.-open_); gIce=ice; // the skis feel the same map, see snowAt()
+        vec2 kind=e<1.?textureGrad(uSnow,uvI,ix,iy).rg*(1.-e):vec2(0.); float powder=kind.r, ice=smoothstep(.35,.65,kind.g+(n3.g-.5)*.35*near2)*(1.-.85*uFresh)*(1.-road)*(1.-open_); { float o=(1.-road)*(1.-open_)*(1.-e); powder=max(powder*(1.-uForce.y-uForce.z), uForce.x*.9*(1.-piste)*o); ice=max(ice*(1.-uForce.x-uForce.z), uForce.y*.85*o); piste=max(piste,uForce.z*o); } gIce=ice; // the skis feel the same map, see snowAt()
         float crag=smoothstep(.5,.85,steep+(n1.r-.5)*.4+(n2.b-.5)*.3), rock=open_*crag, bare=open_*(1.-crag); gRock=open_;
         float wildS=(1.-piste)*(1.-road)*(1.-open_*.7)*near3; if(wildS>.03){ // runnels straight down the steep faces, soft drifts on the gentle ones
           vec2 k=smoothstep(.25,.75,abs(sl)/(abs(sl.x)+abs(sl.y)+1e-4)); float run=smoothstep(.22,.6,steep); vec2 g=vec2(0.);
@@ -64,7 +64,7 @@ export class Terrain {
           float walk=smoothstep(125.,60.,distance(P,uBase+vec2(-12.,42.)))*(1.-piste*.75)*near; if(walk>.01){ vec3 f=textureLod(uFeet,P/17.,log2(max(1.,dist*.2))).rgb; sl+=(f.rg-.5)*1.7*walk; dent+=f.b*walk*.9; }
  }
         sl*=1.+.3*smoothstep(150.,2000.,dist)*(1.-open_); vec3 wn=normalize(vec3(-sl.x,1.,-sl.y)); gN=wn; normal=normalize((viewMatrix*vec4(wn,0.)).xyz);
-        vec3 snow=mix(vec3(.9,.93,.97)*(.9+.1*n2.r),vec3(.985,.985,.98),piste)+cord*.025; float rim=mask.r*(1.-mask.r)*4.; snow*=1.-.1*rim*(1.-near1); snow*=mix(vec3(.93,.94,.96),mix(vec3(.62,.72,.88),vec3(1.03,1.02,1.),smoothstep(-1.,1.,hump)),(1.-piste*.6)*.85)*.86; snow=mix(snow,snow*vec3(.7,.8,.95),min(dent,1.)*.6)*(1.+lump*.05); if(ice>.01){ float vein=1.-smoothstep(0.,.05,abs(n4.b-.5)); vec3 glass=mix(vec3(.27,.46,.6),vec3(.56,.72,.8),smoothstep(.3,.7,n5.b*.45+n3.a*.35+n4.a*.2)); glass+=vein*.12*near1; snow=mix(snow,glass,ice*mix(.5,.9,exp(-dist/500.))); } 
+        vec3 snow=mix(vec3(.9,.93,.97)*(.9+.1*n2.r),vec3(.985,.985,.98),piste)+cord*.025; float rim=mask.r*(1.-mask.r)*4.; snow*=1.-.1*rim*(1.-near1); snow*=mix(vec3(.93,.94,.96),mix(vec3(.62,.72,.88),vec3(1.03,1.02,1.),smoothstep(-1.,1.,hump)),(1.-piste*.6)*.85)*.86; snow=mix(snow,snow*vec3(.7,.8,.95),min(dent,1.)*.6)*(1.+lump*.05); if(ice>.01){ float vein=1.-smoothstep(0.,.05,abs(n4.b-.5)); vec3 glass=mix(vec3(.27,.46,.6),vec3(.56,.72,.8),smoothstep(.3,.7,mix(n5.b*.45+n3.a*.35+n4.a*.2,.35+n1.g*.3,uForce.y*(1.-exp(-dist/350.))))); glass+=vein*.12*near1; snow=mix(snow,glass,ice*mix(.5,.9,exp(-dist/500.))); } 
         vec3 soil=texture2D(uGroundCol,P/${WORLD_SIZE}.+.5).rgb; soil*=soil; float lum=dot(soil,vec3(.3,.5,.2)); soil=mix(vec3(lum),soil,1.4)*vec3(1.1,1.,.86);
         vec3 stone=soil*(.75+.9*(n3.b*.4+n2.r*.6)+wall.b*.9), grass=soil*mix(vec3(.95,.82,.55),vec3(1.5,1.28,.88),n2.b*.6+n3.a*.4)*(1.+(texture2D(uNoise,P/.83).r-.5+n4.b-.5)*1.3*near1);
         vec3 col=mix(snow,grass,bare*.85); col=mix(col,stone,rock*.96); col=mix(col,snow,open_*smoothstep(.5,.68,n3.a*.55+n2.a*.45-wall.g*.3)*.6*(1.-near1*.3));

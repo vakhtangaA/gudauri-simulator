@@ -17,7 +17,7 @@ export class Ride {
   }
   ski(dt, I) {
     const p = this.pos, v = this.vel; this.normal(p.x, p.z, p.y, n); this.n.lerp(n, Math.min(1, dt * 16)).normalize(); f.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw)); f.addScaledVector(n, -f.dot(n)).normalize(); r.crossVectors(f, n).normalize();
-    const speed = v.length(), piste = maskAt(p.x, p.z, 0), road = maskAt(p.x, p.z, 1), S = snowAt(p.x, p.z), ease = Math.min(1, dt * 7); this.powder += (S.powder - this.powder) * ease; this.ice += (S.ice - this.ice) * ease; const { powder, ice } = this; let vf = v.dot(f), vs = v.dot(r);
+    const speed = v.length(), S = snowAt(p.x, p.z), piste = Math.max(maskAt(p.x, p.z, 0), S.groomed), road = maskAt(p.x, p.z, 1), ease = Math.min(1, dt * 7); this.powder += (S.powder - this.powder) * ease; this.ice += (S.ice - this.ice) * ease; const { powder, ice } = this; let vf = v.dot(f), vs = v.dot(r);
     this.yaw -= this.steer * lerp(2.5, 1.15, clamp(speed / 32, 0, 1)) * (I.brake ? 1.35 : 1) * (I.tuck ? 0.72 : 1) * dt;
     v.y -= G * dt; v.addScaledVector(n, -v.dot(n)); vf = v.dot(f); vs = v.dot(r);
     const grip = Math.min(1, dt * lerp(piste > 0.3 ? 4.6 : 3.6 - 1.1 * powder, 1.15, ice) * (I.brake ? 0.55 : 1)), hold = lerp(24, 8.5, ice) * dt, lost = clamp(vs * grip, -hold, hold); // edges carve a groomed piste, float in powder and skid on ice

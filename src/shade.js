@@ -5,7 +5,7 @@ import { land, INNER, OUTER, INNER_SIZE, WORLD_SIZE, EDGE0, EDGE1, hash } from '
 export const U = {
   uInner: { value: null }, uOuter: { value: null }, uSlopeIn: { value: null }, uSlopeOut: { value: null }, uShIn: { value: null }, uShOut: { value: null }, uNoise: { value: null },
   uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color() }, uHaze: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uZenith: { value: new THREE.Color() },
-  uSnow: { value: null }, uFresh: { value: 0 },
+  uSnow: { value: null }, uFresh: { value: 0 }, uForce: { value: (land.force = new THREE.Vector3()) },
   uDensity: { value: 1 / 60000 }, uTime: { value: 0 }, uNight: { value: 0 }, uCloud: { value: 0.3 }, uGround: { value: 2000 },
   uFog: { value: 0 }, uFogCol: { value: new THREE.Color() },
 };

@@ -2,7 +2,7 @@
 export const INNER = { n: 1536, cell: 10 }, OUTER = { n: 768, cell: 80 };
 export const INNER_SIZE = INNER.n * INNER.cell, WORLD_SIZE = OUTER.n * OUTER.cell;
 export const EDGE0 = 7100, EDGE1 = 7500;
-export const land = { inner: null, outer: null, map: null, mask: null, maskN: 1536, maskCanvas: null, dirCanvas: null, photo: {}, bare: null, snow: null, fresh: 0 };
+export const land = { inner: null, outer: null, map: null, mask: null, maskN: 1536, maskCanvas: null, dirCanvas: null, photo: {}, bare: null, snow: null, fresh: 0, force: { x: 0, y: 0, z: 0 } };
 
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -46,11 +46,14 @@ export function maskAt(x, z, c) {
 /** How much rock or grass showed through the snow in the satellite pictures, 0..1 */
 export function bareAt(x, z) { const n = INNER.n, i = Math.floor(x / 10 + n / 2), j = Math.floor(z / 10 + n / 2); return i < 0 || j < 0 || i >= n || j >= n ? 0 : land.bare[j * n + i] / 255; }
 
+/** `land.force` is the snow the player chose: x powder, y ice, z groomed; all 0 is the real mountain. */
 /** What lies underfoot: powder and ice, 0..1 each. Neither means groomed on a piste and wind-packed beside it. Falling snow (land.fresh) buries the ice. */
-const kind = { powder: 0, ice: 0 };
+const kind = { powder: 0, ice: 0, groomed: 0 };
 export function snowAt(x, z) {
   const n = INNER.n, u = clamp(x / 10 + n / 2 - 0.5, 0, n - 1.001), v = clamp(z / 10 + n / 2 - 0.5, 0, n - 1.001), i = u | 0, j = v | 0, f = u - i, g = v - j, k = (j * n + i) * 2, s = land.snow, at = (c) => lerp(lerp(s[k + c], s[k + 2 + c], f), lerp(s[k + n * 2 + c], s[k + n * 2 + 2 + c], f), g) / 255;
-  kind.powder = at(0); kind.ice = smooth(0.35, 0.65, at(1)) * (1 - 0.85 * land.fresh); return kind;
+  kind.powder = at(0); kind.ice = smooth(0.35, 0.65, at(1)) * (1 - 0.85 * land.fresh); kind.groomed = 0;
+  const F = land.force; if (F.x + F.y + F.z > 0.001) { const open = (1 - maskAt(x, z, 1)) * (1 - bareAt(x, z)); kind.powder = Math.max(kind.powder * (1 - F.y - F.z), F.x * 0.9 * (1 - maskAt(x, z, 0)) * open); kind.ice = Math.max(kind.ice * (1 - F.x - F.z), F.y * 0.85 * open); kind.groomed = F.z * open; } // the same sums as in terrain.js
+  return kind;
 }
 /** The west wind strips the ridges and west faces down to ice and drops the snow in hollows and behind the crests, north faces keep it dry, and steep pistes get scraped. */
 function layers() {
