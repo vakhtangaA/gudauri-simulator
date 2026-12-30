@@ -220,7 +220,7 @@ function hud(dt, sp) {
   if (!state.seat && !state.drone && ride.mode === 'ski' && !race) { const L = nearLift(); if (touch) { /* the wide button says it */ } else if (L) hint(tr('<kbd>E</kbd> Ride the {0} lift up', name(L.name))); else if (sp > 6 && airy(p)) hint(tr('<kbd>G</kbd> Open the paraglider')); }
 }
 const s0 = along(runs[0], 5); drop(s0.x, s0.z, Math.atan2(-s0.dx, -s0.dz)); state.home = { x: s0.x, z: s0.z, yaw: ride.yaw };
-const skiNow = () => { if (sky.hour < 8.6 || sky.hour > 16.8) sky.hour = 10.5; goRun(runs[0]); if (!touch) hint(tr('<kbd>A</kbd> <kbd>D</kbd> turn, <kbd>W</kbd> tuck, <kbd>S</kbd> brake, <kbd>Space</kbd> jump, <kbd>H</kbd> all controls'), 8); };
+const skiNow = () => { if (sky.hour < 8.6 || sky.hour > 16.8) sky.hour = 10.5; goRun(explorer.nearRun() || runs[0]); if (!touch) hint(tr('<kbd>A</kbd> <kbd>D</kbd> turn, <kbd>W</kbd> tuck, <kbd>S</kbd> brake, <kbd>Space</kbd> jump, <kbd>H</kbd> all controls'), 8); };
 $('#ski').onclick = $('#skigo').onclick = skiNow; $('#explorego').onclick = () => explore(); $('#flygo').onclick = () => { explore(); explorer.startTour(); }; $('#todaygo').onclick = () => { explore(); today.open(); }; $('#lookgo').onclick = $('#menulook').onclick = () => { $('#menu').close(); explore({ x: ride.pos.x, y: ride.pos.y, z: ride.pos.z, yaw: back.yaw }); };
 
 

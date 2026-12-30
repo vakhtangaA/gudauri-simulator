@@ -136,6 +136,11 @@ export class Explorer {
   nextHour() { this.chosen = true; this.slot = ((this.slot || 0) + 1) % 4; this.pinned = !this.slot; if (this.slot) this.goal = [0, 10, 16.9, 20.5][this.slot]; this.hourName(); }
   hourName() { const b = $('#hour'), n = ['Now', 'Morning', 'Sunset', 'Night'][this.slot || 0]; b.textContent = t(n); b.title = t('Time of day'); }
   clock(dt) { const h = this.hero ? 9.4 : this.tour ? this.tour.hour : this.pinned ? Explorer.real() : this.goal; const gap = ((h - this.sky.hour + 36) % 24) - 12; this.sky.hour = (this.sky.hour + (this.snap || calm ? gap : gap * Math.min(1, dt * 2)) + 24) % 24; this.snap = false; }
+  /** The piste Ski should start on: the open card's, the next one from the top of an open lift, or the closest to the middle of the view. */
+  nearRun() {
+    const p = this.pick; if (p?.run) return p.run; if (!this.on || (!this.touched && !p)) return null; const L = p?.lift && !p.lift.closed && p.lift, x = L ? L.end.x : p ? p.x : this.x, z = L ? L.end.z : p ? p.z : this.z; let best = null, d0 = L ? 700 : 2500;
+    for (const i of this.items) if (i.run) { const r = i.run, n = L ? 0 : Math.floor(r.len / 60); for (let k = 0; k <= n; k++) { const a = along(r, n ? (k / n) * r.len : 0), d = Math.hypot(a.x - x, a.z - z); if (d < d0) { d0 = d; best = r; } } } return best;
+  }
   // ---------- the flight
   startTour() { this.close(true); this.tour = { i: -1, left: 0, hour: 10.6, paused: false }; this.touched = true; $('#explore').classList.add('touring'); $('#how').hidden = true; $('#tour').hidden = false; this.stop(0); this.relabel(); }
   stop(i) { const s = TOUR[i]; if (!s) return this.endTour(); const mon = this.byId.get('monument'), [x, z] = s.at ? [mon.x, mon.z] : xz(s.ll), T = this.tour; T.i = i; T.left = 11.5; T.paused = false; T.hour = s.hour || 10.6 + i * 0.35; this.to({ x, z, d: s.view[0], yaw: s.view[1], pitch: s.view[2] }, clamp(1.6 + Math.hypot(x - this.x, z - this.z) / 1700, 2.6, 6.5)); this.pick = this.byId.get(s.n) || this.byId.get('lift:' + s.n) || this.byId.get('peak:' + s.n) || null; this.caption(); $('#tpause').textContent = t('Pause'); this.due = 0; }
