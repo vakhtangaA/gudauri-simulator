@@ -20,6 +20,8 @@ const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’
 /** The camera of the first screen: from the slope over the village to the range across the Aragvi. */
 const [FX, FZ] = xz([42.4688, 44.4862]), FRONT = { x: FX, z: FZ, d: 760, yaw: 2.62, pitch: 0.17 };
 
+const num = (v, u) => `${v.toLocaleString(lang === 'en' ? 'en' : 'ru').replace(/\u00a0/g, ' ')}${u === '%' ? '%' : ' ' + t(u)}`, HARD = ['Green piste', 'Blue piste', 'Red piste', 'Black piste'], small = () => innerWidth <= 760;
+
 export class Explorer {
   /** `go` holds what the game can do: lift, piste, stand, glide, ski. */
   constructor({ scene, cam, sky, lifts, runs, monument, go, setFov }) {
@@ -40,13 +42,13 @@ export class Explorer {
   // ---------- the page around it
   build() {
     const pins = (this.pins = $('#pins')); for (const i of this.items) { const b = el('button', 'pin ' + i.cat); b.append(el('span')); if (i.color) b.style.setProperty('--dot', i.color); b.hidden = true; b.onclick = () => { if (!this.dragged) this.select(i); }; i.pin = b; i.dot = b.firstChild; pins.append(b); }
-    this.chips = FILTERS.map(([id, label]) => { const b = el('button', 'chip'); b.dataset.id = id; b.dataset.label = label; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { this.filter = this.filter === id ? null : id; this.chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === this.filter))); this.close(); this.results(); if (this.filter) this.overlook(id); }; $('#chips').append(b); return b; });
+    this.chips = FILTERS.map(([id, label]) => { const b = el('button', 'chip'); b.dataset.id = id; b.dataset.label = label; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { if (this.filter === id && !this.pick) return this.close(); const same = this.filter === id; this.close(true); this.choose(id); this.results(); this.list(); if (!same) this.overlook(id); }; $('#chips').append(b); return b; });
     const q = $('#find'); q.oninput = () => this.results(); q.onfocus = () => this.results(); q.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Escape') { q.value = ''; q.blur(); this.results(); } if (e.key === 'Enter') $('#found button')?.click(); };
-    $('#cardx').onclick = () => this.close(); $('#fly').onclick = () => (this.tour ? this.endTour() : this.startTour()); $('#hour').onclick = () => this.nextHour(); $('#tnext').onclick = () => this.stop(this.tour.i + 1); $('#tend').onclick = () => this.endTour(); $('#tpause').onclick = () => { this.tour.paused = !this.tour.paused; this.relabel(); };
+    $('#cardx').onclick = () => this.close(); this.drag(); $('#fly').onclick = () => (this.tour ? this.endTour() : this.startTour()); $('#hour').onclick = () => this.nextHour(); $('#tnext').onclick = () => this.stop(this.tour.i + 1); $('#tend').onclick = () => this.endTour(); $('#tpause').onclick = () => { this.tour.paused = !this.tour.paused; this.relabel(); };
   }
   relabel() {
     for (const i of this.items) { i.dot.textContent = i.n[lang]; i.w = 0; } this.chips.forEach((c) => (c.textContent = t(c.dataset.label))); $('#find').placeholder = t('Search lifts, peaks, cafés'); $('#find').setAttribute('aria-label', t('Search lifts, peaks, cafés')); $('#cardx').setAttribute('aria-label', t('Close'));
-    $('#fly').textContent = t('Guided flight'); $('#tnext').textContent = t('Next'); $('#tend').textContent = t('End'); $('#tpause').textContent = t(this.tour?.paused ? 'Continue' : 'Pause'); this.hourName(); if (this.pick && !$('#card').hidden) this.card(this.pick); if (this.tour) this.caption(); this.results(); this.due = 0;
+    $('#fly').textContent = t('Guided flight'); $('#tnext').textContent = t('Next'); $('#tend').textContent = t('End'); $('#tpause').textContent = t(this.tour?.paused ? 'Continue' : 'Pause'); this.hourName(); if (!$('#card').hidden) { if (this.pick) this.card(this.pick, this.open); else if (this.filter) this.list(this.open); } if (this.tour) this.caption(); this.results(); this.due = 0;
   }
   results() {
     const box = $('#found'), q = plain($('#find').value.trim()), l = q ? this.items.filter((i) => i.find.includes(q) || plain(t(i.kind)).includes(q)).sort((a, b) => b.find.startsWith(q) - a.find.startsWith(q) || a.tier - b.tier).slice(0, 8) : []; box.replaceChildren(); box.hidden = !q; if (!q) return; if (!l.length) box.append(el('p', '', t('Nothing found')));
@@ -54,14 +56,38 @@ export class Explorer {
   }
   // ---------- cards
   select(i) { if (this.tour) this.endTour(true); $('#how').hidden = true; this.touched = true; this.pick = i; this.card(i); this.show(i); const [d, yaw, pitch] = i.view, [x, z] = i.at || [i.x, i.z]; this.to({ x, z, d, yaw: yaw ?? this.yaw, pitch }); this.due = 0; }
-  close() { $('#card').hidden = true; this.pick = null; this.show(null); this.due = 0; }
-  card(i) {
+  choose(id) { this.filter = id; this.chips.forEach((c) => { const on = c.dataset.id === id; c.setAttribute('aria-pressed', String(on)); if (on) c.scrollIntoView({ inline: 'center', block: 'nearest' }); }); }
+  /** One step back: from a card to the list it came from, from the list to the whole mountain. `all` leaves everything at once. */
+  close(all) { const back = this.pick && this.filter && !all; this.pick = null; this.show(null); this.due = 0; if (back) return this.list(this.wasOpen); $('#card').hidden = true; if (this.filter) this.choose(null); }
+  // ---------- the list behind each filter
+  list(open = false) {
+    const id = this.filter, c = $('#cardin'), at = this.at || 0, l = this.items.filter((i) => i.cat === id), long = (i) => i.facts[0][1], name_ = (a, b) => a.n[lang].localeCompare(b.n[lang], lang), hard = (i) => HARD.indexOf(i.kind), by = this.by || 'Difficulty';
+    if (id === 'lift') l.sort((a, b) => !!a.lift.closed - !!b.lift.closed || long(b) - long(a)); else if (id === 'piste') l.sort((a, b) => (by === 'Difficulty' && hard(a) - hard(b)) || long(b) - long(a)); else if (id === 'peak') l.sort((a, b) => (b.e || b.y) - (a.e || a.y)); else if (id !== 'story') l.sort(name_);
+    c.replaceChildren(); const h = el('h2', '', t(FILTERS.find((f) => f[0] === id)[1])); h.append(el('small', '', String(l.length))); c.append(h);
+    if (id === 'piste') { const s = el('div', 'seg'); for (const k of ['Difficulty', 'Length']) { const b = el('button', '', t(k)); b.setAttribute('aria-pressed', String(k === by)); b.onclick = () => { this.by = k; this.at = 0; this.list(this.open); }; s.append(b); } c.append(s); }
+    const ul = el('ul', 'rows'); for (const i of l) { const li = el('li'), b = el('button'), d = el('i'), w = el('span'); if (i.color) { d.style.background = i.color; b.append(d); } w.append(el('b', '', i.n[lang])); if (i.lift?.closed) w.append(el('small', '', t('closed'))); else if (id !== 'peak') w.append(el('small', '', t(i.kind))); b.append(w); if (id === 'lift' || id === 'piste') b.append(el('span', 'much', num(long(i), 'm'))); else if (id === 'peak') b.append(el('span', 'much', num(i.e || Math.round(i.y), 'm'))); b.onclick = () => { this.at = c.scrollTop; this.wasOpen = this.open; this.select(i); }; li.append(b); ul.append(li); }
+    c.append(ul); $('#card').hidden = false; this.sheet(open); c.scrollTop = open ? at : 0;
+  }
+  // ---------- on a phone the card is a sheet: a short part first, all of it when pulled up
+  sheet(open) {
+    const card = $('#card'), c = $('#cardin'), was = card.offsetHeight; this.open = open; card.classList.toggle('peek', small() && !open); $('#grip').setAttribute('aria-expanded', String(open)); $('#grip').setAttribute('aria-label', t(open ? 'Show less' : 'Show more')); card.style.transition = 'none'; card.style.height = ''; if (!small()) { this.tall = 0; return; }
+    const grip = $('#grip').offsetHeight, all = Math.min(grip + c.scrollHeight, innerHeight - 120), acts = c.querySelector('.acts'), pad = parseFloat(getComputedStyle(c).paddingBottom); const top = c.scrollTop; c.scrollTop = 0; const short = this.pick && acts ? acts.offsetTop + acts.offsetHeight + pad - 12 : Math.max(190, innerHeight * 0.36); c.scrollTop = top; this.size = { all, short: Math.min(all, short) };
+    this.tall = open ? all : this.size.short; card.style.height = (was || this.tall) + 'px'; card.offsetHeight; card.style.transition = ''; card.style.height = this.tall + 'px'; this.due = 0;
+  }
+  drag() {
+    const card = $('#card'); let d = null; $('#grip').onclick = () => { if (!this.pulled) this.sheet(!this.open); };
+    card.addEventListener('pointerdown', (e) => { this.pulled = false; if (small() && (!this.open || e.target.closest('#grip,h2,.kind'))) d = { id: e.pointerId, y: e.clientY, h: card.offsetHeight, last: e.clientY, t: e.timeStamp, v: 0 }; });
+    addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id) return; const dy = e.clientY - d.y; if (!this.pulled) { if (Math.abs(dy) < 8) return; this.pulled = true; card.setPointerCapture(d.id); card.style.transition = 'none'; } const dt = Math.max(1, e.timeStamp - d.t); d.v = d.v * 0.6 + ((e.clientY - d.last) / dt) * 0.4; d.last = e.clientY; d.t = e.timeStamp; card.style.height = clamp(d.h - dy, 40, this.size.all) + 'px'; });
+    const up = (e) => { if (!d || e.pointerId !== d.id) return; const { v } = d; d = null; if (!this.pulled) return; const h = card.offsetHeight, { short, all } = this.size; if (e.type === 'pointercancel') return this.sheet(this.open); if (h < short - 60 || (v > 0.5 && h < short - 10)) this.close(); else this.sheet(v < -0.3 || (v < 0.3 && h > (short + all) / 2)); };
+    for (const n of ['pointerup', 'pointercancel']) addEventListener(n, up); card.addEventListener('click', (e) => { if (this.pulled) { e.stopPropagation(); e.preventDefault(); this.pulled = false; } }, true); addEventListener('resize', () => { if (!card.hidden) this.sheet(this.open); });
+  }
+  card(i, open = false) {
     const c = $('#cardin'), s = i.story, act = { lift: 'Ride this lift', piste: 'Ski this piste', stand: 'Stand on the summit', glide: 'Fly a paraglider from here' }[i.act], h = i.e || Math.round(i.y), facts = i.facts || (i.cat === 'food' || i.cat === 'stay' || i.cat === 'use' || (s && !i.e) ? [] : [['Height', h, 'm']]); c.replaceChildren();
-    const k = el('p', 'kind', t(i.kind)); if (i.color) { const d = el('i'); d.style.background = i.color; k.prepend(d); } c.append(k, el('h2', '', i.n[lang])); if (s) c.append(el('p', 'story', s.t[lang]));
-    if (facts.length) { const d = el('dl'); for (const [a, v, u] of facts) d.append(el('dt', '', t(a)), el('dd', '', `${v.toLocaleString(lang === 'en' ? 'en' : 'ru').replace(/\u00a0/g, ' ')}${u === '%' ? '%' : ' ' + t(u)}`)); c.append(d); }
+    const k = el('p', 'kind', t(i.kind)); if (this.filter) { const b = el('button', 'back', '‹ ' + t(FILTERS.find((f) => f[0] === this.filter)[1])); b.onclick = () => this.close(); k.prepend(b); } if (i.color) { const d = el('i'); d.style.background = i.color; k.lastChild.before(d); } c.append(k, el('h2', '', i.n[lang])); const brief = s ? s.t[lang].match(/^.*?[.!?](?=\s|$)/)?.[0] : facts.slice(0, 2).map(([a, v, u]) => `${t(a)} ${num(v, u)}`).join(', '); if (brief) c.append(el('p', 'brief', brief)); // only while the sheet is short if (s) c.append(el('p', 'story', s.t[lang]));
+    if (facts.length) { const d = el('dl'); for (const [a, v, u] of facts) d.append(el('dt', '', t(a)), el('dd', '', num(v, u))); c.append(d); }
     const bar = el('div', 'acts'); if (act) { const b = el('button', 'main', t(act)); b.onclick = () => this.go[i.act](i); bar.append(b); } if (i.id !== 'kazbek' && !i.run) { const [la, lo] = ll(i.x, i.z), a = el('a', '', t('Open in Google Maps')); a.href = `https://www.google.com/maps/search/?api=1&query=${la.toFixed(5)},${lo.toFixed(5)}`; a.target = '_blank'; a.rel = 'noopener'; bar.append(a); } c.append(bar);
     if (i.lift?.closed) c.append(el('p', 'story', t('This lift has not run for several seasons.'))); if (i.facts) c.append(el('p', 'fine', t('Measured on our own map, so expect small differences from the resort’s figures.'))); if (i.osm) c.append(el('p', 'fine', t('Name and place from OpenStreetMap. It may have moved or closed.')));
-    if (s) { const p = el('p', 'fine', t('Sources') + ': '); s.src.forEach(([n, u], k) => { const a = el('a', '', n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (k) p.append(', '); p.append(a); }); c.append(p); } $('#card').hidden = false; $('#card').scrollTop = 0;
+    if (s) { const p = el('p', 'fine', t('Sources') + ': '); s.src.forEach(([n, u], k) => { const a = el('a', '', n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (k) p.append(', '); p.append(a); }); c.append(p); } $('#card').hidden = false; c.scrollTop = 0; this.sheet(open);
   }
   /** A coloured band along the chosen lift or piste. */
   show(i) {
@@ -92,7 +118,7 @@ export class Explorer {
   }
   keysHeld() { return Object.values(this.keys).some(Boolean); }
   /** Moves the picture away from an open card. */
-  offset(dt) { const card = $('#card'), W = innerWidth, H = innerHeight, open = !card.hidden, side = W > 760, want = open ? (side ? [-Math.min(210, W * 0.14), 0] : [0, H * 0.2]) : [0, 0], k = Math.min(1, dt * 4); this.shift = this.shift.map((v, i) => v + (want[i] - v) * k); this.cam.setViewOffset(W, H, this.shift[0], this.shift[1], W, H); }
+  offset(dt) { const card = $('#card'), W = innerWidth, H = innerHeight, open = !card.hidden, side = W > 760, want = open ? (side ? [-Math.min(210, W * 0.14), 0] : [0, Math.min(H * 0.28, (this.tall || 0) * 0.45)]) : [0, 0], k = Math.min(1, dt * 4); this.shift = this.shift.map((v, i) => v + (want[i] - v) * k); this.cam.setViewOffset(W, H, this.shift[0], this.shift[1], W, H); }
 
   // ---------- names on the mountain
   seen(i) { const m = this.filter === 'lift' && i.spots?.[i.spot || 0]; if (m) i = { x: m[0], y: m[1], z: m[2] }; const c = this.cam.position, n = 22, y = i.y + 9; for (let k = 1; k < n - 1; k++) { const s = k / n; if (heightAt(lerp(c.x, i.x, s), lerp(c.z, i.z, s)) > lerp(c.y, y, s) + 2) return false; } return true; }
@@ -106,16 +132,16 @@ export class Explorer {
   covered() { const out = []; for (const id of ['#seek', '#chips', '#card', '#dock', '#tour', '#lang']) { const r = $(id).getBoundingClientRect(); if (r.width) out.push([r.left, r.top, r.right, r.bottom]); } return out; }
   // ---------- time of day
   static real() { const d = new Date(Date.now() + 4 * 3600e3); return d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600; }
-  nextHour() { this.slot = ((this.slot || 0) + 1) % 4; this.pinned = !this.slot; if (this.slot) this.goal = [0, 10, 16.9, 20.5][this.slot]; this.hourName(); }
+  nextHour() { this.chosen = true; this.slot = ((this.slot || 0) + 1) % 4; this.pinned = !this.slot; if (this.slot) this.goal = [0, 10, 16.9, 20.5][this.slot]; this.hourName(); }
   hourName() { const b = $('#hour'), n = ['Now', 'Morning', 'Sunset', 'Night'][this.slot || 0]; b.textContent = t(n); b.title = t('Time of day'); }
   clock(dt) { const h = this.hero ? 9.4 : this.tour ? this.tour.hour : this.pinned ? Explorer.real() : this.goal; const gap = ((h - this.sky.hour + 36) % 24) - 12; this.sky.hour = (this.sky.hour + (this.snap || calm ? gap : gap * Math.min(1, dt * 2)) + 24) % 24; this.snap = false; }
   // ---------- the flight
-  startTour() { this.close(); this.filter = null; this.chips.forEach((c) => c.setAttribute('aria-pressed', 'false')); this.tour = { i: -1, left: 0, hour: 10.6, paused: false }; this.touched = true; $('#explore').classList.add('touring'); $('#how').hidden = true; $('#tour').hidden = false; this.stop(0); this.relabel(); }
+  startTour() { this.close(true); this.tour = { i: -1, left: 0, hour: 10.6, paused: false }; this.touched = true; $('#explore').classList.add('touring'); $('#how').hidden = true; $('#tour').hidden = false; this.stop(0); this.relabel(); }
   stop(i) { const s = TOUR[i]; if (!s) return this.endTour(); const mon = this.byId.get('monument'), [x, z] = s.at ? [mon.x, mon.z] : xz(s.ll), T = this.tour; T.i = i; T.left = 11.5; T.paused = false; T.hour = s.hour || 10.6 + i * 0.35; this.to({ x, z, d: s.view[0], yaw: s.view[1], pitch: s.view[2] }, clamp(1.6 + Math.hypot(x - this.x, z - this.z) / 1700, 2.6, 6.5)); this.pick = this.byId.get(s.n) || this.byId.get('lift:' + s.n) || this.byId.get('peak:' + s.n) || null; this.caption(); $('#tpause').textContent = t('Pause'); this.due = 0; }
   caption() { const T = this.tour; $('#tcap').textContent = TOUR[T.i].t[lang]; $('#tnum').textContent = `${T.i + 1}/${TOUR.length}`; }
   tourStep(dt) { const T = this.tour, s = TOUR[T.i]; if (T.paused || document.hidden) return; if (!this.fly) { if (!calm) this.yaw += (s.to / 11.5) * dt; T.left -= dt; if (T.left <= 0) this.stop(T.i + 1); } }
   endTour(quiet) { if (!this.tour) return; this.tour = null; this.pick = null; $('#tour').hidden = true; $('#explore').classList.remove('touring'); if (!quiet) this.fly = null; this.due = 0; }
   // ---------- in and out
-  enter(from) { const first = this.hero; this.hero = false; this.on = true; this.shift = [0, 0]; document.body.classList.add('explore'); $('#explore').hidden = false; $('#how').hidden = false; if (from) { this.touched = true; Object.assign(this, { x: from.x, z: from.z, y: from.y, d: 300, yaw: from.yaw, pitch: 0.4 }); } else if (first) this.to(this.home, 4); this.due = 0; this.snap = !first; this.slot = 0; this.pinned = true; this.hourName(); setTimeout(() => ($('#how').hidden = true), 9000); }
-  leave() { this.hero = false; this.word.mesh.visible = false; if (this.tour) this.endTour(); this.close(); this.on = false; this.pointers.clear(); this.keys = {}; document.body.classList.remove('explore'); $('#explore').hidden = true; this.cam.clearViewOffset(); }
+  enter(from) { const first = this.hero; this.hero = false; this.on = true; this.shift = [0, 0]; document.body.classList.add('explore'); $('#explore').hidden = false; $('#how').hidden = false; if (from) { this.touched = true; Object.assign(this, { x: from.x, z: from.z, y: from.y, d: 300, yaw: from.yaw, pitch: 0.4 }); } else if (first) this.to(this.home, 4); this.due = 0; this.snap = !first; if (!this.chosen) { const h = Explorer.real(); this.slot = h > 8.7 && h < 16.8 ? 0 : 1; this.pinned = !this.slot; this.goal = 10; } /* after dark the mountain opens in the morning; Now is one of the choices */ this.hourName(); setTimeout(() => ($('#how').hidden = true), 9000); }
+  leave() { this.hero = false; this.word.mesh.visible = false; if (this.tour) this.endTour(); this.close(true); this.on = false; this.pointers.clear(); this.keys = {}; document.body.classList.remove('explore'); $('#explore').hidden = true; this.cam.clearViewOffset(); }
 }
