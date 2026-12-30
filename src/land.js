@@ -64,15 +64,28 @@ function layers() {
   land.snow = o;
 }
 
+// Rough sizes in bytes, only for the loading bar.
+const SIZE = { 'inner.bin': 450e3, 'outer.bin': 1934e3, 'map.json': 549e3, 'bare-in.webp': 166e3, 'bare-out.webp': 422e3, 'ground.webp': 6e3, 'fine.webp': 411e3 }, got = {};
+let onBytes = () => {};
+/** Downloads one file, reports every piece of it, and gives up when nothing arrives for 25 seconds. */
+async function load(file) {
+  const stop = new AbortController(); let timer; const wait = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(new Error('stalled: ' + file)), 25e3); };
+  try {
+    wait(); const r = await fetch(`./data/${file}`, { signal: stop.signal }); if (!r.ok) throw new Error(`${r.status} ${file}`); const parts = [], from = r.body.getReader(); let n = 0;
+    for (;;) { const { done, value } = await from.read(); if (done) break; wait(); parts.push(value); n += value.length; got[file] = Math.min(n, SIZE[file]); onBytes(); }
+    got[file] = SIZE[file]; onBytes(); return new Blob(parts, { type: file.endsWith('.webp') ? 'image/webp' : '' });
+  } finally { clearTimeout(timer); }
+}
+
 /** Undoes grid() in tools/build-data.mjs */
 async function survey(file, n, unit) {
-  const r = await fetch(`./data/${file}`); if (!r.ok) throw new Error(file); let b = await r.arrayBuffer(); const m = new Uint8Array(b, 0, 2);
+  let b = await (await load(file)).arrayBuffer(); const m = new Uint8Array(b, 0, 2);
   if (m[0] === 31 && m[1] === 139) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const d = new Uint8Array(b), q = new Int32Array(n * n), o = new Float32Array(n * n);
   for (let j = 0, k = 0; j < n; j++) for (let i = 0; i < n; i++, k++) { const z = d[k] | (d[k + n * n] << 8); q[k] = ((z >> 1) ^ -(z & 1)) + (i ? q[k - 1] : 0) + (j ? q[k - n] : 0) - (i && j ? q[k - n - 1] : 0) + (k ? 0 : 2000 / unit); o[k] = q[k] * unit; }
   return o;
 }
-async function picture(file) { const i = new Image(); i.src = `./data/${file}.webp`; await i.decode(); return i; }
+async function picture(file) { const i = new Image(), url = URL.createObjectURL(await load(file + '.webp')); i.src = url; try { await i.decode(); } finally { URL.revokeObjectURL(url); } return i; }
 function gray(img) { const n = img.width, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, n, n).data, o = new Uint8Array(n * n); for (let i = 0; i < o.length; i++) o[i] = d[i * 4]; return o; }
 
 const ROAD = { trunk: 10, secondary: 8, residential: 5, unclassified: 5, service: 4, pedestrian: 5, construction: 8 };
@@ -99,8 +112,9 @@ function paint(size) {
 }
 
 export async function loadLand(phone, progress) {
-  const [raw, outer, map, near, far, ground, bumps] = await Promise.all([survey('inner.bin', 768, 0.1), survey('outer.bin', OUTER.n, 0.25), fetch('./data/map.json').then((r) => r.json()), ...['bare-in', 'bare-out', 'ground', 'fine'].map(picture)]);
-  land.map = map; { const g = map.lifts.find((l) => l.name === 'Goodaura').p[0]; land.base = { x: g[0], z: g[1] }; } progress(0.3);
+  const all = Object.values(SIZE).reduce((a, b) => a + b); onBytes = () => progress(0.65 * Object.values(got).reduce((a, b) => a + b, 0) / all);
+  const [raw, outer, map, near, far, ground, bumps] = await Promise.all([survey('inner.bin', 768, 0.1), survey('outer.bin', OUTER.n, 0.25), load('map.json').then(async (b) => JSON.parse(await b.text())), ...['bare-in', 'bare-out', 'ground', 'fine'].map(picture)]);
+  land.map = map; { const g = map.lifts.find((l) => l.name === 'Goodaura').p[0]; land.base = { x: g[0], z: g[1] }; } progress(0.68);
   land.outer = outer; land.photo = { near, far, ground }; land.bare = gray(near); const fine = gray(bumps);
   [land.maskCanvas, land.dirCanvas] = paint(phone ? 2048 : 4096);
   // the same map, small, for the program itself
@@ -113,7 +127,7 @@ export async function loadLand(phone, progress) {
   q.setTransform(512 / INNER_SIZE, 0, 0, 512 / INNER_SIZE, 256, 256); q.fillStyle = '#0f0';
   for (const h of map.buildings) q.fillRect(h.p[0][0] - 25, h.p[0][1] - 25, 50, 50);
   const calm = q.getImageData(0, 0, 512, 512).data;
-  progress(0.45); await new Promise((r) => setTimeout(r));
+  progress(0.74); await new Promise((r) => setTimeout(r));
   // twice as fine as the survey, with the bumps the satellite pictures show and small rolls that nothing can see from up there
   const n = INNER.n, out = new Float32Array(n * n), m = 768;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -122,5 +136,5 @@ export async function loadLand(phone, progress) {
     const still = Math.min(1, 1.6 * lerp(lerp(c(o), c(o + 4), fu), lerp(c(o + 2048), c(o + 2052), fu), fv));
     out[j * n + i] = spline(raw, m, 20, x, z) + ((fine[j * n + i] - 127.5) * (16 / 255) + noise(x / 85, z / 85) * 0.9 + noise(x / 34 + 9, z / 34) * 0.7) * (1 - 0.88 * still);
   }
-  land.inner = out; layers(); progress(0.7);
+  land.inner = out; layers(); progress(0.86);
 }
