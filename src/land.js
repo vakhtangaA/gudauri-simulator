@@ -1,5 +1,5 @@
 // Heights of the ground. The GPU (shade.js) and the physics evaluate the very same spline.
-export const INNER = { n: 1536, cell: 10 }, OUTER = { n: 1536, cell: 40 };
+export const INNER = { n: 1536, cell: 10 }, OUTER = { n: 768, cell: 80 };
 export const INNER_SIZE = INNER.n * INNER.cell, WORLD_SIZE = OUTER.n * OUTER.cell;
 export const EDGE0 = 7100, EDGE1 = 7500;
 export const land = { inner: null, outer: null, map: null, mask: null, maskN: 1536, maskCanvas: null, dirCanvas: null, photo: {}, bare: null, snow: null, fresh: 0 };
@@ -65,7 +65,7 @@ function layers() {
 }
 
 // Rough sizes in bytes, only for the loading bar.
-const SIZE = { 'inner.bin': 450e3, 'outer.bin': 1934e3, 'map.json': 549e3, 'bare-in.webp': 166e3, 'bare-out.webp': 422e3, 'ground.webp': 6e3, 'fine.webp': 411e3 }, got = {};
+const SIZE = { 'inner.bin': 450e3, 'far.bin': 500e3, 'map.json': 549e3, 'bare-in.webp': 128e3, 'bare-out.webp': 345e3, 'ground.webp': 6e3, 'fine.webp': 291e3 }, got = {};
 let onBytes = () => {};
 /** Downloads one file, reports every piece of it, and gives up when nothing arrives for 25 seconds. */
 async function load(file) {
@@ -113,7 +113,7 @@ function paint(size) {
 
 export async function loadLand(phone, progress) {
   const all = Object.values(SIZE).reduce((a, b) => a + b); onBytes = () => progress(0.65 * Object.values(got).reduce((a, b) => a + b, 0) / all);
-  const [raw, outer, map, near, far, ground, bumps] = await Promise.all([survey('inner.bin', 768, 0.1), survey('outer.bin', OUTER.n, 0.25), load('map.json').then(async (b) => JSON.parse(await b.text())), ...['bare-in', 'bare-out', 'ground', 'fine'].map(picture)]);
+  const [raw, outer, map, near, far, ground, bumps] = await Promise.all([survey('inner.bin', 768, 0.1), survey('far.bin', OUTER.n, 0.5), load('map.json').then(async (b) => JSON.parse(await b.text())), ...['bare-in', 'bare-out', 'ground', 'fine'].map(picture)]);
   land.map = map; { const g = map.lifts.find((l) => l.name === 'Goodaura').p[0]; land.base = { x: g[0], z: g[1] }; } progress(0.68);
   land.outer = outer; land.photo = { near, far, ground }; land.bare = gray(near); const fine = gray(bumps);
   [land.maskCanvas, land.dirCanvas] = paint(phone ? 2048 : 4096);

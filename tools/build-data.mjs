@@ -23,17 +23,22 @@ function demAt(x, z) {
   return cr(...row, fv);
 }
 /** The first height counts from 2000 m, each other as the difference from what its neighbours suggest, low bytes then high bytes, gzipped: a third of the size. */
-function grid(n, cell, unit, file) {
+function grid(n, cell, unit, file, at = (i, j) => demAt((i + 0.5 - n / 2) * cell, (j + 0.5 - n / 2) * cell)) {
   const q = new Int32Array(n * n), out = Buffer.alloc(n * n * 2); let lo = 1e9, hi = -1e9;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    const h = demAt((i + 0.5 - n / 2) * cell, (j + 0.5 - n / 2) * cell), k = j * n + i; lo = Math.min(lo, h); hi = Math.max(hi, h); q[k] = Math.round(h / unit);
+    const h = at(i, j), k = j * n + i; lo = Math.min(lo, h); hi = Math.max(hi, h); q[k] = Math.round(h / unit);
     const d = q[k] - ((i ? q[k - 1] : 0) + (j ? q[k - n] : 0) - (i && j ? q[k - n - 1] : 0)) - (k ? 0 : 2000 / unit), z = ((d << 1) ^ (d >> 31)) & 65535; out[k] = z & 255; out[k + n * n] = z >> 8;
   }
   const g = gzipSync(out, { level: 9 }); writeFileSync(`public/data/${file}`, g);
   console.log(file, n, cell, 'm', lo.toFixed(0), '..', hi.toFixed(0), (g.length / 1e6).toFixed(2), 'MB');
 }
 grid(768, 20, 0.1, 'inner.bin');
-grid(1536, 40, 0.25, 'outer.bin');
+// The far land has a height every 80 m. The site draws a smooth curve near these points, not through them, which would shave the ridges off, so they are moved until the curve meets the real heights.
+{
+  const n = 768, cell = 80, real = new Float64Array(n * n), c = (v) => Math.min(n - 1, Math.max(0, v)); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let h = 0; for (const [u, a] of [[-1, 1], [0, 4], [1, 1]]) for (const [v, b] of [[-1, 1], [0, 4], [1, 1]]) h += (a * b * demAt((i + 0.5 - n / 2) * cell + u * 40, (j + 0.5 - n / 2) * cell + v * 40)) / 36; real[j * n + i] = h; }
+  let p = real.slice(); for (let k = 0; k < 6; k++) { const q = p.slice(); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let h = 0; for (const [u, a] of [[-1, 1], [0, 4], [1, 1]]) for (const [v, b] of [[-1, 1], [0, 4], [1, 1]]) h += (a * b * p[c(j + v) * n + c(i + u)]) / 36; q[j * n + i] += real[j * n + i] - h; } p = q; }
+  grid(n, cell, 0.5, 'far.bin', (i, j) => p[j * n + i]);
+}
 
 // ---------- map
 const els = JSON.parse(readFileSync('raw/osm.json')).elements;

@@ -23,9 +23,9 @@ if (day) {
   for (let k = 0; k < bare.length; k++) bare[k] = bare[k] * 0.45 + mar[k] * 0.55;
   const w = blur(made.map((v) => 1 - v), N, 4), fill = blur(bare.map((v, k) => v * (1 - made[k])), N, 4), soft = blur(made, N, 2);
   for (let k = 0; k < bare.length; k++) if (made[k]) bare[k] = fill[k] / (w[k] + 0.05);
-  picture('bare-in', N, bare, 1, 82);
-  picture('fine', N, a.map((v, k) => 0.5 + ((v + b[k]) / 2) * (1 - clamp(soft[k] * 1.6, 0, 1)) / 16), 1, 92); // half is level, 16 m from black to white
-  const far = bareness('jan', 'out', N, 40); picture('bare-out', N, far, 1, 80);
+  picture('bare-in', N, bare, 1, 70);
+  picture('fine', N, a.map((v, k) => 0.5 + ((v + b[k]) / 2) * (1 - clamp(soft[k] * 1.6, 0, 1)) / 16), 1, 85); // half is level, 16 m from black to white
+  const far = bareness('jan', 'out', N, 40); picture('bare-out', N, far, 1, 60);
   const m = 512, rgb = ['B04', 'B03', 'B02'].map((q) => band('jan', q, 'out', m, 120)), snow = bareness('jan', 'out', m, 120), wt = blur(snow, m, 6), mean = [0, 0, 0]; let sum = 0;
   for (let k = 0; k < snow.length; k++) { sum += snow[k]; for (let c = 0; c < 3; c++) mean[c] += rgb[c][k] * snow[k]; } for (let c = 0; c < 3; c++) mean[c] /= sum; console.log('ground', mean.map((v) => v.toFixed(3)).join(' '), 'bare', (sum / snow.length).toFixed(3));
   const col = rgb.map((q) => blur(q.map((v, k) => v * snow[k]), m, 6)), out = new Float32Array(m * m * 3); for (let k = 0; k < snow.length; k++) for (let c = 0; c < 3; c++) out[k * 3 + c] = Math.sqrt((col[c][k] + mean[c] * 0.03) / (wt[k] + 0.03)); // square root keeps the dark tones
