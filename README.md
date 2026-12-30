@@ -11,6 +11,9 @@ The real Gudauri in 3D, in the browser: tap lifts, pistes, peaks and places, rea
 
 `node tools/shot.mjs <script.mjs>` opens the running game in Chrome for tests; `window.G` is the handle.
 
+Links: `#/lift/goodaura`, `#/piste/kobi`, `#/story/khinkali`, `#/list/peak`, `#/plan/2/half` (level 1-3, `half` or `day`) and `#/race/<piste>/<hundredths>/<ghost>` (`src/dare.js`).
+Offline: `npm run build` writes `dist/sw.js` from `tools/sw.js` and the list of built files (`vite.config.js`). Goals, best times, choices and location stay on the device.
+
 ## Data
 
 - Map: (c) OpenStreetMap contributors, ODbL 1.0. `public/data/map.json` is derived from it and stays under the ODbL.

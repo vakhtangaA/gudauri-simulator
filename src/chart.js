@@ -41,6 +41,7 @@ export class Chart {
     if (this.s > 0.15) for (const r of m.runs) { const q = r.p[r.p.length >> 1]; tag(name(r.name), ...this.to(q[0], q[1]), LEVEL[r.level], 1, '800 13px'); }
     for (const p of m.peaks) { if (!p.n || p.p[0] < X0 || p.p[0] > X1 || p.p[1] < Z0 || p.p[1] > Z1) continue; const [a, b] = this.to(p.p[0], p.p[1]); g.fillStyle = '#5a4636'; g.beginPath(); g.moveTo(a, b - 6); g.lineTo(a + 5, b + 3); g.lineTo(a - 5, b + 3); g.fill(); tag(`${(lang === 'ka' && p.ka) || (lang === 'ru' && p.ru) || p.n} ${p.e ? Math.round(p.e) : ''}`.trim(), a, b + 14, '#5a4636', 0, '500 12px'); }
     const [a, b] = this.to(me.x, me.z); g.save(); g.translate(a, b); g.rotate(-me.yaw); g.fillStyle = '#e8482c'; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -13); g.lineTo(9, 10); g.lineTo(0, 5); g.lineTo(-9, 10); g.closePath(); g.stroke(); g.fill(); g.restore();
+    if (this.gps) { const [x, y] = this.to(...this.gps); g.beginPath(); g.arc(x, y, 8, 0, 7); g.fillStyle = '#1a73e8'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); }
     if (this.pin) { const [x, y] = this.to(...this.pin); g.beginPath(); g.arc(x, y, 9, 0, 7); g.fillStyle = '#ffb21a'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#12203a'; g.stroke(); }
   }
   ground() {
