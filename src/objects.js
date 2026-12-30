@@ -17,12 +17,14 @@ const paint = () => weather(new THREE.MeshLambertMaterial({ vertexColors: true }
 /** Finds things by place. */
 export class Hash { constructor(s) { this.s = s; this.m = new Map(); } key(x, z) { return Math.floor(x / this.s) * 100003 + Math.floor(z / this.s); } add(x, z, o) { const k = this.key(x, z); (this.m.get(k) || this.m.set(k, []).get(k)).push(o); } near(x, z, f) { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const l = this.m.get(this.key(x + i * this.s, z + j * this.s)); if (l) for (const o of l) f(o); } } }
 
-export function label(text, { size = 0.034, color = '#fff', back = '#12203a', sub = '' } = {}) {
+/** Writes a sign again, in another language for example. */
+export function relabel(s, text, { size = 0.034, color = '#fff', back = '#12203a', sub = '' } = {}) {
   const c = document.createElement('canvas'), g = c.getContext('2d'), f = '800 44px FiraGO, sans-serif'; g.font = f; const w = Math.ceil(g.measureText(text + (sub ? '  ' + sub : '')).width) + 48; c.width = w; c.height = 84;
   g.fillStyle = back; g.beginPath(); g.roundRect(0, 0, w, 70, 10); g.fill(); g.beginPath(); g.moveTo(w / 2 - 12, 69); g.lineTo(w / 2, 84); g.lineTo(w / 2 + 12, 69); g.fill();
   g.font = f; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, 24, 37); if (sub) { g.globalAlpha = 0.65; g.fillText('  ' + sub, 24 + g.measureText(text).width, 37); }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, sizeAttenuation: false, transparent: true, depthWrite: false, toneMapped: false })); s.center.set(0.5, 0); s.scale.set((size * w) / 84, size, 1); return s;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; s.material.map?.dispose(); s.material.map = t; s.scale.set((size * w) / 84, size, 1);
 }
+export const label = () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ sizeAttenuation: false, transparent: true, depthWrite: false, toneMapped: false })); s.center.set(0.5, 0); return s; };
 
 // ---------- lifts
 export class Lifts {

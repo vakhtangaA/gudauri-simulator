@@ -1,5 +1,6 @@
 // Three languages. English is the key; what has no translation stays English.
 const KA = {
+  'backflip': 'უკანა სალტო', 'front flip': 'წინა სალტო', 'Double backflip': 'ორმაგი უკანა სალტო', 'Double front flip': 'ორმაგი წინა სალტო', 'Triple backflip': 'სამმაგი უკანა სალტო', 'Triple front flip': 'სამმაგი წინა სალტო',
   'Tap a place to go there.': 'შეეხე ადგილს, სადაც გინდა მოხვედრა.', 'Ski from here': 'აქედან დაეშვი',
   'Difficulty': 'სირთულე', 'closed': 'დაკეტილია', 'Show more': 'მეტის ჩვენება', 'Show less': 'ნაკლების ჩვენება',
   'Snow type': 'თოვლის ტიპი', 'Snowfall': 'თოვა', 'Real': 'ნამდვილი', 'Powder': 'ფხვიერი', 'Icy': 'ყინული', 'Groomed': 'დატკეპნილი', 'Races always use the real snow': 'რბოლაში თოვლი ყოველთვის ნამდვილია',
@@ -32,6 +33,7 @@ const KA = {
   '{0} lift': 'საბაგირო {0}', Drone: 'დრონი', Paragliding: 'პარაპლანი', 'Off-piste': 'ტრასის გარეთ', Piste: 'ტრასა', climbing: 'ადის', sinking: 'ეშვება', '<kbd>E</kbd> Ride the {0} lift up': '<kbd>E</kbd> ასვლა: {0}', '<kbd>G</kbd> Open the paraglider': '<kbd>G</kbd> გაშალე პარაპლანი', '<kbd>A</kbd> <kbd>D</kbd> turn, <kbd>W</kbd> tuck, <kbd>S</kbd> brake, <kbd>Space</kbd> jump, <kbd>H</kbd> all controls': '<kbd>A</kbd> <kbd>D</kbd> მოხვევა, <kbd>W</kbd> ჩაჯდომა, <kbd>S</kbd> მუხრუჭი, <kbd>Space</kbd> ხტომა, <kbd>H</kbd> მართვა',
 };
 const RU = {
+  'backflip': 'бэкфлип', 'front flip': 'фронтфлип', 'Double backflip': 'двойной бэкфлип', 'Double front flip': 'двойной фронтфлип', 'Triple backflip': 'тройной бэкфлип', 'Triple front flip': 'тройной фронтфлип',
   'Tap a place to go there.': 'Нажмите на место, куда хотите попасть.', 'Ski from here': 'Спуститься отсюда',
   'Difficulty': 'Сложность', 'closed': 'закрыт', 'Show more': 'Показать больше', 'Show less': 'Показать меньше',
   'Snow type': 'Тип снега', 'Snowfall': 'Снегопад', 'Real': 'Настоящий', 'Powder': 'Пухляк', 'Icy': 'Лёд', 'Groomed': 'Укатанный', 'Races always use the real snow': 'В гонке снег всегда настоящий',
