@@ -215,7 +215,7 @@ $('#ski').onclick = $('#skigo').onclick = skiNow; $('#explorego').onclick = () =
 
 
 // ---------- run
-let then = 0, slow = 0, ms = 16, since = 0; step(0.016); shadeLand(renderer, sky.toward, true); renderer.compile(scene, cam); renderer.render(scene, cam); bar(1); document.body.classList.remove('loading'); ready = true; $('#explorego').textContent = tr('Explore'); $('#explorego').disabled = $('#ski').disabled = $('#ski').hidden = $('#flygo').hidden = $('#todaygo').hidden = false;
+let then = 0, slow = 0, ms = 16, since = 0; step(0.016); shadeLand(renderer, sky.toward, true); renderer.compile(scene, cam); renderer.render(scene, cam); bar(1); document.body.classList.remove('loading'); ready = true; try { sessionStorage.removeItem('gudauri.again'); } catch { /* private window */ } $('#explorego').textContent = tr('Explore'); $('#explorego').disabled = $('#ski').disabled = $('#ski').hidden = $('#flygo').hidden = $('#todaygo').hidden = false;
 function frame(now) { requestAnimationFrame(frame); if (G.hold) return; const real = (now - then) / 1000; then = now; const dt = clamp(real, 0.001, 0.05); if (real < 0.25) { ms += (real * 1000 - ms) * 0.04; since += real; }
   if (since > 1.5 && !document.hidden) { const old = sharp; if (ms > 24) sharp = Math.max(0.6, sharp * 0.86); else if (ms < 17.6 && sharp < 1 && ++slow > 6) { sharp = Math.min(1, sharp * 1.1); slow = 0; } if (sharp !== old) fit(); since = 0; } // before drawing: a new size empties the picture
   input(); if (!busy()) step(dt); shadeLand(renderer, sky.toward, false); renderer.render(scene, cam);

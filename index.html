@@ -4,6 +4,21 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Gudauri – explore and ski the real mountain</title>
 <meta name="description" content="See the real Gudauri in 3D: lifts, pistes, peaks, places, today’s weather. Read its stories, or ski it. In Georgian, English and Russian.">
+<script>
+// When the game itself does not arrive (src/main.js handles everything after that): reload once, then offer another try.
+addEventListener('error', function (e) {
+  if (!e.target || e.target.tagName !== 'SCRIPT') return;
+  var again = true; try { again = sessionStorage['gudauri.again']; sessionStorage['gudauri.again'] = 1; } catch (x) { /* private window: ask at once */ }
+  if (!again) return setTimeout(function () { location.reload(); }, 1500);
+  var show = function () {
+    var asked = new URLSearchParams(location.search).get('lang'), kept; try { kept = localStorage['gudauri.lang']; } catch (x) { /* private window */ }
+    var T = { en: ['The mountain did not arrive. Check your connection.', 'Try again'], ka: ['მთა ვერ ჩაიტვირთა. შეამოწმე ინტერნეტი.', 'კიდევ სცადე'], ru: ['Гора не загрузилась. Проверьте интернет.', 'Ещё раз'] };
+    var l = [asked, kept].concat((navigator.languages || []).map(function (n) { return n.slice(0, 2); })).find(function (n) { return T.hasOwnProperty(n); }) || 'en';
+    var o = document.getElementById('oops'), b = document.getElementById('explorego'); document.documentElement.lang = l; document.body.classList.add('failed'); o.textContent = T[l][0]; o.hidden = false; b.textContent = T[l][1]; b.disabled = false; b.onclick = function () { location.reload(); };
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show); else show();
+}, true);
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8482c'/%3E%3Cpath d='M4 25 13 9l5 8 3-4 7 12z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body class="loading">
