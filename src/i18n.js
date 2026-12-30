@@ -1,5 +1,6 @@
 // Three languages. English is the key; what has no translation stays English.
 const KA = {
+  'Beat my {0} on {1}': 'აჯობე ჩემს დროს: {0}, {1}', 'You won by {0} s!': 'მოიგე {0} წამით!', 'Behind by {0} s. One more try?': 'ჩამორჩი {0} წამით. კიდევ სცდი?', 'Beat {0}': 'აჯობე {0}-ს', 'A friend raced {0} and dares you to be faster. The blue ghost shows their run.': 'მეგობარი დაეშვა ტრასაზე „{0}“ და გიწვევს. ლურჯი აჩრდილი მის დაშვებას გაჩვენებს.', 'Challenge a friend': 'გამოიწვიე მეგობარი', 'Race again': 'კიდევ ერთხელ', 'Keep skiing': 'სრიალის გაგრძელება', 'Not now': 'ახლა არა',
   'Share': 'გაზიარება', 'Link copied': 'ბმული დაკოპირდა', 'Copying did not work': 'ვერ დაკოპირდა', 'Gudauri in 3D': 'გუდაური 3D-ში',
   'backflip': 'უკანა სალტო', 'front flip': 'წინა სალტო', 'Double backflip': 'ორმაგი უკანა სალტო', 'Double front flip': 'ორმაგი წინა სალტო', 'Triple backflip': 'სამმაგი უკანა სალტო', 'Triple front flip': 'სამმაგი წინა სალტო',
   'Tap a place to go there.': 'შეეხე ადგილს, სადაც გინდა მოხვედრა.', 'Ski from here': 'აქედან დაეშვი',
@@ -34,6 +35,7 @@ const KA = {
   '{0} lift': 'საბაგირო {0}', Drone: 'დრონი', Paragliding: 'პარაპლანი', 'Off-piste': 'ტრასის გარეთ', Piste: 'ტრასა', climbing: 'ადის', sinking: 'ეშვება', '<kbd>E</kbd> Ride the {0} lift up': '<kbd>E</kbd> ასვლა: {0}', '<kbd>G</kbd> Open the paraglider': '<kbd>G</kbd> გაშალე პარაპლანი', '<kbd>A</kbd> <kbd>D</kbd> turn, <kbd>W</kbd> tuck, <kbd>S</kbd> brake, <kbd>Space</kbd> jump, <kbd>H</kbd> all controls': '<kbd>A</kbd> <kbd>D</kbd> მოხვევა, <kbd>W</kbd> ჩაჯდომა, <kbd>S</kbd> მუხრუჭი, <kbd>Space</kbd> ხტომა, <kbd>H</kbd> მართვა',
 };
 const RU = {
+  'Beat my {0} on {1}': 'Побей моё время {0} на трассе {1}', 'You won by {0} s!': 'Победа! Быстрее на {0} с', 'Behind by {0} s. One more try?': 'Отставание {0} с. Ещё раз?', 'Beat {0}': 'Побей {0}', 'A friend raced {0} and dares you to be faster. The blue ghost shows their run.': 'Друг прошёл трассу «{0}» и бросает вам вызов. Синий призрак показывает его спуск.', 'Challenge a friend': 'Бросить вызов другу', 'Race again': 'Ещё раз', 'Keep skiing': 'Кататься дальше', 'Not now': 'Не сейчас',
   'Share': 'Поделиться', 'Link copied': 'Ссылка скопирована', 'Copying did not work': 'Не удалось скопировать', 'Gudauri in 3D': 'Гудаури в 3D',
   'backflip': 'бэкфлип', 'front flip': 'фронтфлип', 'Double backflip': 'двойной бэкфлип', 'Double front flip': 'двойной фронтфлип', 'Triple backflip': 'тройной бэкфлип', 'Triple front flip': 'тройной фронтфлип',
   'Tap a place to go there.': 'Нажмите на место, куда хотите попасть.', 'Ski from here': 'Спуститься отсюда',

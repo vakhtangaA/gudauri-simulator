@@ -15,7 +15,8 @@ import { Chart, LEVEL } from './chart.js';
 import { Explorer } from './explore.js';
 import { Today } from './today.js';
 import { t as tr, name, lang, setLang, onLang } from './i18n.js';
-import { Trail } from './links.js';
+import { Trail, share } from './links.js';
+import { pack, unpack } from './dare.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $ = (s) => document.querySelector(s), touch = matchMedia('(pointer: coarse)').matches; if (touch) document.body.classList.add('touch');
@@ -71,9 +72,10 @@ const signs = []; { const add = (say, x, z, up, far, o) => { const s = label(); 
 const flagG = (c) => mergeGeometries([rod(0.045, A.set(0, -0.5, 0).clone(), B.set(0, 1.9, 0).clone(), c), box(1.1, 0.75, 0.03, 0.55, 1.45, 0, c)]), gates = ['#e3132b', '#1f6fd6'].map((c) => { const m = new THREE.InstancedMesh(flagG(c), glowMat(c === '#e3132b' ? 0x40060a : 0x061a40), 240); m.count = 0; m.frustumCulled = false; m.castShadow = true; scene.add(m); return m; });
 const arch = new THREE.Mesh(mergeGeometries([box(0.5, 5.6, 0.5, -7, 2.3, 0, '#e8482c'), box(0.5, 5.6, 0.5, 7, 2.3, 0, '#e8482c'), box(14.5, 1.3, 0.35, 0, 5, 0, '#f7fafd'), ...Array.from({ length: 28 }, (_, i) => box(0.5, 0.5, 0.4, -6.75 + (i % 14) * 1 + (i > 13 ? 0.5 : 0), 5.25 - (i > 13 ? 0.5 : 0), 0, '#12203a'))]), weather(new THREE.MeshLambertMaterial({ vertexColors: true }))); arch.visible = false; scene.add(arch);
 export const par = (r) => { const g = r.len / (11.5 + 52 * (r.drop / r.len)); return [g, g * 1.18, g * 1.45]; }; const MEDAL = ['Gold', 'Silver', 'Bronze'], clock = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`; let race = null;
-function startRace(r) {
+/** `dare` is someone else's run from a link: { t, rec }. Its ghost skis instead of your own. */
+function startRace(r, dare = null) {
   land.force.x = land.force.y = land.force.z = 0; // times stay fair
-   sit(null); clearSlide(); const list = []; for (let s = 90, i = 0; s < r.len - 45; s += 78, i++) { const a = along(r, s), o = (i % 2 ? 1 : -1) * 4.5; list.push({ x: a.x - a.dz * o, z: a.z + a.dx * o, dx: a.dx, dz: a.dz }); } const e = along(r, r.len - 8); list.push({ ...e, end: 1 }); race = { r, list, i: 0, t: 0, wait: 3, miss: 0, rec: [], old: store.get('ghost.' + r.name, null), beep: 4 };
+   sit(null); clearSlide(); const list = []; for (let s = 90, i = 0; s < r.len - 45; s += 78, i++) { const a = along(r, s), o = (i % 2 ? 1 : -1) * 4.5; list.push({ x: a.x - a.dz * o, z: a.z + a.dx * o, dx: a.dx, dz: a.dz }); } const e = along(r, r.len - 8); list.push({ ...e, end: 1 }); race = { r, list, i: 0, t: 0, wait: 3, miss: 0, rec: [], old: dare || store.get('ghost.' + r.name, null), dare, beep: 4 };
   gates.forEach((m) => (m.count = 0)); list.forEach((g, i) => { if (g.end) { arch.position.set(g.x, heightAt(g.x, g.z), g.z); arch.rotation.y = Math.atan2(g.dx, g.dz); arch.visible = true; return; } const m = gates[i % 2]; for (const s of [-1, 1]) { const x = g.x - g.dz * 4.6 * s, z = g.z + g.dx * 4.6 * s; m.setMatrixAt(m.count++, M.compose(A.set(x, heightAt(x, z) + kickers.at(x, z), z), Q.setFromAxisAngle(UP, Math.atan2(-g.dx, -g.dz) + (s < 0 ? 0 : Math.PI)), ONE)); } m.instanceMatrix.needsUpdate = true; });
   const a = along(r, 6); drop(a.x, a.z, Math.atan2(-a.dx, -a.dz)); state.home = { x: a.x, z: a.z, yaw: ride.yaw }; $('#race').hidden = false;
 }
@@ -88,7 +90,16 @@ function raceStep(dt) {
   const next = race.list[race.i]; if (Math.hypot(next.x - p.x, next.z - p.z) > 220) hint(tr(touch ? 'You left the course. <kbd>Menu</kbd> has Start again' : 'You left the course. <kbd>R</kbd> starts the race again'), 0.5);
   const o = race.old; ghost.visible = !!o; if (o) { const k = Math.min(o.rec.length - 1.001, race.t * 5), i = Math.max(0, Math.floor(k)), a = o.rec[i], b = o.rec[Math.min(o.rec.length - 1, i + 1)], t = k - i; ghost.position.set(lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)); ghost.rotation.y = a[3] + wrap(b[3] - a[3]) * t; }
 }
-function finish() { const { r, t, rec, old, miss } = race, m = par(r).findIndex((q) => t <= q), best = !old || t < old.t; if (best) store.set('ghost.' + r.name, { t, rec }); const medal = m >= 0 ? MEDAL[m] : ''; pop(clock(t), `${tr(medal || 'Finished')}, ${best ? tr('your best yet') : tr('best {0}', clock(old.t))}${miss ? ', ' + tr('{0} missed', miss) : ''}`, 1); score([1500, 1000, 600][m] ?? 250); sound.win(); stopRace(); list(); }
+function finish() { const { r, t, rec, dare, miss } = race, old = store.get('ghost.' + r.name, null), m = par(r).findIndex((q) => t <= q), best = !old || t < old.t; if (best) store.set('ghost.' + r.name, { t, rec }); const medal = m >= 0 ? MEDAL[m] : ''; pop(clock(t), `${tr(medal || 'Finished')}, ${best ? tr('your best yet') : tr('best {0}', clock(old.t))}${miss ? ', ' + tr('{0} missed', miss) : ''}`); result = { r, t, rec, dare, line: `${tr(medal || 'Finished')}, ${best ? tr('your best yet') : tr('best {0}', clock(old.t))}${miss ? ', ' + tr('{0} missed', miss) : ''}` }; setTimeout(() => showResult(result), 1500); score([1500, 1000, 600][m] ?? 250); sound.win(); stopRace(); list(); }
+
+// after a race: how it went, and a link that lets a friend race this very run
+let result = null; const dareLink = (r, t, rec) => `race/${explorer.items.find((i) => i.run === r).path.slice(6)}/${Math.round(t * 100)}/${pack(rec)}`, dareText = (r, t) => tr('Beat my {0} on {1}', clock(t), name(r.name));
+function showResult(q) { if (q !== result || race || !state.play || busy()) return; const { r, t, dare, line } = q, d = dare && dare.t - t; $('#result h2').textContent = clock(t); $('#resline').textContent = `${name(r.name)}. ${line}`; $('#resdare').hidden = !dare; if (dare) $('#resdare').textContent = d > 0 ? tr('You won by {0} s!', d.toFixed(2)) : tr('Behind by {0} s. One more try?', (-d).toFixed(2)); $('#result').showModal(); }
+$('#dareout').onclick = (e) => share(dareText(result.r, result.t), dareLink(result.r, result.t, result.rec), e.currentTarget); $('#again').onclick = () => { $('#result').close(); startRace(result.r, result.dare); };
+function openDare(path) {
+  const [, id, cs, text] = path.split('/'), r = explorer.items.find((i) => i.path === 'piste/' + id)?.run, t = +cs / 100, rec = r && t > 10 && t < 3600 && unpack(text || '', (x, z) => heightAt(x, z)); if (!rec) return false;
+  $('#dare h2').textContent = tr('Beat {0}', clock(t)); $('#dareline').textContent = tr('A friend raced {0} and dares you to be faster. The blue ghost shows their run.', name(r.name)); $('#darego').onclick = () => { $('#dare').close(); play(); if (sky.hour < 8.6 || sky.hour > 16.8) sky.hour = 10.5; startRace(r, { t, rec }); }; $('#dare').showModal(); return true;
+}
 
 // ---------- state
 const state = { play: false, score: 0, best: store.get('best', 0), combo: 1, comboT: 0, view: 0, home: null, drone: false, seat: null, slide: null, risk: 0, calm: 25, look: 0, lookY: 0, lookT: 0, paused: false }, I = { steer: 0, tuck: false, brake: false, jump: false, grab: false }, key = {}, hold = {}; let padSteer = 0, padWas = [];
@@ -129,7 +140,7 @@ function startSlide() { state.risk = 0; const first = path[0]; state.slide = { t
 
 // ---------- input
 const tap = {
-  KeyE: liftKey, KeyG() { if (state.seat) return; if (ride.mode === 'glide') ride.close(); else if (!ride.open()) hint(tr('Get some speed or jump first, then open the glider'), 2.5); }, KeyR() { if (race) return startRace(race.r); const h = state.home; clearSlide(); if (h) drop(h.x, h.z, h.yaw); },
+  KeyE: liftKey, KeyG() { if (state.seat) return; if (ride.mode === 'glide') ride.close(); else if (!ride.open()) hint(tr('Get some speed or jump first, then open the glider'), 2.5); }, KeyR() { if (race) return startRace(race.r, race.dare); const h = state.home; clearSlide(); if (h) drop(h.x, h.z, h.yaw); },
   KeyF() { hintT = 0; sit(null); state.drone = !state.drone; if (state.drone) { fly.yaw = back.yaw; fly.pitch = -0.2; fly.v.set(0, 0, 0); if (ride.mode === 'lift') ride.takeoff(0); hint(tr(touch ? 'Drone: the stick flies, drag on the right to look' : 'Drone: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move, <kbd>Space</kbd> and <kbd>C</kbd> up and down, <kbd>Shift</kbd> fast, drag to look, <kbd>F</kbd> back to skiing'), 7); } else { if (ride.mode === 'lift') ride.takeoff(0); back.snap = true; } },
   KeyB() { setSnow(SNOWS[(SNOWS.indexOf(state.snow) + 1) % SNOWS.length]); hint(race ? tr('Races always use the real snow') : `${tr('Snow type')}: ${tr(state.snow)}`, 2); }, KeyM: () => openMap(), KeyT() { skip = 3; }, KeyN() { sky.wantSnow = sky.wantSnow ? 0 : 1; hint(tr(sky.wantSnow ? 'Snow is on the way' : 'The sky is clearing'), 2); }, KeyV() { state.view = (state.view + 1) % 3; back.snap = true; }, KeyX() { skier.snowboard = !skier.snowboard; store.set('board', skier.snowboard); }, KeyL() { sound.start(); sound.mute(!sound.on); showSound(); }, KeyH: () => $('#help').showModal(), KeyK() { if (!state.slide) startSlide(); },
 }; let skip = 0; skier.snowboard = store.get('board', false); // the snow the player chose; the ground, the skis and the sound all follow land.force
@@ -228,7 +239,7 @@ $('#ski').onclick = $('#skigo').onclick = skiNow; $('#explorego').onclick = () =
 const lookHere = () => explore({ x: ride.pos.x, y: ride.pos.y, z: ride.pos.z, yaw: back.yaw }); let trail = null; const follow = () => { trail = new Trail({
   depth: () => (busy() ? 1 : 0) + (state.play ? 1 : explorer.depth()), path: () => (state.play ? '' : explorer.path()),
   back() { const d = $('dialog[open]'); if (d) { d.close(); if (d.id === 'menu') lookHere(); } else if (state.play) { pause(); return true; } else explorer.back(); },
-  open(path) { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (!explorer.items.some((i) => i.path === path) && !path.startsWith('list/')) return; explore(); explorer.visit(path); },
+  open(path) { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (path.startsWith('race/')) return openDare(path); if (!explorer.items.some((i) => i.path === path) && !path.startsWith('list/')) return; explore(); explorer.visit(path); },
 }); };
 
 // ---------- run
