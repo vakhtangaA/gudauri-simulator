@@ -6,6 +6,7 @@ import { LEVEL } from './chart.js';
 import { Word } from './hero.js';
 import { STORIES, TOUR } from './stories.js';
 import { t, name, lang, onLang } from './i18n.js';
+import { shareButton } from './links.js';
 
 const $ = (s) => document.querySelector(s), LAT = 42.491, LON = 44.487, xz = ([la, lo]) => [(lo - LON) * 82090, -(la - LAT) * 111080], ll = (x, z) => [LAT - z / 111080, LON + x / 82090];
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -36,7 +37,7 @@ export class Explorer {
     for (const r of runs) { const a = along(r, 5), e = along(r, r.len - 5), dx = e.x - a.x, dz = e.z - a.z; let steep = 0; for (let s = 0; s + 100 < r.len; s += 20) { const p = along(r, s), h = heightAt(p.x, p.z), q = along(r, s + 100); steep = Math.max(steep, h - heightAt(q.x, q.z)); } const m = along(r, r.len / 2), drop = heightAt(a.x, a.z) - heightAt(e.x, e.z); add({ id: 'piste:' + r.name, cat: 'piste', kind: { novice: 'Green piste', easy: 'Blue piste', intermediate: 'Red piste' }[r.level] || 'Black piste', color: LEVEL[r.level], n: two(r.name), x: m.x, z: m.z, run: r, act: 'piste', tier: 2, far: 2100, at: [m.x, m.z], view: [clamp(r.len * 0.75, 400, 1900), Math.atan2(dx, dz) + 0.3, 0.5], facts: [['Length', Math.round(r.len / 10) * 10, 'm'], ['Drop', Math.round(drop), 'm'], ['Average slope', Math.round((100 * drop) / r.len), '%'], ['Steepest part', Math.round(steep), '%']] }); }
     for (const p of land.map.peaks) if (p.n && p.n !== 'Sadzele Main') add({ id: 'peak:' + p.n, cat: 'peak', kind: 'Peak', n: { en: p.n, ka: p.ka || p.n, ru: p.ru || p.n }, x: p.p[0], z: p.p[1], e: Math.round(p.e) || 0, act: Math.max(Math.abs(p.p[0]), Math.abs(p.p[1])) < 7300 ? 'stand' : null, tier: 1, far: 5200, view: [850, null, 0.28] });
     for (const q of land.map.places) { const k = KIND[q.k]; if (!k || /Jvari Pass|Calcareous|tandem/.test(q.n)) continue; const en = EN[q.n] || q.n, bar = /Bar$/.test(en) && k[1] !== 'food'; add({ id: `place:${q.n}:${q.k}`, cat: bar ? 'food' : k[1], kind: bar ? 'Bar' : k[0], n: { en, ka: q.ka || en, ru: q.ru || en }, x: q.p[0], z: q.p[1], tier: k[1] === 'sight' ? 2 : 3, far: k[1] === 'sight' ? 2600 : 900, view: [150, null, 0.4], osm: true }); }
-    for (const o of out) { const words = [o.n.en, o.n.ka, o.n.ru, [...o.n.ka].map((c) => LATIN[c] ?? c).join('')]; o.find = plain(words.join(' | ')); } return out;
+    for (const o of out) { const words = [o.n.en, o.n.ka, o.n.ru, [...o.n.ka].map((c) => LATIN[c] ?? c).join('')]; o.find = plain(words.join(' | ')); const base = `${o.cat}/${plain(o.story ? o.id : [...o.n.en].map((c) => LATIN[c] ?? c).join('')).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`; o.path = base; for (let n = 2; out.some((q) => q !== o && q.path === o.path); n++) o.path = `${base}-${n}`; } return out;
   }
 
   // ---------- the page around it
@@ -86,7 +87,7 @@ export class Explorer {
     const k = el('p', 'kind', t(i.kind)); if (this.filter) { const b = el('button', 'back', '‹ ' + t(FILTERS.find((f) => f[0] === this.filter)[1])); b.onclick = () => this.close(); k.prepend(b); } if (i.color) { const d = el('i'); d.style.background = i.color; k.lastChild.before(d); } c.append(k, el('h2', '', i.n[lang])); const brief = s ? s.t[lang].match(/^.*?[.!?](?=\s|$)/)?.[0] : facts.slice(0, 2).map(([a, v, u]) => `${t(a)} ${num(v, u)}`).join(', '); if (brief) c.append(el('p', 'brief', brief)); /* only while the sheet is short */
     if (s) c.append(el('p', 'story', s.t[lang]));
     if (facts.length) { const d = el('dl'); for (const [a, v, u] of facts) d.append(el('dt', '', t(a)), el('dd', '', num(v, u))); c.append(d); }
-    const bar = el('div', 'acts'); if (act) { const b = el('button', 'main', t(act)); b.onclick = () => this.go[i.act](i); bar.append(b); } if (i.id !== 'kazbek' && !i.run) { const [la, lo] = ll(i.x, i.z), a = el('a', '', t('Open in Google Maps')); a.href = `https://www.google.com/maps/search/?api=1&query=${la.toFixed(5)},${lo.toFixed(5)}`; a.target = '_blank'; a.rel = 'noopener'; bar.append(a); } c.append(bar);
+    const bar = el('div', 'acts'); if (act) { const b = el('button', 'main', t(act)); b.onclick = () => this.go[i.act](i); bar.append(b); } if (i.id !== 'kazbek' && !i.run) { const [la, lo] = ll(i.x, i.z), a = el('a', '', 'Google Maps'); a.href = `https://www.google.com/maps/search/?api=1&query=${la.toFixed(5)},${lo.toFixed(5)}`; a.target = '_blank'; a.rel = 'noopener'; bar.append(a); } bar.append(shareButton(() => `${i.n[lang]}, ${t('Gudauri in 3D')}`, () => i.path)); c.append(bar);
     if (i.lift?.closed) c.append(el('p', 'story', t('This lift has not run for several seasons.'))); if (i.facts) c.append(el('p', 'fine', t('Measured on our own map, so expect small differences from the resort’s figures.'))); if (i.osm) c.append(el('p', 'fine', t('Name and place from OpenStreetMap. It may have moved or closed.')));
     if (s) { const p = el('p', 'fine', t('Sources') + ': '); s.src.forEach(([n, u], k) => { const a = el('a', '', n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (k) p.append(', '); p.append(a); }); c.append(p); } $('#card').hidden = false; c.scrollTop = 0; this.sheet(open);
   }
@@ -141,6 +142,12 @@ export class Explorer {
     const p = this.pick; if (p?.run) return p.run; if (!this.on || (!this.touched && !p)) return null; const L = p?.lift && !p.lift.closed && p.lift, x = L ? L.end.x : p ? p.x : this.x, z = L ? L.end.z : p ? p.z : this.z; let best = null, d0 = L ? 700 : 2500;
     for (const i of this.items) if (i.run) { const r = i.run, n = L ? 0 : Math.floor(r.len / 60); for (let k = 0; k <= n; k++) { const a = along(r, n ? (k / n) * r.len : 0), d = Math.hypot(a.x - x, a.z - z); if (d < d0) { d0 = d; best = r; } } } return best;
   }
+  // ---------- links
+  depth() { return !this.on ? 0 : this.tour ? 1 : (this.pick ? 1 : 0) + (this.filter ? 1 : 0); }
+  path() { return !this.on || this.tour ? '' : this.pick ? this.pick.path : this.filter ? 'list/' + this.filter : ''; }
+  back() { if (this.tour) this.endTour(); else this.close(); }
+  /** Opens what a link names; false if there is no such place. */
+  visit(path) { const [kind, id] = path.split('/'), i = this.items.find((i) => i.path === path), f = kind === 'list' && this.chips.find((c) => c.dataset.id === id); if (!i && !f) return false; this.close(true); if (i) this.select(i); else f.click(); return true; }
   // ---------- the flight
   startTour() { this.close(true); this.tour = { i: -1, left: 0, hour: 10.6, paused: false }; this.touched = true; $('#explore').classList.add('touring'); $('#how').hidden = true; $('#tour').hidden = false; this.stop(0); this.relabel(); }
   stop(i) { const s = TOUR[i]; if (!s) return this.endTour(); const mon = this.byId.get('monument'), [x, z] = s.at ? [mon.x, mon.z] : xz(s.ll), T = this.tour; T.i = i; T.left = 11.5; T.paused = false; T.hour = s.hour || 10.6 + i * 0.35; this.to({ x, z, d: s.view[0], yaw: s.view[1], pitch: s.view[2] }, clamp(1.6 + Math.hypot(x - this.x, z - this.z) / 1700, 2.6, 6.5)); this.pick = this.byId.get(s.n) || this.byId.get('lift:' + s.n) || this.byId.get('peak:' + s.n) || null; this.caption(); $('#tpause').textContent = t('Pause'); this.due = 0; }

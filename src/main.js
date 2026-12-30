@@ -15,6 +15,7 @@ import { Chart, LEVEL } from './chart.js';
 import { Explorer } from './explore.js';
 import { Today } from './today.js';
 import { t as tr, name, lang, setLang, onLang } from './i18n.js';
+import { Trail } from './links.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $ = (s) => document.querySelector(s), touch = matchMedia('(pointer: coarse)').matches; if (touch) document.body.classList.add('touch');
@@ -221,14 +222,20 @@ function hud(dt, sp) {
 }
 const s0 = along(runs[0], 5); drop(s0.x, s0.z, Math.atan2(-s0.dx, -s0.dz)); state.home = { x: s0.x, z: s0.z, yaw: ride.yaw };
 const skiNow = () => { if (sky.hour < 8.6 || sky.hour > 16.8) sky.hour = 10.5; goRun(explorer.nearRun() || runs[0]); if (!touch) hint(tr('<kbd>A</kbd> <kbd>D</kbd> turn, <kbd>W</kbd> tuck, <kbd>S</kbd> brake, <kbd>Space</kbd> jump, <kbd>H</kbd> all controls'), 8); };
-$('#ski').onclick = $('#skigo').onclick = skiNow; $('#explorego').onclick = () => explore(); $('#flygo').onclick = () => { explore(); explorer.startTour(); }; $('#todaygo').onclick = () => { explore(); today.open(); }; $('#lookgo').onclick = $('#menulook').onclick = () => { $('#menu').close(); explore({ x: ride.pos.x, y: ride.pos.y, z: ride.pos.z, yaw: back.yaw }); };
+$('#ski').onclick = $('#skigo').onclick = skiNow; $('#explorego').onclick = () => explore(); $('#flygo').onclick = () => { explore(); explorer.startTour(); }; $('#todaygo').onclick = () => { explore(); today.open(); }; $('#lookgo').onclick = $('#menulook').onclick = () => { $('#menu').close(); lookHere(); };
 
+// ---------- links and the Back button. Back while skiing opens the pause menu, Back again goes to Explore
+const lookHere = () => explore({ x: ride.pos.x, y: ride.pos.y, z: ride.pos.z, yaw: back.yaw }); let trail = null; const follow = () => { trail = new Trail({
+  depth: () => (busy() ? 1 : 0) + (state.play ? 1 : explorer.depth()), path: () => (state.play ? '' : explorer.path()),
+  back() { const d = $('dialog[open]'); if (d) { d.close(); if (d.id === 'menu') lookHere(); } else if (state.play) { pause(); return true; } else explorer.back(); },
+  open(path) { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (!explorer.items.some((i) => i.path === path) && !path.startsWith('list/')) return; explore(); explorer.visit(path); },
+}); };
 
 // ---------- run
 document.addEventListener('visibilitychange', () => sound.still(document.hidden));
-let then = 0, slow = 0, ms = 16, since = 0; step(0.016); shadeLand(renderer, sky.toward, true); renderer.compile(scene, cam); renderer.render(scene, cam); bar(1); document.body.classList.remove('loading'); ready = true; try { sessionStorage.removeItem('gudauri.again'); } catch { /* private window */ } $('#explorego').textContent = tr('Explore'); $('#explorego').disabled = $('#ski').disabled = $('#ski').hidden = $('#flygo').hidden = $('#todaygo').hidden = false;
+let then = 0, slow = 0, ms = 16, since = 0; step(0.016); shadeLand(renderer, sky.toward, true); renderer.compile(scene, cam); renderer.render(scene, cam); bar(1); document.body.classList.remove('loading'); ready = true; try { sessionStorage.removeItem('gudauri.again'); } catch { /* private window */ } $('#explorego').textContent = tr('Explore'); $('#explorego').disabled = $('#ski').disabled = $('#ski').hidden = $('#flygo').hidden = $('#todaygo').hidden = false; follow();
 function frame(now) { requestAnimationFrame(frame); if (G.hold) return; const real = (now - then) / 1000; then = now; const dt = clamp(real, 0.001, 0.05); if (real < 0.25) { ms += (real * 1000 - ms) * 0.04; since += real; }
   if (since > 1.5 && !document.hidden) { const old = sharp; if (ms > 24) sharp = Math.max(0.6, sharp * 0.86); else if (ms < 17.6 && sharp < 1 && ++slow > 6) { sharp = Math.min(1, sharp * 1.1); slow = 0; } if (sharp !== old) fit(); since = 0; } // before drawing: a new size empties the picture
-  input(); const rest = busy(); sound.still(rest && state.play); if (!rest) step(dt); shadeLand(renderer, sky.toward, false); renderer.render(scene, cam);
+  input(); const rest = busy(); sound.still(rest && state.play); if (!rest) step(dt); shadeLand(renderer, sky.toward, false); renderer.render(scene, cam); trail.sync();
 }
 const G = (window.G = { explorer, explore, today, village, board: () => skier.snowboard, maskAt, snowAt, land, raceStep, slideStep, wild, sky,  hold: false, ride, state, sky, cam, lifts, runs, step, render: () => { shadeLand(renderer, sky.toward, true); renderer.render(scene, cam); }, I, startRace, goRun, drop, back, renderer, terrain, tap, race: () => race, along, par, startSlide, heightAt, fly, crowd, monument, get ms() { return ms; }, get sharp() { return sharp; } }); requestAnimationFrame(frame);
