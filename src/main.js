@@ -17,6 +17,7 @@ import { Today } from './today.js';
 import { t as tr, name, lang, setLang, onLang } from './i18n.js';
 import { Trail, share } from './links.js';
 import { pack, unpack } from './dare.js';
+import { Goals } from './goals.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $ = (s) => document.querySelector(s), touch = matchMedia('(pointer: coarse)').matches; if (touch) document.body.classList.add('touch');
@@ -190,6 +191,9 @@ document.querySelectorAll('dialog').forEach((d) => { d.querySelector('.x').oncli
 let seen = null; const explorer = new Explorer({ scene, cam, sky, lifts, runs, monument, setFov, go: { lift: (i) => rideLift(i.lift), piste: (i) => goRun(i.run), stand: (i) => stand(i), glide: (i) => stand(i, true) } }); sky.hour = 9.4;
 const today = new Today((w) => { seen = w; if (!state.play && !explorer.hero) sky.wantSnow = w ? w.snow : 0; });
 
+const goals = new Goals({ runs, peaks: explorer.items.filter((i) => (i.cat === 'peak' && i.act) || i.id === 'sadzele'), store, cheer: (a, b) => { if (!race) { pop(a, b); sound.win(); } }, race: (r) => { const old = store.get('ghost.' + r.name, null); return { old, medal: old && MEDAL[par(r).findIndex((q) => old.t <= q)], time: old && clock(old.t) }; }, go: { piste: (r) => { $('#goals').close(); goRun(r); }, peak: (i) => { $('#goals').close(); stand(i); }, share: (r, old, b) => share(dareText(r, old.t), dareLink(r, old.t, old.rec), b) } });
+{ const b = document.createElement('button'); b.className = 'chip'; b.onclick = () => goals.open(); $('#chips').append(b); onLang(() => (b.textContent = tr('Goals'))); } $('#goalsgo').onclick = $('#goalstool').onclick = () => { $('#menu').close(); goals.open(); };
+
 // ---------- one step of the world
 let T = 0, iced = false;
 function pose(dt) {
@@ -199,7 +203,7 @@ function pose(dt) {
 }
 export function step(dt) {
   snowStep(dt); T += dt; U.uTime.value = T; if (!state.play) explorer.clock(dt); sky.thin += ((explorer.on ? (explorer.y < 1750 ? 0.06 : 0.45) : 1) - sky.thin) * Math.min(1, dt * 1.5); sky.cover += ((state.play ? 0.32 : explorer.hero ? 0.12 : seen?.cover ?? 0.32) - sky.cover) * Math.min(1, dt); if (skip > 0) { sky.hour = (sky.hour + dt * 0.75) % 24; skip -= dt; }
-  if (state.play && !state.drone) { if (state.seat) liftStep(dt); else { const n = Math.ceil(dt / (1 / 120)); for (let i = 0; i < n; i++) ride.step(dt / n, race?.wait > 0 ? zero_ : I); } raceStep(dt); slideStep(dt); state.comboT -= dt; if (state.comboT < 0) state.combo = 1; }
+  if (state.play && !state.drone) { if (state.seat) liftStep(dt); else { const n = Math.ceil(dt / (1 / 120)); for (let i = 0; i < n; i++) ride.step(dt / n, race?.wait > 0 ? zero_ : I); } raceStep(dt); slideStep(dt); if (!state.seat && ride.mode !== 'crash') goals.step(dt, ride.pos, heightAt(ride.pos.x, ride.pos.z)); state.comboT -= dt; if (state.comboT < 0) state.combo = 1; }
   const p = ride.pos, sp = ride.vel.length(), eye = cam.position; const open = state.play || (sky.hour > 8.7 && sky.hour < 17); lifts.update(open ? dt : 0, eye); folk.visible = open; pose(dt); camera(dt, T); cam.updateMatrixWorld();
   if (ride.mode === 'ski' && state.play) { const k = Math.min(9, (Math.abs(ride.slip) * 0.5 + (I.brake ? sp * 0.25 : 0) + sp * lerp(0.015, 0.24, ride.powder)) * (1 - 0.75 * ride.ice) * dt * 60), up = 1 + ride.powder * Math.min(1.3, sp / 14); const s = Math.sign(ride.slip) || 1, cx = Math.cos(ride.yaw), cz = -Math.sin(ride.yaw); for (let i = 0; i < k - Math.random(); i++) spray.add(p.x + (Math.random() - 0.5) * 0.7, p.y + 0.06, p.z + (Math.random() - 0.5) * 0.7, ride.vel.x * 0.55 + cx * s * Math.random() * 4.5, (0.8 + Math.random() * (1.5 + Math.abs(ride.slip) * 0.3)) * up, ride.vel.z * 0.55 + cz * s * Math.random() * 4.5, (0.18 + Math.random() * 0.55) * up, 0.35 + Math.random() * 0.6 * up); }
   tracks.update(ride.mode === 'ski' && state.play, p.x, p.z, ride.yaw, (skier.snowboard ? 0.13 : 0.05 + Math.min(0.12, Math.abs(ride.slip) * 0.015)) + ride.powder * 0.035, skier.snowboard, (x, z, y) => ride.ground(x, z, y), p.y, lerp(0.8 + 0.6 * ride.powder, 0.2, ride.ice)); people(dt, eye); traffic.update(dt, eye); quarter.update(dt, eye, open, sky.hour); village.update(eye); wild.update(eye);
