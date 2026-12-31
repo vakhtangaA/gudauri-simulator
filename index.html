@@ -5,6 +5,7 @@
 <title>Gudauri – explore and ski the real mountain</title>
 <meta name="description" content="See the real Gudauri in 3D: lifts, pistes, peaks, places, today’s weather. Read its stories, or ski it. In Georgian, English and Russian.">
 <link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#b6cee6">
+<link rel="canonical" href="https://gudauri.app/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://gudauri.app/"><meta property="og:site_name" content="Gudauri"><meta property="og:title" content="Gudauri – explore and ski the real mountain"><meta property="og:description" content="Every lift, piste and peak in 3D, where it really is. Look around, or ski it."><meta property="og:image" content="https://gudauri.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The word Gudauri in Georgian, behind the snowy ridge over the village"><meta name="twitter:card" content="summary_large_image">
 <script>
 // When the game itself does not arrive (src/main.js handles everything after that): reload once, then offer another try.
@@ -29,7 +30,7 @@ addEventListener('error', function (e) {
   <h1 lang="ka">გუდაური</h1>
   <div class="bar"><i></i></div>
   <div class="front">
-    <div><div class="links"><button id="todaygo" hidden data-t>Today</button><button id="plango" hidden data-t>Plan a day</button><button id="installgo" hidden data-t>Install the app</button></div><p class="lead" data-t>The real mountain in 3D. Every lift, piste and peak stands where it really is.</p><p id="oops" class="lead" role="alert" hidden></p></div>
+    <div><div class="links"><button id="todaygo" hidden data-t>Today</button><button id="plango" hidden data-t>Plan a day</button><a id="guidego" href="/en/" data-t>Guide</a><button id="installgo" hidden data-t>Install the app</button></div><p class="lead" data-t>The real mountain in 3D. Every lift, piste and peak stands where it really is.</p><p id="oops" class="lead" role="alert" hidden></p></div>
     <div class="go"><button id="explorego" class="main" disabled data-t>Loading the mountain</button><button id="ski" hidden disabled data-t>Ski</button><button id="flygo" hidden data-t>Guided flight</button></div>
   </div>
   <details class="credit"><summary><span data-t>Unofficial fan project</span>. © OpenStreetMap, Copernicus</summary><p><span data-t>Unofficial fan project, not affiliated with or endorsed by the Gudauri resort. Not for real-world navigation.</span><br>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Heights produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Rock, snow and fine relief: contains modified Copernicus Sentinel data 2025 and 2026.</p></details>

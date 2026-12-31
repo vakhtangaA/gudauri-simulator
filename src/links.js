@@ -1,9 +1,9 @@
 // Links: the address names what is open, so it can be sent to someone, and Back closes one thing at a time.
-import { t } from './i18n.js';
+import { t, lang } from './i18n.js';
 
 /** Opens the phone's own share sheet, or copies the link and says so on the button. */
 export async function share(text, path, button) {
-  const url = `${location.origin}${location.pathname}#/${path}`;
+  const url = import.meta.env.PROD && /^(story|lift|piste|peak)\//.test(path) ? `${location.origin}/${lang}/${path}` : `${location.origin}${location.pathname}#/${path}`; // these have a readable page with their own picture
   if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { return await navigator.share({ title: 'Gudauri', text, url }); } catch (e) { if (e.name === 'AbortError') return; } }
   let done = 'Link copied'; try { await navigator.clipboard.writeText(url); } catch { done = 'Copying did not work'; } if (button.dataset.was) return; button.dataset.was = 1; const was = [...button.childNodes]; button.replaceChildren(t(done)); setTimeout(() => { button.replaceChildren(...was); delete button.dataset.was; }, 1800);
 }

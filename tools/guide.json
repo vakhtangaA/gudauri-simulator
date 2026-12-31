@@ -1,0 +1,4346 @@
+{
+ "items": [
+  {
+   "path": "story/gudauri",
+   "cat": "story",
+   "n": {
+    "en": "Gudauri",
+    "ka": "გუდაური",
+    "ru": "Гудаури"
+   },
+   "kind": {
+    "en": "Village",
+    "ka": "დაბა",
+    "ru": "Посёлок"
+   },
+   "height": 2157,
+   "closed": false,
+   "ll": [
+    42.4712,
+    44.4893
+   ],
+   "text": {
+    "en": "Gudauri sits on a high shelf above the Aragvi gorge, about 2,200 m up. For centuries people only passed through, on the road across the Caucasus. Skiing came in the second half of the 1980s, when the first hotel opened and an Austrian company built the first lift. There are almost no trees on the slopes, so on a clear day nothing hides the mountains.",
+    "ka": "გუდაური არაგვის ხეობის თავზე, მაღალ ბაქანზე დგას, დაახლოებით 2200 მეტრზე. საუკუნეების განმავლობაში აქ ხალხი მხოლოდ გაივლიდა, კავკასიონზე გადამავალ გზაზე. სათხილამურო კურორტი 1980-იანი წლების მეორე ნახევარში გაჩნდა, როცა პირველი სასტუმრო გაიხსნა და ავსტრიულმა კომპანიამ პირველი საბაგირო ააშენა. ფერდობებზე ხე თითქმის არ დგას, ამიტომ მოწმენდილ დღეს მთებს არაფერი ფარავს.",
+    "ru": "Гудаури стоит на высокой полке над ущельем Арагви, примерно на 2200 м. Веками люди лишь проезжали здесь по дороге через Кавказ. Лыжи появились во второй половине 1980-х, когда открылся первый отель, а австрийская компания построила первый подъёмник. Деревьев на склонах почти нет, поэтому в ясный день горы ничто не заслоняет."
+   },
+   "src": [
+    [
+     "Wikipedia: Gudauri",
+     "https://en.wikipedia.org/wiki/Gudauri"
+    ],
+    [
+     "georgia.travel",
+     "https://georgia.travel/resorts/gudauri"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/monument",
+   "cat": "story",
+   "n": {
+    "en": "Friendship Monument",
+    "ka": "მეგობრობის ძეგლი",
+    "ru": "Арка Дружбы"
+   },
+   "kind": {
+    "en": "Memorial",
+    "ka": "ძეგლი",
+    "ru": "Памятник"
+   },
+   "height": 2246,
+   "closed": false,
+   "ll": [
+    42.49228,
+    44.45288
+   ],
+   "text": {
+    "en": "A round balcony of stone and concrete on the edge of a deep valley, built in 1983 for the 200th anniversary of the Treaty of Georgievsk. The architect was Giorgi Chakhava. Inside, a tile mural runs all the way round, with scenes from Georgian and Russian history. Almost everyone driving over the pass stops here for the view.",
+    "ka": "ქვისა და ბეტონის მრგვალი აივანი ღრმა ხეობის პირას. 1983 წელს გეორგიევსკის ტრაქტატის 200 წლისთავზე აშენდა, არქიტექტორი გიორგი ჩახავაა. შიგნით კედელს მთელ სიგრძეზე ფილების პანო მიუყვება, საქართველოსა და რუსეთის ისტორიის სცენებით. უღელტეხილზე გადამავალი თითქმის ყველა აქ ჩერდება ხედის სანახავად.",
+    "ru": "Круглый балкон из камня и бетона на краю глубокой долины. Построен в 1983 году к 200-летию Георгиевского трактата, архитектор – Георгий Чахава. Внутри по всей окружности идёт панно из плитки со сценами из истории Грузии и России. Почти все, кто едет через перевал, останавливаются здесь ради вида."
+   },
+   "src": [
+    [
+     "Wikipedia: Russia–Georgia Friendship Monument",
+     "https://en.wikipedia.org/wiki/Russia%E2%80%93Georgia_Friendship_Monument"
+    ],
+    [
+     "Atlas Obscura",
+     "https://www.atlasobscura.com/places/russiageorgia-friendship-monument"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/jvari",
+   "cat": "story",
+   "n": {
+    "en": "Jvari Pass",
+    "ka": "ჯვრის უღელტეხილი",
+    "ru": "Крестовый перевал"
+   },
+   "kind": {
+    "en": "Mountain pass",
+    "ka": "უღელტეხილი",
+    "ru": "Перевал"
+   },
+   "height": 2391,
+   "closed": false,
+   "ll": [
+    42.5046,
+    44.4537
+   ],
+   "text": {
+    "en": "The Georgian Military Road crosses the mountains here, at about 2,380 m. Jvari means cross. It is said that King David the Builder put the first one here. In 1824 General Yermolov replaced it with a cross of red stone.",
+    "ka": "საქართველოს სამხედრო გზა მთებს აქ კვეთს, დაახლოებით 2380 მეტრზე. გადმოცემით, პირველი ჯვარი აქ დავით აღმაშენებელმა აღმართა. 1824 წელს გენერალმა ერმოლოვმა ის წითელი ქვის ჯვრით შეცვალა.",
+    "ru": "Здесь Военно-Грузинская дорога пересекает хребет на высоте около 2380 м. По преданию, первый крест поставил царь Давид Строитель. В 1824 году генерал Ермолов заменил его крестом из красного камня."
+   },
+   "src": [
+    [
+     "Wikipedia: Georgian Military Road",
+     "https://en.wikipedia.org/wiki/Georgian_Military_Road"
+    ],
+    [
+     "georgia.to",
+     "https://georgia.to/places-to-go/mtskheta-mtianeti/jvari-pass/"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/road",
+   "cat": "story",
+   "n": {
+    "en": "Georgian Military Road",
+    "ka": "საქართველოს სამხედრო გზა",
+    "ru": "Военно-Грузинская дорога"
+   },
+   "kind": {
+    "en": "Road",
+    "ka": "გზა",
+    "ru": "Дорога"
+   },
+   "height": 1766,
+   "closed": false,
+   "ll": [
+    42.4386,
+    44.4938
+   ],
+   "text": {
+    "en": "The old way over the Caucasus, from Tbilisi to Vladikavkaz, a little over 200 km. Strabo and Pliny already wrote about this route. The Russian army began the present road in 1799. Between Mleta and Gudauri it climbs the wall of the gorge in tight hairpins.",
+    "ka": "კავკასიონზე გადასასვლელი ძველი გზა თბილისიდან ვლადიკავკაზამდე, 200 კილომეტრზე ცოტა მეტი. ამ გზას ჯერ კიდევ სტრაბონი და პლინიუსი ახსენებდნენ. დღევანდელი გზის მშენებლობა რუსეთის არმიამ 1799 წელს დაიწყო. მლეთასა და გუდაურს შორის ის ხეობის კედელს მკვეთრი სერპანტინით მიუყვება.",
+    "ru": "Старый путь через Кавказ, от Тбилиси до Владикавказа, чуть больше 200 км. Об этом пути писали ещё Страбон и Плиний. Нынешнюю дорогу русская армия начала строить в 1799 году. Между Млети и Гудаури она крутым серпантином взбирается по стене ущелья."
+   },
+   "src": [
+    [
+     "Wikipedia: Georgian Military Road",
+     "https://en.wikipedia.org/wiki/Georgian_Military_Road"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/kazbek",
+   "cat": "story",
+   "n": {
+    "en": "Kazbek",
+    "ka": "მყინვარწვერი",
+    "ru": "Казбек"
+   },
+   "kind": {
+    "en": "Mountain",
+    "ka": "მთა",
+    "ru": "Гора"
+   },
+   "height": 5054,
+   "closed": false,
+   "ll": [
+    42.6966,
+    44.5186
+   ],
+   "text": {
+    "en": "A dormant volcano, 5,054 m high. Its Georgian name, Mkinvartsveri, means ice peak. In Georgian legend the hero Amirani brought fire to people and was chained to this mountain for it, like the Greek Prometheus. The first recorded climb was in 1868, by three members of the British Alpine Club and their guide, François Devouassoud.",
+    "ka": "მიძინებული ვულკანი, 5054 მეტრი. ქართული თქმულებით, გმირმა ამირანმა ადამიანებს ცეცხლი მოუტანა და სასჯელად ამ მთაზე მიაჯაჭვეს, როგორც ბერძნული პრომეთე. პირველი ცნობილი ასვლა 1868 წელს მოხდა: მწვერვალზე ბრიტანული ალპური კლუბის სამი წევრი და მათი გიდი, ფრანსუა დევუასუ ავიდნენ.",
+    "ru": "Спящий вулкан высотой 5054 м. Его грузинское имя, Мкинварцвери, значит «ледяная вершина». По грузинской легенде герой Амирани принёс людям огонь и был за это прикован к этой горе, как греческий Прометей. Первое известное восхождение совершили в 1868 году трое членов британского Альпийского клуба и их проводник Франсуа Девуассу."
+   },
+   "src": [
+    [
+     "Wikipedia: Mount Kazbek",
+     "https://en.wikipedia.org/wiki/Mount_Kazbek"
+    ],
+    [
+     "georgia.to",
+     "https://georgia.to/mount-kazbek-history/"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/lomisa",
+   "cat": "story",
+   "n": {
+    "en": "Lomisa and Mleta",
+    "ka": "ლომისა და მლეთა",
+    "ru": "Ломиса и Млети"
+   },
+   "kind": {
+    "en": "Church",
+    "ka": "ეკლესია",
+    "ru": "Церковь"
+   },
+   "height": 1466,
+   "closed": false,
+   "ll": [
+    42.4294,
+    44.5078
+   ],
+   "text": {
+    "en": "Down here in Kvemo Mleta stands the lower church of Lomisa. The old one is high on the ridge above, at more than 2,000 m, between the Ksani and Aragvi valleys. It is the main shrine of Mtiuleti. On the Wednesday after Pentecost thousands of people walk up for Lomisoba, a feast with roots older than Christianity.",
+    "ka": "აქ, ქვემო მლეთაში, ლომისის ქვედა ეკლესია დგას. ძველი ეკლესია კი მაღლა, ქედზეა, 2000 მეტრზე ზემოთ, ქსნისა და არაგვის ხეობებს შორის. ის მთიულეთის მთავარი სალოცავია. სულთმოფენობის შემდეგ, ოთხშაბათს, ათასობით ადამიანი ლომისობის დღესასწაულზე ადის. დღესასწაულის ფესვები ქრისტიანობაზე ძველია.",
+    "ru": "Здесь, в Квемо-Млети, стоит нижняя церковь Ломиса. Старая – высоко на хребте, выше 2000 м, между ущельями Ксани и Арагви. Это главная святыня Мтиулети. В среду после Троицы тысячи людей поднимаются туда на праздник Ломисоба, корни которого старше христианства."
+   },
+   "src": [
+    [
+     "Wikipedia: Lomisa church",
+     "https://en.wikipedia.org/wiki/Lomisa_church"
+    ],
+    [
+     "georgia.travel",
+     "https://georgia.travel/lomisi-church"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/khada",
+   "cat": "story",
+   "n": {
+    "en": "Khada valley",
+    "ka": "ხადის ხეობა",
+    "ru": "Хадское ущелье"
+   },
+   "kind": {
+    "en": "Valley",
+    "ka": "ხეობა",
+    "ru": "Ущелье"
+   },
+   "height": 1772,
+   "closed": false,
+   "ll": [
+    42.4644,
+    44.5304
+   ],
+   "text": {
+    "en": "Just over the ridge from the pistes lies a valley known as the place of sixty towers. Families once lived and defended themselves in them. Only some are still standing. The new Kvesheti–Kobi road with its 9 km tunnel is being built through here, and people have argued about what it does to the old villages.",
+    "ka": "ტრასებს ქედის იქით ხეობა ესაზღვრება, რომელსაც სამოცი კოშკის ხეობას უწოდებენ. ოდესღაც ოჯახები ამ კოშკებში ცხოვრობდნენ და თავს იცავდნენ. დღეს მხოლოდ ნაწილი დგას. აქ შენდება ქვეშეთი–კობის ახალი გზა 9-კილომეტრიანი გვირაბით და კამათი გრძელდება, რას უქადის ის ძველ სოფლებს.",
+    "ru": "Сразу за хребтом от трасс лежит ущелье, которое называют местом шестидесяти башен. Когда-то в них жили и оборонялись семьи. Сейчас стоит лишь часть. Через ущелье строят новую дорогу Квешети–Коби с тоннелем в 9 км, и о том, что она делает со старыми сёлами, много спорят."
+   },
+   "src": [
+    [
+     "Bankwatch: The Khada valley",
+     "https://bankwatch.org/project-relationship/the-khada-valley"
+    ],
+    [
+     "RFE/RL",
+     "https://www.rferl.org/a/georgia-heritage-sites-being-destroyed-in-order-to-be-saved/32644664.html"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/travertine",
+   "cat": "story",
+   "n": {
+    "en": "Jvari Pass travertine",
+    "ka": "ჯვრის უღელტეხილის ტრავერტინი",
+    "ru": "Травертины Крестового перевала"
+   },
+   "kind": {
+    "en": "Sight",
+    "ka": "სანახაობა",
+    "ru": "Достопримечательность"
+   },
+   "height": 2301,
+   "closed": false,
+   "ll": [
+    42.532,
+    44.4704
+   ],
+   "text": {
+    "en": "Mineral springs have poured stone over the hillside beside the road, white in some places and bright orange in others. The orange comes from iron. It is a protected natural monument, so please do not climb on it.",
+    "ka": "გზის პირას ფერდობი მინერალურმა წყაროებმა ქვით დაფარა, ზოგან თეთრით, ზოგან კაშკაშა ნარინჯისფრით. ნარინჯისფერს რკინა აძლევს. ეს დაცული ბუნების ძეგლია, გთხოვ, ზედ ნუ აძვრები.",
+    "ru": "Минеральные источники покрыли склон у дороги камнем, местами белым, местами ярко-оранжевым. Оранжевый цвет даёт железо. Это охраняемый памятник природы, пожалуйста, не забирайтесь на него."
+   },
+   "src": [
+    [
+     "Wikipedia: Jvari Pass Travertine",
+     "https://en.wikipedia.org/wiki/Jvari_Pass_Travertine_Natural_Monument"
+    ],
+    [
+     "georgia.travel",
+     "https://georgia.travel/jvari-pass-travertine-national-monument"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/kobi",
+   "cat": "story",
+   "n": {
+    "en": "Over the pass to Kobi",
+    "ka": "უღელტეხილის იქით, კობში",
+    "ru": "Через перевал в Коби"
+   },
+   "kind": {
+    "en": "Gondola",
+    "ka": "გონდოლა",
+    "ru": "Гондола"
+   },
+   "height": 2509,
+   "closed": false,
+   "ll": [
+    42.53174,
+    44.49322
+   ],
+   "text": {
+    "en": "Three gondolas in a row, more than 7 km of cable, join Gudauri to the village of Kobi on the north side of the mountains. The French company POMA built them in 2018. The road below depends on weather and traffic. The cabins float over all of that.",
+    "ka": "სამი ერთმანეთზე გადაბმული გონდოლა, 7 კილომეტრზე მეტი ბაგირი, გუდაურს სოფელ კობთან აკავშირებს, მთის ჩრდილოეთ მხარეს. 2018 წელს ფრანგულმა კომპანია POMA-მ ააშენა. ქვემოთ გზა ამინდსა და საცობებზეა დამოკიდებული, კაბინები კი ამ ყველაფერს თავზე გადაუვლის.",
+    "ru": "Три гондолы подряд, больше 7 км каната, соединяют Гудаури с селом Коби на северной стороне гор. Их построила французская компания POMA в 2018 году. Дорога внизу зависит от погоды и пробок, а кабины проплывают над всем этим."
+   },
+   "src": [
+    [
+     "POMA: Gudauri–Kobi",
+     "https://poma.net/en/work/gudauri-kobi-valley-lift-georgia"
+    ],
+    [
+     "Wikipedia: Gudauri",
+     "https://en.wikipedia.org/wiki/Gudauri"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/sadzele",
+   "cat": "story",
+   "n": {
+    "en": "Sadzele",
+    "ka": "საძელე",
+    "ru": "Садзеле"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 3307,
+   "closed": false,
+   "ll": [
+    42.51247,
+    44.51254
+   ],
+   "text": {
+    "en": "The roof of the resort. The main summit is 3,307 m high, and the chairlift that ends a little below the ridge has not run for several seasons. From the top you look south over all of Gudauri and north to Kazbek. The slopes beside the pistes are steep and not made safe, and avalanches do happen here.",
+    "ka": "კურორტის სახურავი. მთავარი მწვერვალი 3307 მეტრია, საბაგირო კი, რომელიც ქედს ცოტა ქვემოთ მთავრდება, რამდენიმე სეზონია არ მუშაობს. ზემოდან სამხრეთით მთელი გუდაური ჩანს, ჩრდილოეთით კი მყინვარწვერი. ტრასების მიღმა ფერდობები ციცაბო და დაუცველია, აქ ზვავი ნამდვილად ჩამოდის.",
+    "ru": "Крыша курорта. Главная вершина – 3307 м, а подъёмник, который кончается чуть ниже гребня, не работает уже несколько сезонов. Сверху на юг видно всё Гудаури, на север – Казбек. Склоны рядом с трассами крутые и не подготовленные, лавины здесь действительно сходят."
+   },
+   "src": [
+    [
+     "OpenStreetMap",
+     "https://www.openstreetmap.org/#map=14/42.5125/44.5125"
+    ],
+    [
+     "gudauri.com: ski lifts",
+     "https://gudauri.com/about-gudauri/ski-lifts.html"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/khinkali",
+   "cat": "story",
+   "n": {
+    "en": "Khinkali",
+    "ka": "ხინკალი",
+    "ru": "Хинкали"
+   },
+   "kind": {
+    "en": "Tradition",
+    "ka": "ტრადიცია",
+    "ru": "Традиция"
+   },
+   "height": 2156,
+   "closed": false,
+   "ll": [
+    42.4705,
+    44.4917
+   ],
+   "text": {
+    "en": "Khinkali come from these mountains: Mtiuleti, Pshavi and Khevsureti all claim them. The meat goes in raw, so the dumpling fills with broth as it cooks. Pick one up by the knot with your fingers, bite a small hole, drink the broth, then eat. Leave the knots on the plate. That is how people count.",
+    "ka": "ხინკალი ამ მთებიდანაა: მთიულეთი, ფშავი და ხევსურეთი ყველა თავისად თვლის. ფარში უმია, ამიტომ ხარშვისას შიგნით წვენი გროვდება. კუჭით აიღე ხელით, პატარაზე ჩაკბიჩე, წვენი დალიე და მერე შეჭამე. კუჭები თეფშზე დატოვე, მათით ითვლიან.",
+    "ru": "Хинкали родом из этих гор: своими их считают Мтиулети, Пшави и Хевсурети. Мясо кладут сырым, поэтому при варке внутри собирается бульон. Возьмите хинкали руками за хвостик, надкусите, выпейте бульон, потом ешьте. Хвостики оставляют на тарелке, по ним и считают."
+   },
+   "src": [
+    [
+     "Wikipedia: Khinkali",
+     "https://en.wikipedia.org/wiki/Khinkali"
+    ],
+    [
+     "georgia.travel",
+     "https://georgia.travel/khinkali"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "story/gliding",
+   "cat": "story",
+   "n": {
+    "en": "Flying over Gudauri",
+    "ka": "ფრენა გუდაურის თავზე",
+    "ru": "Полёты над Гудаури"
+   },
+   "kind": {
+    "en": "Tradition",
+    "ka": "ტრადიცია",
+    "ru": "Традиция"
+   },
+   "height": 2243,
+   "closed": false,
+   "ll": [
+    42.4911,
+    44.4629
+   ],
+   "text": {
+    "en": "On a clear day there are paragliders over the pistes. Most are tandems: a pilot flies and the passenger sits in front. This is one of the places where flights are offered. You can try it here first, without the cold fingers.",
+    "ka": "მოწმენდილ დღეს ტრასების თავზე პარაპლანები დაფრინავს. უმეტესობა ტანდემია: პილოტი მართავს, მგზავრი კი წინ ზის. ეს ერთ-ერთი ადგილია, სადაც ფრენას გთავაზობენ. ჯერ აქ სცადე, თითები არ გაგეყინება.",
+    "ru": "В ясный день над трассами летают парапланы. Чаще всего это тандемы: пилот управляет, пассажир сидит впереди. Здесь одно из мест, где предлагают полёты. Сначала попробуйте тут – пальцы не замёрзнут."
+   },
+   "src": [
+    [
+     "OpenStreetMap",
+     "https://www.openstreetmap.org/#map=16/42.4911/44.4629"
+    ]
+   ],
+   "about": []
+  },
+  {
+   "path": "lift/snow-park",
+   "cat": "lift",
+   "n": {
+    "en": "Snow Park",
+    "ka": "სნოუპარკი",
+    "ru": "Сноупарк"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 2699,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     850,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     124,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2699,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2823,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.49183,
+    44.49461
+   ],
+   "down": [
+    "piste/snow-park"
+   ],
+   "on": [
+    "lift/sadzele"
+   ],
+   "about": []
+  },
+  {
+   "path": "lift/pirveli",
+   "cat": "lift",
+   "n": {
+    "en": "Pirveli",
+    "ka": "პირველი",
+    "ru": "Пирвели"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 1991,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1000,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     155,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     1991,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2147,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.46213,
+    44.48514
+   ],
+   "down": [
+    "piste/pirveli"
+   ],
+   "on": [
+    "lift/soliko",
+    "lift/zuma"
+   ],
+   "about": []
+  },
+  {
+   "path": "lift/sadzele",
+   "cat": "lift",
+   "n": {
+    "en": "Sadzele",
+    "ka": "საძელე",
+    "ru": "Садзеле"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 2771,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1490,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     471,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2771,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     3242,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": true,
+   "ll": [
+    42.49666,
+    44.49881
+   ],
+   "down": [
+    "piste/sadzele-1",
+    "piste/sadzele-3",
+    "piste/sadzele-2"
+   ],
+   "on": [],
+   "about": []
+  },
+  {
+   "path": "lift/khada",
+   "cat": "lift",
+   "n": {
+    "en": "Khada",
+    "ka": "ხადა",
+    "ru": "Хада"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 2687,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     580,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     113,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2687,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2800,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.48954,
+    44.49987
+   ],
+   "down": [
+    "piste/kikilo-1",
+    "piste/kikilo-2",
+    "piste/khada"
+   ],
+   "on": [],
+   "about": []
+  },
+  {
+   "path": "lift/goodaura",
+   "cat": "lift",
+   "n": {
+    "en": "Goodaura",
+    "ka": "გუდაურა",
+    "ru": "Гудаура"
+   },
+   "kind": {
+    "en": "Gondola",
+    "ka": "გონდოლა",
+    "ru": "Гондола"
+   },
+   "height": 2159,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2430,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     543,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2159,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2702,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.47115,
+    44.49219
+   ],
+   "down": [
+    "piste/goodaura-1",
+    "piste/tatra-1"
+   ],
+   "on": [
+    "lift/snow-park",
+    "lift/firni"
+   ],
+   "about": []
+  },
+  {
+   "path": "lift/soliko",
+   "cat": "lift",
+   "n": {
+    "en": "Soliko",
+    "ka": "სოლიკო",
+    "ru": "Солико"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 2149,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2330,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     538,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2149,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2687,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.4711,
+    44.48772
+   ],
+   "down": [
+    "piste/soliko-1",
+    "piste/kikilo-2"
+   ],
+   "on": [
+    "lift/khada",
+    "lift/kudebi"
+   ],
+   "about": []
+  },
+  {
+   "path": "lift/zuma",
+   "cat": "lift",
+   "n": {
+    "en": "Zuma",
+    "ka": "ზუმა",
+    "ru": "Зума"
+   },
+   "kind": {
+    "en": "Drag lift",
+    "ka": "საბუქსირე საბაგირო",
+    "ru": "Бугельный подъёмник"
+   },
+   "height": 2131,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     300,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     56,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2131,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2186,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.47011,
+    44.4895
+   ],
+   "down": [],
+   "on": [
+    "lift/goodaura",
+    "lift/soliko",
+    "lift/new-goodaura"
+   ],
+   "about": []
+  },
+  {
+   "path": "lift/shino",
+   "cat": "lift",
+   "n": {
+    "en": "Shino",
+    "ka": "შინო",
+    "ru": "Шино"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 2172,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2380,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     530,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2172,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2702,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.47358,
+    44.48286
+   ],
+   "down": [
+    "piste/goodaura-1",
+    "piste/tatra-1"
+   ],
+   "on": [
+    "lift/snow-park",
+    "lift/firni"
+   ],
+   "about": []
+  },
+  {
+   "path": "lift/kudebi",
+   "cat": "lift",
+   "n": {
+    "en": "Kudebi",
+    "ka": "კუდები",
+    "ru": "Кудеби"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 2666,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1300,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     321,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2666,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2987,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.48965,
+    44.49589
+   ],
+   "down": [
+    "piste/kudebi-1",
+    "piste/kudebi-2",
+    "piste/kudebi-3"
+   ],
+   "on": [],
+   "about": []
+  },
+  {
+   "path": "lift/firni",
+   "cat": "lift",
+   "n": {
+    "en": "Firni",
+    "ka": "ფირნი",
+    "ru": "Фирни"
+   },
+   "kind": {
+    "en": "Gondola",
+    "ka": "გონდოლა",
+    "ru": "Гондола"
+   },
+   "height": 2701,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2020,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     246,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2701,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2947,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.49313,
+    44.49385
+   ],
+   "down": [
+    "piste/kobi",
+    "piste/firni"
+   ],
+   "on": [],
+   "about": []
+  },
+  {
+   "path": "lift/kobi-2",
+   "cat": "lift",
+   "n": {
+    "en": "Kobi 2",
+    "ka": "კობი 2",
+    "ru": "Коби 2"
+   },
+   "kind": {
+    "en": "Gondola",
+    "ka": "გონდოლა",
+    "ru": "Гондола"
+   },
+   "height": 2509,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2320,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     436,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2509,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2945,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.53174,
+    44.49322
+   ],
+   "down": [
+    "piste/kobi",
+    "piste/firni"
+   ],
+   "on": [],
+   "about": [
+    "story/kobi"
+   ]
+  },
+  {
+   "path": "lift/kobi-1",
+   "cat": "lift",
+   "n": {
+    "en": "Kobi 1",
+    "ka": "კობი 1",
+    "ru": "Коби 1"
+   },
+   "kind": {
+    "en": "Gondola",
+    "ka": "გონდოლა",
+    "ru": "Гондола"
+   },
+   "height": 1976,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2830,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     534,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     1976,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2510,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.55672,
+    44.49752
+   ],
+   "down": [],
+   "on": [
+    "lift/kobi-2"
+   ],
+   "about": []
+  },
+  {
+   "path": "lift/kikilo",
+   "cat": "lift",
+   "n": {
+    "en": "Kikilo",
+    "ka": "კიკილო",
+    "ru": "Кикило"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 2346,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1360,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     420,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2346,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2765,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.48077,
+    44.50222
+   ],
+   "down": [
+    "piste/kikilo-1",
+    "piste/kikilo-2",
+    "piste/khada"
+   ],
+   "on": [],
+   "about": []
+  },
+  {
+   "path": "lift/new-goodaura",
+   "cat": "lift",
+   "n": {
+    "en": "New Goodaura",
+    "ka": "ახალი გუდაურა",
+    "ru": "Новая Гудаура"
+   },
+   "kind": {
+    "en": "Chairlift",
+    "ka": "სავარძლიანი საბაგირო",
+    "ru": "Кресельный подъёмник"
+   },
+   "height": 2160,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1250,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Climb",
+      "ka": "აღმართი",
+      "ru": "Подъём"
+     },
+     226,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Bottom",
+      "ka": "ქვედა სადგური",
+      "ru": "Нижняя станция"
+     },
+     2160,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Top",
+      "ka": "ზედა სადგური",
+      "ru": "Верхняя станция"
+     },
+     2387,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.47139,
+    44.49246
+   ],
+   "down": [
+    "piste/goodaura-2"
+   ],
+   "on": [],
+   "about": []
+  },
+  {
+   "path": "piste/goodaura-1",
+   "cat": "piste",
+   "n": {
+    "en": "Goodaura 1",
+    "ka": "გუდაურა 1",
+    "ru": "Гудаура 1"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2390,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2730,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     544,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     20,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     35,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.48164,
+    44.4947
+   ],
+   "up": [
+    "lift/goodaura",
+    "lift/shino"
+   ],
+   "next": [
+    "lift/goodaura",
+    "lift/zuma",
+    "lift/new-goodaura"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/soliko-1",
+   "cat": "piste",
+   "n": {
+    "en": "Soliko 1",
+    "ka": "სოლიკო 1",
+    "ru": "Солико 1"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2413,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2820,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     538,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     19,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     31,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.48246,
+    44.48647
+   ],
+   "up": [
+    "lift/soliko"
+   ],
+   "next": [
+    "lift/soliko",
+    "lift/zuma"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/tatra-1",
+   "cat": "piste",
+   "n": {
+    "en": "Tatra 1",
+    "ka": "ტატრა 1",
+    "ru": "Татра 1"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2448,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2930,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     531,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     18,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     31,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.48549,
+    44.47998
+   ],
+   "up": [
+    "lift/goodaura",
+    "lift/shino"
+   ],
+   "next": [
+    "lift/shino"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/kobi",
+   "cat": "piste",
+   "n": {
+    "en": "Kobi",
+    "ka": "კობი",
+    "ru": "Коби"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2707,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2370,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     435,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     18,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     33,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.52156,
+    44.49447
+   ],
+   "up": [
+    "lift/firni",
+    "lift/kobi-2"
+   ],
+   "next": [
+    "lift/kobi-2"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/sadzele-1",
+   "cat": "piste",
+   "n": {
+    "en": "Sadzele 1",
+    "ka": "საძელე 1",
+    "ru": "Садзеле 1"
+   },
+   "kind": {
+    "en": "Black piste",
+    "ka": "შავი ტრასა",
+    "ru": "Чёрная трасса"
+   },
+   "color": "#15181f",
+   "height": 2851,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2220,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     425,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     19,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     56,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.50435,
+    44.496
+   ],
+   "up": [
+    "lift/sadzele"
+   ],
+   "next": [
+    "lift/sadzele"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/sadzele-3",
+   "cat": "piste",
+   "n": {
+    "en": "Sadzele 3",
+    "ka": "საძელე 3",
+    "ru": "Садзеле 3"
+   },
+   "kind": {
+    "en": "Black piste",
+    "ka": "შავი ტრასა",
+    "ru": "Чёрная трасса"
+   },
+   "color": "#15181f",
+   "height": 2940,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2500,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     424,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     17,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     59,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.50493,
+    44.50862
+   ],
+   "up": [
+    "lift/sadzele"
+   ],
+   "next": [
+    "lift/sadzele"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/kikilo-1",
+   "cat": "piste",
+   "n": {
+    "en": "Kikilo 1",
+    "ka": "კიკილო 1",
+    "ru": "Кикило 1"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2526,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1760,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     421,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     24,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     36,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.48508,
+    44.50649
+   ],
+   "up": [
+    "lift/khada",
+    "lift/kikilo"
+   ],
+   "next": [
+    "lift/kikilo"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/sportuli-1",
+   "cat": "piste",
+   "n": {
+    "en": "Sportuli 1",
+    "ka": "სპორტული 1",
+    "ru": "Спортули 1"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2317,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1910,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     417,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     22,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     38,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.47884,
+    44.49034
+   ],
+   "up": [],
+   "next": [
+    "lift/soliko",
+    "lift/zuma"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/sadzele-2",
+   "cat": "piste",
+   "n": {
+    "en": "Sadzele 2",
+    "ka": "საძელე 2",
+    "ru": "Садзеле 2"
+   },
+   "kind": {
+    "en": "Black piste",
+    "ka": "შავი ტრასა",
+    "ru": "Чёрная трасса"
+   },
+   "color": "#15181f",
+   "height": 3051,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1610,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     311,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     19,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     34,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.50341,
+    44.50139
+   ],
+   "up": [
+    "lift/sadzele"
+   ],
+   "next": [],
+   "about": []
+  },
+  {
+   "path": "piste/kudebi-1",
+   "cat": "piste",
+   "n": {
+    "en": "Kudebi 1",
+    "ka": "კუდები 1",
+    "ru": "Кудеби 1"
+   },
+   "kind": {
+    "en": "Red piste",
+    "ka": "წითელი ტრასა",
+    "ru": "Красная трасса"
+   },
+   "color": "#dc2f2f",
+   "height": 2821,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2080,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     306,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     15,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     28,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.49631,
+    44.50284
+   ],
+   "up": [
+    "lift/kudebi"
+   ],
+   "next": [
+    "lift/snow-park",
+    "lift/kudebi"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/kudebi-2",
+   "cat": "piste",
+   "n": {
+    "en": "Kudebi 2",
+    "ka": "კუდები 2",
+    "ru": "Кудеби 2"
+   },
+   "kind": {
+    "en": "Red piste",
+    "ka": "წითელი ტრასა",
+    "ru": "Красная трасса"
+   },
+   "color": "#dc2f2f",
+   "height": 2796,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1110,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     288,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     26,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     55,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.49364,
+    44.503
+   ],
+   "up": [
+    "lift/kudebi"
+   ],
+   "next": [
+    "lift/khada",
+    "lift/kudebi"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/kikilo-2",
+   "cat": "piste",
+   "n": {
+    "en": "Kikilo 2",
+    "ka": "კიკილო 2",
+    "ru": "Кикило 2"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2615,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1090,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     273,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     25,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     34,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.48637,
+    44.50288
+   ],
+   "up": [
+    "lift/khada",
+    "lift/soliko",
+    "lift/kikilo"
+   ],
+   "next": [],
+   "about": []
+  },
+  {
+   "path": "piste/firni",
+   "cat": "piste",
+   "n": {
+    "en": "Firni",
+    "ka": "ფირნი",
+    "ru": "Фирни"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2801,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     2260,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     253,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     11,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     26,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.50191,
+    44.49253
+   ],
+   "up": [
+    "lift/firni",
+    "lift/kobi-2"
+   ],
+   "next": [
+    "lift/snow-park",
+    "lift/firni"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/sportuli-2",
+   "cat": "piste",
+   "n": {
+    "en": "Sportuli 2",
+    "ka": "სპორტული 2",
+    "ru": "Спортули 2"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2336,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1320,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     238,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     18,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     47,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.47973,
+    44.49154
+   ],
+   "up": [],
+   "next": [],
+   "about": []
+  },
+  {
+   "path": "piste/goodaura-2",
+   "cat": "piste",
+   "n": {
+    "en": "Goodaura 2",
+    "ka": "გუდაურა 2",
+    "ru": "Гудаура 2"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2273,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1310,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     234,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     18,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     36,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.47614,
+    44.49447
+   ],
+   "up": [
+    "lift/new-goodaura"
+   ],
+   "next": [
+    "lift/goodaura",
+    "lift/zuma",
+    "lift/new-goodaura"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/kudebi-3",
+   "cat": "piste",
+   "n": {
+    "en": "Kudebi 3",
+    "ka": "კუდები 3",
+    "ru": "Кудеби 3"
+   },
+   "kind": {
+    "en": "Red piste",
+    "ka": "წითელი ტრასა",
+    "ru": "Красная трасса"
+   },
+   "color": "#dc2f2f",
+   "height": 2888,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     510,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     183,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     36,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     46,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.49517,
+    44.50571
+   ],
+   "up": [
+    "lift/kudebi"
+   ],
+   "next": [],
+   "about": []
+  },
+  {
+   "path": "piste/pirveli",
+   "cat": "piste",
+   "n": {
+    "en": "Pirveli",
+    "ka": "პირველი",
+    "ru": "Пирвели"
+   },
+   "kind": {
+    "en": "Green piste",
+    "ka": "მწვანე ტრასა",
+    "ru": "Зелёная трасса"
+   },
+   "color": "#1f9d55",
+   "height": 2078,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     1170,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     157,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     13,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     26,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.46621,
+    44.48523
+   ],
+   "up": [
+    "lift/pirveli"
+   ],
+   "next": [
+    "lift/pirveli"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/snow-park",
+   "cat": "piste",
+   "n": {
+    "en": "Snow Park",
+    "ka": "სნოუპარკი",
+    "ru": "Сноупарк"
+   },
+   "kind": {
+    "en": "Green piste",
+    "ka": "მწვანე ტრასა",
+    "ru": "Зелёная трасса"
+   },
+   "color": "#1f9d55",
+   "height": 2761,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     950,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     124,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     13,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     22,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.49492,
+    44.49838
+   ],
+   "up": [
+    "lift/snow-park"
+   ],
+   "next": [
+    "lift/snow-park",
+    "lift/kudebi",
+    "lift/firni"
+   ],
+   "about": []
+  },
+  {
+   "path": "piste/khada",
+   "cat": "piste",
+   "n": {
+    "en": "Khada",
+    "ka": "ხადა",
+    "ru": "Хада"
+   },
+   "kind": {
+    "en": "Blue piste",
+    "ka": "ლურჯი ტრასა",
+    "ru": "Синяя трасса"
+   },
+   "color": "#1f6fd6",
+   "height": 2737,
+   "facts": [
+    [
+     {
+      "en": "Length",
+      "ka": "სიგრძე",
+      "ru": "Длина"
+     },
+     610,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Drop",
+      "ka": "ვარდნა",
+      "ru": "Перепад"
+     },
+     116,
+     {
+      "en": "m",
+      "ka": "მ",
+      "ru": "м"
+     }
+    ],
+    [
+     {
+      "en": "Average slope",
+      "ka": "საშუალო დახრა",
+      "ru": "Средний уклон"
+     },
+     19,
+     "%"
+    ],
+    [
+     {
+      "en": "Steepest part",
+      "ka": "ყველაზე ციცაბო",
+      "ru": "Самое крутое место"
+     },
+     26,
+     "%"
+    ]
+   ],
+   "closed": false,
+   "ll": [
+    42.49133,
+    44.50245
+   ],
+   "up": [
+    "lift/khada",
+    "lift/kikilo"
+   ],
+   "next": [
+    "lift/khada",
+    "lift/kudebi"
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/kudebi",
+   "cat": "peak",
+   "n": {
+    "en": "Kudebi",
+    "ka": "კუდები",
+    "ru": "Кудеби"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 3006,
+   "closed": false,
+   "ll": [
+    42.49753,
+    44.5092
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/jvrisa",
+   "cat": "peak",
+   "n": {
+    "en": "Jvrisa",
+    "ka": "ჯვრისა",
+    "ru": "Джвриса"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 2466,
+   "closed": false,
+   "ll": [
+    42.49907,
+    44.45663
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/sadzele-middle",
+   "cat": "peak",
+   "n": {
+    "en": "Sadzele Middle",
+    "ka": "საძელე შუა",
+    "ru": "Садзеле Средняя"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 3268,
+   "closed": false,
+   "ll": [
+    42.51458,
+    44.50498
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/patara-bidara",
+   "cat": "peak",
+   "n": {
+    "en": "Patara Bidara",
+    "ka": "პატარა ბიდარა",
+    "ru": "Патара Бидара"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 3011,
+   "closed": false,
+   "ll": [
+    42.50282,
+    44.48134
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/sadzele-west",
+   "cat": "peak",
+   "n": {
+    "en": "Sadzele West",
+    "ka": "საძელე დასავლეთ",
+    "ru": "Садзеле Западная"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 3258,
+   "closed": false,
+   "ll": [
+    42.50965,
+    44.5034
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/didi-bidara",
+   "cat": "peak",
+   "n": {
+    "en": "Didi Bidara",
+    "ka": "დიდი ბიდარა",
+    "ru": "Диди Бидара"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 3174,
+   "closed": false,
+   "ll": [
+    42.51322,
+    44.48695
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/deda-ena",
+   "cat": "peak",
+   "n": {
+    "en": "Deda Ena",
+    "ka": "დედა ენა",
+    "ru": "Деда Эна"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 3488,
+   "closed": false,
+   "ll": [
+    42.51983,
+    44.42701
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/chrdili",
+   "cat": "peak",
+   "n": {
+    "en": "Chrdili",
+    "ka": "ჩრდილი",
+    "ru": "Чрдили"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 2504,
+   "closed": false,
+   "ll": [
+    42.47697,
+    44.50798
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/khirguma",
+   "cat": "peak",
+   "n": {
+    "en": "ხირგუმა",
+    "ka": "ხირგუმა",
+    "ru": "Хыргума"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 3291,
+   "closed": false,
+   "ll": [
+    42.54793,
+    44.45637
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/zeda-soncho",
+   "cat": "peak",
+   "n": {
+    "en": "Zeda-Soncho",
+    "ka": "ზედა სონჩო",
+    "ru": "Зеда-Сончо"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 2914,
+   "closed": false,
+   "ll": [
+    42.489,
+    44.55802
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/soncho",
+   "cat": "peak",
+   "n": {
+    "en": "Soncho",
+    "ka": "სონჩო",
+    "ru": "Сончо"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 2568,
+   "closed": false,
+   "ll": [
+    42.47378,
+    44.55155
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/sheli",
+   "cat": "peak",
+   "n": {
+    "en": "Sheli",
+    "ka": "Sheli",
+    "ru": "Щели"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 2579,
+   "closed": false,
+   "ll": [
+    42.45815,
+    44.44912
+   ],
+   "about": []
+  },
+  {
+   "path": "peak/meketi",
+   "cat": "peak",
+   "n": {
+    "en": "Meketi",
+    "ka": "მექეთი",
+    "ru": "Мекети"
+   },
+   "kind": {
+    "en": "Peak",
+    "ka": "მწვერვალი",
+    "ru": "Вершина"
+   },
+   "height": 2937,
+   "closed": false,
+   "ll": [
+    42.46404,
+    44.42043
+   ],
+   "about": []
+  }
+ ],
+ "places": [
+  {
+   "path": "stay/panorama",
+   "cat": "stay",
+   "n": {
+    "en": "Panorama",
+    "ka": "პანორამა",
+    "ru": "Панорама"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/sadzele",
+   "cat": "food",
+   "n": {
+    "en": "Sadzele",
+    "ka": "Sadzele",
+    "ru": "Садзеле"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "use/skirentge",
+   "cat": "use",
+   "n": {
+    "en": "Skirent.ge",
+    "ka": "Skirent.ge",
+    "ru": "Skirent.ge"
+   },
+   "kind": {
+    "en": "Ski rental",
+    "ka": "თხილამურების გაქირავება",
+    "ru": "Прокат лыж"
+   }
+  },
+  {
+   "path": "use/mineral-water",
+   "cat": "use",
+   "n": {
+    "en": "Mineral water",
+    "ka": "მინერალური წყალი",
+    "ru": "Mineral water"
+   },
+   "kind": {
+    "en": "Drinking water",
+    "ka": "სასმელი წყალი",
+    "ru": "Питьевая вода"
+   }
+  },
+  {
+   "path": "stay/wild-guru",
+   "cat": "stay",
+   "n": {
+    "en": "Wild Guru",
+    "ka": "Wild Guru",
+    "ru": "Wild Guru"
+   },
+   "kind": {
+    "en": "Hostel",
+    "ka": "ჰოსტელი",
+    "ru": "Хостел"
+   }
+  },
+  {
+   "path": "stay/good-inn-hotel",
+   "cat": "stay",
+   "n": {
+    "en": "Good Inn Hotel",
+    "ka": "Good Inn Hotel",
+    "ru": "Good Inn Hotel"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "stay/gudauri",
+   "cat": "stay",
+   "n": {
+    "en": "Gudauri",
+    "ka": "Gudauri",
+    "ru": "Гудаури"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "stay/sokol-guesthouse",
+   "cat": "stay",
+   "n": {
+    "en": "Sokol Guesthouse",
+    "ka": "Сокол Гестхаус",
+    "ru": "Sokol Guesthouse"
+   },
+   "kind": {
+    "en": "Hostel",
+    "ka": "ჰოსტელი",
+    "ru": "Хостел"
+   }
+  },
+  {
+   "path": "stay/gudauri-dacha-hostel",
+   "cat": "stay",
+   "n": {
+    "en": "Gudauri Dacha Hostel",
+    "ka": "ჰოსტელი გუდაური დაჩა",
+    "ru": "Гудаури Дача Хостел"
+   },
+   "kind": {
+    "en": "Hostel",
+    "ka": "ჰოსტელი",
+    "ru": "Хостел"
+   }
+  },
+  {
+   "path": "stay/time-out",
+   "cat": "stay",
+   "n": {
+    "en": "Time Out",
+    "ka": "ტაიმ აუტი",
+    "ru": "Time Out"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/vitamin-cafe",
+   "cat": "food",
+   "n": {
+    "en": "Vitamin Cafe",
+    "ka": "Vitamin Cafe",
+    "ru": "Vitamin Cafe"
+   },
+   "kind": {
+    "en": "Café",
+    "ka": "კაფე",
+    "ru": "Кафе"
+   }
+  },
+  {
+   "path": "stay/hotel-donata",
+   "cat": "stay",
+   "n": {
+    "en": "Hotel Donata",
+    "ka": "Hotel Donata",
+    "ru": "Hotel Donata"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/stone-bar",
+   "cat": "food",
+   "n": {
+    "en": "Stone Bar",
+    "ka": "Stone Bar",
+    "ru": "Stone Bar"
+   },
+   "kind": {
+    "en": "Bar",
+    "ka": "ბარი",
+    "ru": "Бар"
+   }
+  },
+  {
+   "path": "stay/gudauri-residence",
+   "cat": "stay",
+   "n": {
+    "en": "Gudauri Residence",
+    "ka": "Gudauri Residence",
+    "ru": "Gudauri Residence"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "stay/nightski-room",
+   "cat": "stay",
+   "n": {
+    "en": "NightSki Room",
+    "ka": "NightSki Room",
+    "ru": "NightSki Room"
+   },
+   "kind": {
+    "en": "Apartments",
+    "ka": "აპარტამენტები",
+    "ru": "Апартаменты"
+   }
+  },
+  {
+   "path": "food/powder-bar",
+   "cat": "food",
+   "n": {
+    "en": "Powder Bar",
+    "ka": "Powder Bar",
+    "ru": "Powder Bar"
+   },
+   "kind": {
+    "en": "Bar",
+    "ka": "ბარი",
+    "ru": "Бар"
+   }
+  },
+  {
+   "path": "stay/gudauri-terrace",
+   "cat": "stay",
+   "n": {
+    "en": "Gudauri Terrace",
+    "ka": "გუდაური ტერასა",
+    "ru": "Гудаури Терраса"
+   },
+   "kind": {
+    "en": "Apartments",
+    "ka": "აპარტამენტები",
+    "ru": "Апартаменты"
+   }
+  },
+  {
+   "path": "food/kudebi-upper-station",
+   "cat": "food",
+   "n": {
+    "en": "Kudebi upper station",
+    "ka": "საბაგირო გზა \"კუდები - 2\"",
+    "ru": "Kudebi upper station"
+   },
+   "kind": {
+    "en": "Café",
+    "ka": "კაფე",
+    "ru": "Кафе"
+   }
+  },
+  {
+   "path": "stay/hotel-edelweiss",
+   "cat": "stay",
+   "n": {
+    "en": "Hotel Edelweiss",
+    "ka": "Hotel Edelweiss",
+    "ru": "Hotel Edelweiss"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/tbilisistanbul",
+   "cat": "food",
+   "n": {
+    "en": "TbilisIstanbul",
+    "ka": "თბილისისთანბულ",
+    "ru": "TbilisIstanbul"
+   },
+   "kind": {
+    "en": "Café",
+    "ka": "კაფე",
+    "ru": "Кафе"
+   }
+  },
+  {
+   "path": "stay/free-camp-close-to-the-river",
+   "cat": "stay",
+   "n": {
+    "en": "Free camp close to the river",
+    "ka": "Free camp close to the river",
+    "ru": "Free camp close to the river"
+   },
+   "kind": {
+    "en": "Campsite",
+    "ka": "საკარავე ადგილი",
+    "ru": "Место для палаток"
+   }
+  },
+  {
+   "path": "sight/gudauri-panorama",
+   "cat": "sight",
+   "n": {
+    "en": "Gudauri panorama",
+    "ka": "გუდაურის პანორამული გადასახედი",
+    "ru": "Gudauri panorama"
+   },
+   "kind": {
+    "en": "Viewpoint",
+    "ka": "გადასახედი",
+    "ru": "Смотровая площадка"
+   }
+  },
+  {
+   "path": "stay/atrium",
+   "cat": "stay",
+   "n": {
+    "en": "Atrium",
+    "ka": "ატრიუმი",
+    "ru": "Atrium"
+   },
+   "kind": {
+    "en": "Apartments",
+    "ka": "აპარტამენტები",
+    "ru": "Апартаменты"
+   }
+  },
+  {
+   "path": "food/skimos",
+   "cat": "food",
+   "n": {
+    "en": "Еskimos",
+    "ka": "ესკიმოსი",
+    "ru": "Эскимос"
+   },
+   "kind": {
+    "en": "Bar",
+    "ka": "ბარი",
+    "ru": "Бар"
+   }
+  },
+  {
+   "path": "food/red-wine",
+   "cat": "food",
+   "n": {
+    "en": "Red Wine",
+    "ka": "რედ ვაინ",
+    "ru": "Red Wine"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "use/spring",
+   "cat": "use",
+   "n": {
+    "en": "Spring",
+    "ka": "წყარო",
+    "ru": "Spring"
+   },
+   "kind": {
+    "en": "Drinking water",
+    "ka": "სასმელი წყალი",
+    "ru": "Питьевая вода"
+   }
+  },
+  {
+   "path": "stay/tsar-bani",
+   "cat": "stay",
+   "n": {
+    "en": "Tsar Bani",
+    "ka": "Tsar Bani",
+    "ru": "Tsar Bani"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "stay/winter-house-gudauri",
+   "cat": "stay",
+   "n": {
+    "en": "Winter House Gudauri",
+    "ka": "Winter House Gudauri",
+    "ru": "Winter House Gudauri"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "sight/seturni-shrine",
+   "cat": "sight",
+   "n": {
+    "en": "Seturni shrine",
+    "ka": "სეთურნის ცეცხლისჯვრის კომპლექსი",
+    "ru": "Seturni shrine"
+   },
+   "kind": {
+    "en": "Church",
+    "ka": "ეკლესია",
+    "ru": "Церковь"
+   }
+  },
+  {
+   "path": "stay/ozon-boutique",
+   "cat": "stay",
+   "n": {
+    "en": "Ozon Boutique",
+    "ka": "Ozon Boutique",
+    "ru": "Ozon Boutique"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "stay/gudauri-diamond",
+   "cat": "stay",
+   "n": {
+    "en": "Gudauri Diamond",
+    "ka": "Gudauri Diamond",
+    "ru": "Gudauri Diamond"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/dunkin-donuts",
+   "cat": "food",
+   "n": {
+    "en": "Dunkin' Donuts",
+    "ka": "დანკინ დონათსი",
+    "ru": "Dunkin' Donuts"
+   },
+   "kind": {
+    "en": "Fast food",
+    "ka": "სწრაფი კვება",
+    "ru": "Фастфуд"
+   }
+  },
+  {
+   "path": "stay/mountain-cricket",
+   "cat": "stay",
+   "n": {
+    "en": "Mountain Cricket",
+    "ka": "Mountain Cricket",
+    "ru": "Mountain Cricket"
+   },
+   "kind": {
+    "en": "Chalet",
+    "ka": "შალე",
+    "ru": "Шале"
+   }
+  },
+  {
+   "path": "sight/church-of-st-nino",
+   "cat": "sight",
+   "n": {
+    "en": "Church of St Nino",
+    "ka": "წმ.ნინოს ეკლესია და მონასტერი ჯვრის უღელტეხილზე",
+    "ru": "Church of St Nino"
+   },
+   "kind": {
+    "en": "Church",
+    "ka": "ეკლესია",
+    "ru": "Церковь"
+   }
+  },
+  {
+   "path": "food/vitamin",
+   "cat": "food",
+   "n": {
+    "en": "Vitamin",
+    "ka": "ვიტამინი",
+    "ru": "Vitamin"
+   },
+   "kind": {
+    "en": "Café",
+    "ka": "კაფე",
+    "ru": "Кафе"
+   }
+  },
+  {
+   "path": "sight/sharumiani-church",
+   "cat": "sight",
+   "n": {
+    "en": "Sharumiani church",
+    "ka": "ეკლესია შარუმიანთ ცეცხლისჯვარი",
+    "ru": "Sharumiani church"
+   },
+   "kind": {
+    "en": "Church",
+    "ka": "ეკლესია",
+    "ru": "Церковь"
+   }
+  },
+  {
+   "path": "food/ereto",
+   "cat": "food",
+   "n": {
+    "en": "Ereto",
+    "ka": "ერეტო",
+    "ru": "Ereto"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/ati-ambavi-restaurant-gudauri",
+   "cat": "food",
+   "n": {
+    "en": "Ati Ambavi restaurant Gudauri",
+    "ka": "Ati Ambavi restaurant Gudauri",
+    "ru": "Ati Ambavi restaurant Gudauri"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "stay/new-gudauri-view-hotel",
+   "cat": "stay",
+   "n": {
+    "en": "New Gudauri View Hotel",
+    "ka": "New Gudauri View Hotel",
+    "ru": "New Gudauri View Hotel"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "stay/monte",
+   "cat": "stay",
+   "n": {
+    "en": "Monte",
+    "ka": "Monte",
+    "ru": "Monte"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/habibi",
+   "cat": "food",
+   "n": {
+    "en": "Habibi",
+    "ka": "ჰაბიბი",
+    "ru": "Habibi"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/mta",
+   "cat": "food",
+   "n": {
+    "en": "MTA",
+    "ka": "MTA",
+    "ru": "MTA"
+   },
+   "kind": {
+    "en": "Bar",
+    "ka": "ბარი",
+    "ru": "Бар"
+   }
+  },
+  {
+   "path": "stay/white-house-gudauri",
+   "cat": "stay",
+   "n": {
+    "en": "White House Gudauri",
+    "ka": "White House Gudauri",
+    "ru": "White House Gudauri"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "use/366",
+   "cat": "use",
+   "n": {
+    "en": "36.6",
+    "ka": "36.6",
+    "ru": "36.6"
+   },
+   "kind": {
+    "en": "Pharmacy",
+    "ka": "აფთიაქი",
+    "ru": "Аптека"
+   }
+  },
+  {
+   "path": "stay/roshe",
+   "cat": "stay",
+   "n": {
+    "en": "Roshe",
+    "ka": "Roshe",
+    "ru": "Roshe"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "stay/taverna-gunda",
+   "cat": "stay",
+   "n": {
+    "en": "Taverna Gunda",
+    "ka": "Taverna Gunda",
+    "ru": "Taverna Gunda"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "stay/spice-garden",
+   "cat": "stay",
+   "n": {
+    "en": "Spice Garden",
+    "ka": "Spice Garden",
+    "ru": "Spice Garden"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/mleta",
+   "cat": "food",
+   "n": {
+    "en": "Mleta",
+    "ka": "მლეთა",
+    "ru": "Млета"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/green-and-white",
+   "cat": "food",
+   "n": {
+    "en": "Green and White",
+    "ka": "Green and White",
+    "ru": "Green and White"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/gondola",
+   "cat": "food",
+   "n": {
+    "en": "Gondola",
+    "ka": "Gondola",
+    "ru": "Gondola"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "stay/riders-house",
+   "cat": "stay",
+   "n": {
+    "en": "Rider's House",
+    "ka": "Rider's House",
+    "ru": "Rider's House"
+   },
+   "kind": {
+    "en": "Hostel",
+    "ka": "ჰოსტელი",
+    "ru": "Хостел"
+   }
+  },
+  {
+   "path": "sight/elgujas-castle",
+   "cat": "sight",
+   "n": {
+    "en": "Elguja’s castle",
+    "ka": "ელგუჯას ციხე",
+    "ru": "Крепость Элгуджи"
+   },
+   "kind": {
+    "en": "Castle",
+    "ka": "ციხე",
+    "ru": "Крепость"
+   }
+  },
+  {
+   "path": "food/hee-haw-gastro-bar-gudauri",
+   "cat": "food",
+   "n": {
+    "en": "Hee Haw Gastro-bar Gudauri",
+    "ka": "Hee Haw Gastro-bar Gudauri",
+    "ru": "Hee Haw Gastro-bar Gudauri"
+   },
+   "kind": {
+    "en": "Bar",
+    "ka": "ბარი",
+    "ru": "Бар"
+   }
+  },
+  {
+   "path": "food/goodaura",
+   "cat": "food",
+   "n": {
+    "en": "Goodaura",
+    "ka": "Goodaura",
+    "ru": "Goodaura"
+   },
+   "kind": {
+    "en": "Fast food",
+    "ka": "სწრაფი კვება",
+    "ru": "Фастфуд"
+   }
+  },
+  {
+   "path": "food/drunk-cherry",
+   "cat": "food",
+   "n": {
+    "en": "Drunk Cherry",
+    "ka": "მთვრალი ალუბალი",
+    "ru": "Drunk Cherry"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/krabs-burger",
+   "cat": "food",
+   "n": {
+    "en": "Krab's Burger",
+    "ka": "კრაბს ბურგერი",
+    "ru": "Krab's Burger"
+   },
+   "kind": {
+    "en": "Fast food",
+    "ka": "სწრაფი კვება",
+    "ru": "Фастфуд"
+   }
+  },
+  {
+   "path": "food/friends",
+   "cat": "food",
+   "n": {
+    "en": "Friends",
+    "ka": "Friends",
+    "ru": "Friends"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/snow-rooms",
+   "cat": "food",
+   "n": {
+    "en": "Snow Rooms",
+    "ka": "სნოუ რუმს",
+    "ru": "Snow Rooms"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "stay/snow-rooms",
+   "cat": "stay",
+   "n": {
+    "en": "Snow Rooms",
+    "ka": "სნოუ რუმს",
+    "ru": "Snow Rooms"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/haveli",
+   "cat": "food",
+   "n": {
+    "en": "Haveli",
+    "ka": "Haveli",
+    "ru": "Haveli"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/montis",
+   "cat": "food",
+   "n": {
+    "en": "Montis",
+    "ka": "მონტის",
+    "ru": "Montis"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "use/gpc",
+   "cat": "use",
+   "n": {
+    "en": "GPC",
+    "ka": "ჯპს",
+    "ru": "GPC"
+   },
+   "kind": {
+    "en": "Pharmacy",
+    "ka": "აფთიაქი",
+    "ru": "Аптека"
+   }
+  },
+  {
+   "path": "food/vartsla",
+   "cat": "food",
+   "n": {
+    "en": "Vartsla",
+    "ka": "ვარცლა",
+    "ru": "Vartsla"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "stay/mgzavrebi",
+   "cat": "stay",
+   "n": {
+    "en": "Mgzavrebi",
+    "ka": "Mgzavrebi",
+    "ru": "Mgzavrebi"
+   },
+   "kind": {
+    "en": "Hotel",
+    "ka": "სასტუმრო",
+    "ru": "Отель"
+   }
+  },
+  {
+   "path": "food/gamarjoba-gudauri",
+   "cat": "food",
+   "n": {
+    "en": "Gamarjoba Gudauri",
+    "ka": "გამარჯობა გუდაური",
+    "ru": "Gamarjoba Gudauri"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/gudauri-hills",
+   "cat": "food",
+   "n": {
+    "en": "Gudauri Hills",
+    "ka": "Gudauri Hills",
+    "ru": "Gudauri Hills"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/grizzly",
+   "cat": "food",
+   "n": {
+    "en": "Grizzly",
+    "ka": "Grizzly",
+    "ru": "Grizzly"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/mix",
+   "cat": "food",
+   "n": {
+    "en": "Mix",
+    "ka": "მიქსი",
+    "ru": "Mix"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/veranda",
+   "cat": "food",
+   "n": {
+    "en": "Veranda",
+    "ka": "ვერანდა",
+    "ru": "Veranda"
+   },
+   "kind": {
+    "en": "Restaurant",
+    "ka": "რესტორანი",
+    "ru": "Ресторан"
+   }
+  },
+  {
+   "path": "food/2300",
+   "cat": "food",
+   "n": {
+    "en": "2300",
+    "ka": "2300",
+    "ru": "2300"
+   },
+   "kind": {
+    "en": "Café",
+    "ka": "კაფე",
+    "ru": "Кафе"
+   }
+  },
+  {
+   "path": "food/ice-bar",
+   "cat": "food",
+   "n": {
+    "en": "Ice Bar",
+    "ka": "ყინულის ბარი",
+    "ru": "Ice Bar"
+   },
+   "kind": {
+    "en": "Café",
+    "ka": "კაფე",
+    "ru": "Кафе"
+   }
+  },
+  {
+   "path": "food/soliko",
+   "cat": "food",
+   "n": {
+    "en": "Soliko",
+    "ka": "სოლიქო",
+    "ru": "Soliko"
+   },
+   "kind": {
+    "en": "Café",
+    "ka": "კაფე",
+    "ru": "Кафе"
+   }
+  },
+  {
+   "path": "sight/ascension-church",
+   "cat": "sight",
+   "n": {
+    "en": "Ascension Church",
+    "ka": "გუდაურის ამაღლების ეკლესია",
+    "ru": "Ascension Church"
+   },
+   "kind": {
+    "en": "Church",
+    "ka": "ეკლესია",
+    "ru": "Церковь"
+   }
+  },
+  {
+   "path": "sight/phalagkau",
+   "cat": "sight",
+   "n": {
+    "en": "Phalagkau",
+    "ka": "ფალავყაუ",
+    "ru": "Фалагкау"
+   },
+   "kind": {
+    "en": "Former village",
+    "ka": "ნასოფლარი",
+    "ru": "Бывшее село"
+   }
+  },
+  {
+   "path": "sight/ereto",
+   "cat": "sight",
+   "n": {
+    "en": "Ereto",
+    "ka": "ერეთო",
+    "ru": "Ereto"
+   },
+   "kind": {
+    "en": "Former village",
+    "ka": "ნასოფლარი",
+    "ru": "Бывшее село"
+   }
+  },
+  {
+   "path": "sight/ganisi",
+   "cat": "sight",
+   "n": {
+    "en": "Ganisi",
+    "ka": "განისი",
+    "ru": "Ganisi"
+   },
+   "kind": {
+    "en": "Former village",
+    "ka": "ნასოფლარი",
+    "ru": "Бывшее село"
+   }
+  },
+  {
+   "path": "sight/dzuarkau",
+   "cat": "sight",
+   "n": {
+    "en": "Dzuarkau",
+    "ka": "ძუარკაუ",
+    "ru": "Дзуаркау"
+   },
+   "kind": {
+    "en": "Former village",
+    "ka": "ნასოფლარი",
+    "ru": "Бывшее село"
+   }
+  },
+  {
+   "path": "use/wissol",
+   "cat": "use",
+   "n": {
+    "en": "Wissol",
+    "ka": "ვისოლ",
+    "ru": "Wissol"
+   },
+   "kind": {
+    "en": "Petrol station",
+    "ka": "ბენზინგასამართი",
+    "ru": "Заправка"
+   }
+  }
+ ]
+}

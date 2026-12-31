@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gudauri.app/sitemap.xml
